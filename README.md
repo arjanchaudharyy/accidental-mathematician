@@ -12,8 +12,9 @@ Solutions, counterexamples and partial results for open problems in combinatoric
 | [02](problems/02-prime-gap-factor-bound) | Mean of the distinct prime factors inside a prime gap | [MathOverflow 376217](https://mathoverflow.net/questions/376217/) | **Disproved** by two explicit counterexamples | Exact integer computation |
 | [03](problems/03-partition-five-term-test) | Five-term test for partition congruences, steps 2–256 | Original question | **Proved.** Five terms decide all 32,895 cases. | Lean finite classification. The step to all indices uses classical congruences as explicit hypotheses. |
 | [04](problems/04-partition-universal-cutoff) | Is there a universal finite cutoff for partition congruences? | Original question | **Proposed proof** that none exists. Review pending. | Lean, conditional on three published modular-form theorems stated as hypotheses |
+| [05](problems/05-partition-parity-dyadic) | Even and odd partition values in every residue class modulo a power of two | Extends [Wang (2026)](problems/05-partition-parity-dyadic/README.md) | **Proposed theorem.** Review pending. | Paper only. The odd-case certificate is not yet in the repository. |
 
-**Summary.** One published conjecture is proved (01). One proposed bound is disproved (02). Two questions about the partition function, which arose from this project's own search, are answered (03 proved, 04 proposed and awaiting independent review).
+**Summary.** One published conjecture is proved (01). One proposed bound is disproved (02). Two questions about the partition function, which arose from this project's own search, are answered (03 proved, 04 proposed and awaiting independent review). One further partition result is a proposed theorem with a paper proof only (05).
 
 ## Repository layout
 
@@ -28,6 +29,7 @@ problems/
   02-prime-gap-factor-bound/
   03-partition-five-term-test/
   04-partition-universal-cutoff/
+  05-partition-parity-dyadic/
 verification/                    axiom audit, kernel replay, full Lean log
 scripts/                         formal.sh, finite.sh, standalone.py
 ```
