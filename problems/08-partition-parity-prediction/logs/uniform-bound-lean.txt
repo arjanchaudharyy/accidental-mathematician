@@ -1,12 +1,12 @@
 Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
-✔ [1/23] Built Prediction.CoverCount
-✔ [3/26] Built Prediction.Rate
-✔ [4/26] Built Prediction.OddDivisors
+✔ [1/25] Built Prediction.OddDivisors
+✔ [2/25] Built Prediction.CoverCount
+✔ [3/25] Built Prediction.Rate
 ✔ [5/26] Built Prediction.DivBound
-✔ [6/26] Built Cutoff.Ordinary
-✔ [7/26] Built Cutoff.Prime
-✔ [8/26] Built Prediction.SquareCount
-✔ [9/26] Built Prediction.Isolation
+✔ [6/26] Built Prediction.SquareCount
+✔ [7/26] Built Prediction.Isolation
+✔ [8/26] Built Cutoff.Ordinary
+✔ [9/26] Built Cutoff.Prime
 ✔ [10/26] Built Cutoff.EulerBridge
 ✔ [11/26] Built Prediction.HeckeSupport
 ✔ [12/26] Built Prediction.SieveBound
@@ -258,4 +258,4 @@ Replayed PredictorSieve.half_weight
 Replayed PredictorSieve.euler_lower
 Replayed PredictorSieve.quadratic_lower
 Replayed PredictorSieve.sieve_lower
-Kernel replay from Std complete (848 input declarations).
+Kernel replay from Std complete (847 input declarations).

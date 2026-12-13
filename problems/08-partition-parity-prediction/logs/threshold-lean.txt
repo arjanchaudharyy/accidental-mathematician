@@ -1,4 +1,31 @@
 Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+✔ [2/28] Built Prediction.Rate
+✔ [3/28] Built Prediction.CoverCount
+✔ [4/28] Built Prediction.OddDivisors
+✔ [5/28] Built Prediction.DivBound
+✔ [6/28] Built Cutoff.Ordinary
+✔ [7/28] Built Prediction.Isolation
+✔ [8/28] Built Prediction.SquareCount
+✔ [9/28] Built Cutoff.EulerBridge
+✔ [10/28] Built ParkinShanks.Frobenius
+✔ [11/28] Built Prediction.Lambert
+✔ [12/28] Built Prediction.Cauchy
+✔ [13/28] Built Prediction.SquareOdd
+✔ [14/28] Built Prediction.TailFinite
+✔ [15/28] Built Prediction.BitFilter
+✔ [16/28] Built Prediction.LogDerivative
+✔ [17/28] Built Prediction.Weight
+✔ [18/28] Built Prediction.PeriodicLoss
+✔ [19/28] Built Prediction.Convolution
+✔ [20/28] Built Prediction.TranslateWeight
+✔ [21/28] Built Prediction.PredictionGap
+✔ [22/28] Built Prediction.Pentagonal
+✔ [23/28] Built Prediction.ParityRate
+✔ [24/28] Built Prediction.UniformPrediction
+✔ [25/28] Built Prediction.PentCover
+✔ [26/28] Built Prediction.Flip
+✔ [27/28] Built Prediction.ShortFlip
+✔ [28/28] Built Prediction.Optimal
 Build completed successfully.
 def PartitionFilter.errors : Nat → Nat → (Nat → Nat) → (Nat → Nat) → Nat → Nat :=
 fun D a f g x =>
