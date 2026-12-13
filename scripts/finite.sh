@@ -27,3 +27,19 @@ python3 $P2/checks/Verify-Gaps.py | tee $P2/logs/counterexamples.txt
 python3 $P3/checks/check.py | tee $P3/logs/check.txt
 python3 $P4/checks/lower-bound-check.py | tee $P4/logs/lower-bound-check.txt
 python3 $P4/checks/no-cutoff-check.py | tee $P4/logs/no-cutoff-check.txt
+P5=problems/05-partition-parity-dyadic
+P6=problems/06-partition-parity-mod-eight
+P7=problems/07-parkin-shanks-conjecture
+P8=problems/08-partition-parity-prediction
+
+python3 $P4/checks/dissection.py | tee $P4/logs/dissection.txt
+python3 $P5/certificate/seeds.py | tee $P5/certificate/summary.txt
+python3 $P6/checks/check.py | tee $P6/logs/test.txt
+python3 $P7/checks/energy.py | tee $P7/logs/energy.txt
+python3 $P7/checks/two_steps.py | tee $P7/logs/two-steps.txt
+python3 $P7/contraction/audit.py | tee $P7/contraction/audit.txt
+python3 $P7/contraction/periodic.py | tee $P7/contraction/periodic.txt
+python3 $P7/extended/verify.py | tee $P7/extended/audit.txt
+python3 $P7/witness/small.py | tee $P7/logs/first-failures-small.txt
+python3 $P8/predictors/experiment.py | tee $P8/predictors/experiment.txt
+python3 $P8/uniform-bound/check_threshold.py | tee $P8/logs/threshold.txt

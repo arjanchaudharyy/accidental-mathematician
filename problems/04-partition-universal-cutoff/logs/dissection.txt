@@ -1,0 +1,4 @@
+a=1, modulus=25, n=0..500, largest partition index=2504, match
+a=3, modulus=625, n=0..250, largest partition index=31349, match
+a=5, modulus=15625, n=0..32, largest partition index=102474, match
+a=7, modulus=390625, n=0..1, largest partition index=139974, match

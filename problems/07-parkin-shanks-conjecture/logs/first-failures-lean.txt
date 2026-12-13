@@ -1,0 +1,50 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+✔ [43/43] Built Research.Witness
+Build completed successfully.
+def ParkinShanks.Witness.Pass : Nat → Nat → Prop :=
+fun C n => ParkinShanks.energy (2 * n) ≤ 4 * ParkinShanks.energy n + C * n ^ 2
+ParkinShanks.Witness.encoding (L b w : Nat) (f : Ordinary.Series) :
+  Encodes L (mulEuler b w) (Ordinary.euler b f) ↔ Encodes L w f
+'ParkinShanks.Witness.encoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParkinShanks.Witness.inverse_bits (L w : Nat) (h : mulEuler L w % 2 ^ L = 1) (i : Nat) :
+  i < L → (w.testBit i).toNat = Ordinary.p i % 2
+'ParkinShanks.Witness.inverse_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParkinShanks.Witness.inverse : mulEuler 322 table % 2 ^ 322 = 1
+'ParkinShanks.Witness.inverse' depends on axioms: [propext]
+ParkinShanks.Witness.correct (i : Nat) (hi : i ≤ 322) : readPrefix i = (ParkinShanks.odds i, ParkinShanks.energy i)
+'ParkinShanks.Witness.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParkinShanks.Witness.small :
+  ParkinShanks.energy 149 = 15263 ∧
+    ParkinShanks.energy 298 = 151513 ∧ ParkinShanks.energy 161 = 16637 ∧ ParkinShanks.energy 322 = 196273
+'ParkinShanks.Witness.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParkinShanks.Witness.counterexamples : ¬Pass 4 149 ∧ ¬Pass 5 161
+'ParkinShanks.Witness.counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParkinShanks.Witness.first : (∀ (n : Nat), n < 149 → Pass 4 n) ∧ ∀ (n : Nat), n < 161 → Pass 5 n
+'ParkinShanks.Witness.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParkinShanks.Witness.no_uniform_small (C : Nat) (h : C ≤ 5) : ¬∀ (n : Nat), Pass C n
+'ParkinShanks.Witness.no_uniform_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParkinShanks.Witness.omitted_failure (n C : Nat) (h : ¬Pass C n) :
+  ¬4 * n ^ 3 + 48 * ParkinShanks.mass n ≤ 12 * ParkinShanks.mass (2 * n) + n + 3 * (C * n ^ 2)
+'ParkinShanks.Witness.omitted_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParkinShanks.Witness.dyadic_if (a : ParkinShanks.energy (2 ^ 29) = 146659194211835076)
+  (b : ParkinShanks.energy (2 * 2 ^ 29) = 2252889351051764336) : ¬Pass 5 (2 ^ 29) ∧ ¬Pass 4 (2 ^ 29)
+'ParkinShanks.Witness.dyadic_if' does not depend on any axioms
+ParkinShanks.Witness.remove_start (C J : Nat) (h : ∀ (j : Nat), j ≥ J → Pass C (2 ^ j)) :
+  ∃ B, ∀ (j : Nat), Pass B (2 ^ j)
+'ParkinShanks.Witness.remove_start' depends on axioms: [propext, Quot.sound]
+ParkinShanks.Witness.growth_ceiling (C : Nat) (h : ∀ (j : Nat), Pass C (2 ^ j)) (j : Nat) :
+  4 * ParkinShanks.energy (2 ^ j) ≤ (4 + j * C) * (2 ^ j) ^ 2
+'ParkinShanks.Witness.growth_ceiling' depends on axioms: [propext, Quot.sound]
+Replayed ParkinShanks.Witness.encoding
+Replayed ParkinShanks.Witness.inverse_bits
+Replayed ParkinShanks.Witness.inverse
+Replayed ParkinShanks.Witness.correct
+Replayed ParkinShanks.Witness.small
+Replayed ParkinShanks.Witness.counterexamples
+Replayed ParkinShanks.Witness.first
+Replayed ParkinShanks.Witness.no_uniform_small
+Replayed ParkinShanks.Witness.omitted_failure
+Replayed ParkinShanks.Witness.dyadic_if
+Replayed ParkinShanks.Witness.remove_start
+Replayed ParkinShanks.Witness.growth_ceiling
+Witness kernel replay complete (62 input declarations).

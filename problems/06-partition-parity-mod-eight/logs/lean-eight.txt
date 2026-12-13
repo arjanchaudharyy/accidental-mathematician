@@ -1,0 +1,3 @@
+'ParityEight.lift' depends on axioms: [propext, Quot.sound]
+'ParityEight.localize' depends on axioms: [propext, Quot.sound]
+'ParityEight.both' depends on axioms: [propext, Classical.choice, Quot.sound]

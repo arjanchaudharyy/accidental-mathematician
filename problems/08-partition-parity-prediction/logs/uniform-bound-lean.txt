@@ -1,0 +1,245 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+✔ [18/26] Built Research.Cauchy
+✔ [19/26] Built Research.SquareOdd
+✔ [20/26] Built Research.LogDerivative
+✔ [21/26] Built Research.TailFinite
+✔ [22/26] Built Research.Weight
+✔ [23/26] Built Research.TranslateWeight
+✔ [24/26] Built Research.PredictionGap
+✔ [25/26] Built Research.ParityRate
+✔ [26/26] Built Research.UniformPrediction
+Build completed successfully.
+def PartitionFilter.errors : Nat → Nat → (Nat → Nat) → (Nat → Nat) → Nat → Nat :=
+fun D a f g x =>
+  Nat.brecOn x fun x f_1 =>
+    (match (motive := (x : Nat) → Nat.below x → Nat) x with
+      | 0 => fun x => 0
+      | n.succ => fun x => x.1 + if n % D = a ∧ f n % 2 ≠ g n % 2 then 1 else 0)
+      f_1
+def PartitionFilter.delayed : Nat → List Nat → Nat :=
+fun i x =>
+  List.brecOn x fun x f =>
+    (match (motive := (x : List Nat) → List.below x → Nat) x with
+      | [] => fun x => 0
+      | j :: js => fun x => (if j ≤ i then Ordinary.p (i - j) else 0) + x.1)
+      f
+PartitionFilter.sigma_odd (n : Nat) (hn : n % 2 = 1) : PartitionFilter.sigma n % 2 = 1 ↔ ∃ k, n = k * k
+'PartitionFilter.sigma_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.square_count (i : Nat) (hi : 0 < i) (even : i % 2 = 0) (ks : List Nat) (nd : ks.Nodup)
+  (ok : ∀ (k : Nat), k ∈ ks → k % 2 = 1 ∧ i < k * k ∧ PartitionFilter.sigma (k * k - i) % 2 = 1) :
+  ks.length ≤ (List.filter (fun d => decide (d ∣ i)) (List.range (i + 1))).length
+'PartitionFilter.square_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.divisor_bound : ∃ C, ∀ (n : Nat), 0 < n → (PartitionFilter.divisors n).length ^ 4 ≤ C * n
+'PartitionFilter.divisor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.rate (t W V C : Nat) (ht : 0 < t) (h : t ≤ 2 * W * W + W * V) (hv : V ^ 4 ≤ C * (2 * t * (2 * t))) :
+  t ≤ (4 * C + 8) * W ^ 2
+'PartitionFilter.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Conv.convolution (js : List Nat) (k b n : Nat) (hn : n ≤ b) :
+  PartitionFilter.Conv.scaled (2 ^ k) b (fun i => ↑(PartitionFilter.delayed i js)) n % 2 =
+    PartitionFilter.Conv.mask js (PartitionFilter.Conv.power b (2 ^ k - 1) PartitionFilter.Conv.unitSeries) n % 2
+'PartitionFilter.Conv.convolution' depends on axioms: [propext, Quot.sound]
+PartitionFilter.Conv.odd_source (js : List Nat) (k b n : Nat) (hn : n ≤ b)
+  (h :
+    PartitionFilter.Conv.mask js (PartitionFilter.Conv.power b (2 ^ k - 1) PartitionFilter.Conv.unitSeries) n % 2 = 1) :
+  ∃ d g,
+    n = d + 2 ^ k * g ∧
+      PartitionFilter.delayed d js % 2 = 1 ∧ Ordinary.euler b PartitionFilter.Conv.unitSeries g % 2 = 1
+'PartitionFilter.Conv.odd_source' depends on axioms: [propext, Quot.sound]
+PartitionFilter.Conv.frequency (js : List Nat) (b n : Nat) (hn : n ≤ b) :
+  Ordinary.euler b (fun i => ↑(PartitionFilter.delayed i js)) n = ↑(List.count n js)
+'PartitionFilter.Conv.frequency' depends on axioms: [propext, Quot.sound]
+PartitionFilter.LogD.log_identity (b : Nat) (f : Ordinary.Series) :
+  Ordinary.euler b (PartitionFilter.LogD.deriv f) =
+    PartitionFilter.LogD.add (PartitionFilter.LogD.deriv (Ordinary.euler b f))
+      (PartitionFilter.LogD.mul (PartitionFilter.LogD.sums b) (Ordinary.euler b f))
+'PartitionFilter.LogD.log_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.LogD.clear (b : Nat) (f : Ordinary.Series) :
+  PartitionFilter.LogD.mul (PartitionFilter.LogD.deriv f) (Ordinary.euler b f) =
+    PartitionFilter.LogD.add (PartitionFilter.LogD.mul (PartitionFilter.LogD.deriv (Ordinary.euler b f)) f)
+      (PartitionFilter.LogD.mul (PartitionFilter.LogD.mul f (Ordinary.euler b f)) (PartitionFilter.LogD.sums b))
+'PartitionFilter.LogD.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.LogD.square_even (f : Ordinary.Series) (n : Nat) (h : n % 2 = 1) :
+  PartitionFilter.LogD.mul f f n % 2 = 0
+'PartitionFilter.LogD.square_even' depends on axioms: [propext, Quot.sound]
+PartitionFilter.LogD.hits (js : List Nat) (L M k : Nat) (hp : ∀ (j : Nat), j ∈ js → 0 < j)
+  (hm : ∀ (j : Nat), j ∈ js → j ≤ M) (hk : L + M + (L + M) < k) (ho : k % 2 = 1) :
+  ∃ i, L < i ∧ i ≤ k * k ∧ PartitionFilter.delayed i (0 :: js) % 2 = 1
+'PartitionFilter.LogD.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.LogD.mistake (js : List Nat) (L M T : Nat) (g : Nat → Nat) (hp : ∀ (j : Nat), j ∈ js → 0 < j)
+  (hm : ∀ (j : Nat), j ∈ js → j ≤ M) (ht : 0 < T) (hg : ∀ (i : Nat), g (i + T) % 2 = g i % 2) :
+  ∃ i, L < i ∧ i ≤ PartitionFilter.LogD.horizon L M T ∧ PartitionFilter.delayed i (0 :: js) % 2 ≠ g i % 2
+'PartitionFilter.LogD.mistake' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.LogD.uniform (M T t n : Nat) (ht : 0 < T) (hn : (64 * (M + 2 * T + 1)) ^ 2 ^ t ≤ n) (js : List Nat)
+  (g : Nat → Nat) :
+  (∀ (j : Nat), j ∈ js → 0 < j) →
+    (∀ (j : Nat), j ∈ js → j ≤ M) →
+      (∀ (i : Nat), g (i + T) % 2 = g i % 2) → t ≤ PartitionFilter.errors 1 0 (PartitionFilter.output (0 :: js)) g n
+'PartitionFilter.LogD.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.LogD.square_support (b : Nat) (f : Ordinary.Series) :
+  (PartitionFilter.LogD.supp b (PartitionFilter.LogD.mul f f)).length ≤ (PartitionFilter.LogD.supp b f).length
+'PartitionFilter.LogD.square_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.LogD.cleared_weight (b : Nat) (f : Ordinary.Series) :
+  let B := Ordinary.euler b f;
+  let H := PartitionFilter.LogD.mul f B;
+  let W := PartitionFilter.LogD.wt b f * PartitionFilter.LogD.wt b B;
+  PartitionFilter.LogD.wt b (PartitionFilter.LogD.mul (PartitionFilter.LogD.mul H H) (PartitionFilter.LogD.sums b)) ≤
+    2 * W * W
+'PartitionFilter.LogD.cleared_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.LogD.cover (b t V : Nat) (H : Ordinary.Series) (zero : H 0 = 1) (big : 2 * t * (2 * t) ≤ b)
+  (cap : ∀ (i : Nat), 0 < i → i ≤ b → (PartitionFilter.divisors i).length ≤ V) :
+  t ≤
+    PartitionFilter.LogD.wt b (PartitionFilter.LogD.mul (PartitionFilter.LogD.mul H H) (PartitionFilter.LogD.sums b)) +
+      PartitionFilter.LogD.wt b H * V
+'PartitionFilter.LogD.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.LogD.power_law :
+  ∃ K,
+    ∀ (t : Nat),
+      0 < t →
+        ∀ (f : Ordinary.Series),
+          f 0 = 1 →
+            let b := 2 * t * (2 * t);
+            t ≤ K * (PartitionFilter.LogD.wt b f * PartitionFilter.LogD.wt b (Ordinary.euler b f)) ^ 2
+'PartitionFilter.LogD.power_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.odd_lower :
+  ∃ K,
+    ∀ (js : List Nat),
+      (∀ (j : Nat), j ∈ js → 0 < j) →
+        ∀ (t n : Nat), 4 * t ^ 2 < n → t ≤ K * (PartitionFilter.countOdd js n * (js.length + 1)) ^ 2
+'PartitionFilter.odd_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.periodic_lower :
+  ∃ K,
+    ∀ (js : List Nat),
+      (∀ (j : Nat), j ∈ js → 0 < j) →
+        ∀ (T : Nat) (g : Nat → Nat),
+          0 < T →
+            (∀ (i : Nat), g (i + T) % 2 = g i % 2) →
+              ∀ (t n : Nat),
+                4 * t ^ 2 < n →
+                  t ≤
+                    K *
+                      ((T + 2 * PartitionFilter.errors 1 0 (PartitionFilter.output (0 :: js)) g n) *
+                          (2 * (js.length + 1))) ^
+                        2
+'PartitionFilter.periodic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.affine_lower :
+  ∃ K,
+    ∀ (js : List Nat),
+      (∀ (j : Nat), j ∈ js → 0 < j) →
+        ∀ (c t n : Nat),
+          4 * t ^ 2 < n →
+            t ≤
+              K *
+                ((1 + 2 * PartitionFilter.errors 1 0 (PartitionFilter.output (0 :: js)) (fun x => c) n) *
+                    (js.length + 1)) ^
+                  2
+'PartitionFilter.affine_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.arbitrary_errors (s m : Nat) :
+  ∃ N,
+    ∀ (n : Nat),
+      n ≥ N →
+        ∀ (js : List Nat),
+          js.length ≤ s →
+            (∀ (j : Nat), j ∈ js → 0 < j) →
+              ∀ (c : Nat), m ≤ PartitionFilter.errors 1 0 (PartitionFilter.output (0 :: js)) (fun x => c) n
+'PartitionFilter.arbitrary_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeckeSupport.split_odd (n : Nat) (hn : n % 2 = 1) :
+  ∃ v ps, 0 < v ∧ HeckeSupport.Factors ps ∧ n = v ^ 2 * HeckeSupport.prod ps
+'HeckeSupport.split_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeckeSupport.sparse_support {r n : Nat} {f : HeckeSupport.Coeff} (h : HeckeSupport.Killed (r + 1) f) (hn : n % 2 = 1)
+  (a : f n = true) : ∃ v ps, 0 < v ∧ HeckeSupport.Factors ps ∧ n = v ^ 2 * HeckeSupport.prod ps ∧ ps.length ≤ r
+'HeckeSupport.sparse_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeckeSupport.squarefree_coeff {ps : List Nat} (valid : HeckeSupport.Factors ps) (f : HeckeSupport.Coeff) :
+  HeckeSupport.chain ps f 1 = f (HeckeSupport.prod ps)
+'HeckeSupport.squarefree_coeff' depends on axioms: [propext, Quot.sound]
+HeckeSupport.commute {p q : Nat} (hp : DelayProof.Prime p) (hq : DelayProof.Prime q) (f : HeckeSupport.Coeff) :
+  HeckeSupport.T p (HeckeSupport.T q f) = HeckeSupport.T q (HeckeSupport.T p f)
+'HeckeSupport.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeckeSupport.quadratic_killed {f g : HeckeSupport.Coeff} {r : Nat} (kill : HeckeSupport.Killed (r + 1) f)
+  (h : HeckeSupport.Quadratic f g) : HeckeSupport.Killed (r - 1) g
+'HeckeSupport.quadratic_killed' depends on axioms: [propext, Quot.sound]
+HeckeSupport.squarefree_seed {f : HeckeSupport.Coeff} {r : Nat} {ps : List Nat} (kill : HeckeSupport.Killed (r + 1) f)
+  (hit : HeckeSupport.five r f 1 = true)
+  (lead :
+    ∀ (p : Nat),
+      HeckeSupport.oddPrime p →
+        p % 8 = 5 → HeckeSupport.Quadratic f (HeckeSupport.plus (HeckeSupport.T p f) (HeckeSupport.T 5 f)))
+  (len : ps.length = r) (valid : HeckeSupport.Factors ps) (classes : ∀ (p : Nat), p ∈ ps → p % 8 = 5) :
+  f (HeckeSupport.prod ps) = true
+'HeckeSupport.squarefree_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PredictorSieve.moment_bound (ρ : Nat → Nat) (ps : List Nat) (B : Nat)
+  (localOK : ∀ (p : Nat), p ∈ ps → DelayProof.Prime p ∧ p ≤ 2 ^ B ∧ ρ p ≤ 2) (nd : ps.Nodup) :
+  PredictorSieve.moment ρ ps ≤ 4 * B * PredictorSieve.total ps
+'PredictorSieve.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PredictorSieve.half_weight (ρ : Nat → Nat) (ps : List Nat) (B : Nat)
+  (localOK : ∀ (p : Nat), p ∈ ps → DelayProof.Prime p ∧ p ≤ 2 ^ B ∧ ρ p ≤ 2) (nd : ps.Nodup) (pos : 0 < B) :
+  PredictorSieve.total ps ≤ 2 * PredictorSieve.kept ρ (2 ^ (16 * B)) ps 1
+'PredictorSieve.half_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+PredictorSieve.euler_lower (ps : List Nat) (B : Nat) (prime : ∀ (p : Nat), p ∈ ps → DelayProof.Prime p)
+  (cover : ∀ (p : Nat), DelayProof.Prime p → p ≤ 2 ^ B → p ∈ ps) :
+  B * PredictorSieve.denom PredictorSieve.one ps ≤ 2 * PredictorSieve.total ps
+'PredictorSieve.euler_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PredictorSieve.quadratic_lower (ρ : Nat → Nat) (ps : List Nat) (B : Nat)
+  (ok : ∀ (p : Nat), p ∈ ps → DelayProof.Prime p ∧ p ≤ 2 ^ B ∧ (ρ p = 1 ∨ ρ p = 2))
+  (cover : ∀ (p : Nat), DelayProof.Prime p → p ≤ 2 ^ B → p ∈ ps) (nd : ps.Nodup) (pos : 0 < B) :
+  B ^ 2 * PredictorSieve.denom ρ ps * PredictorSieve.denom PredictorSieve.one (PredictorSieve.exceptional ρ ps) ≤
+    8 * PredictorSieve.kept ρ (2 ^ (16 * B)) ps 1 * PredictorSieve.total (PredictorSieve.exceptional ρ ps)
+'PredictorSieve.quadratic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PredictorSieve.sieve_lower (ρ : Nat → Nat) (ps : List Nat) (B Q : Nat)
+  (ok : ∀ (p : Nat), p ∈ ps → DelayProof.Prime p ∧ p ≤ 2 ^ B ∧ (ρ p = 1 ∨ ρ p = 2)) (hr : ∀ (p : Nat), p ∈ ps → ρ p < p)
+  (cover : ∀ (p : Nat), DelayProof.Prime p → p ≤ 2 ^ B → p ∈ ps) (nd : ps.Nodup) (pos : 0 < B) (le : 2 ^ (16 * B) ≤ Q) :
+  0 < PredictorSieve.denom ρ ps ∧
+    B ^ 2 * PredictorSieve.denom ρ ps * PredictorSieve.denom PredictorSieve.one (PredictorSieve.exceptional ρ ps) ≤
+      8 * PredictorSieve.kept ρ Q ps 1 * PredictorSieve.total (PredictorSieve.exceptional ρ ps)
+'PredictorSieve.sieve_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.memory_bound (js : List Nat) (M n c : Nat) (hp : ∀ (j : Nat), j ∈ js → 0 < j)
+  (hm : ∀ (j : Nat), j ∈ js → j ≤ M)
+  (correct : ∀ (i : Nat), M ≤ i → i < n → PartitionFilter.delayed i (0 :: js) % 2 = c % 2) : n ≤ (4 * M + 5) ^ 2
+'PartitionFilter.memory_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.trimmed (s L m : Nat) :
+  ∃ N,
+    ∀ (n : Nat),
+      n ≥ N →
+        ∀ (js : List Nat),
+          js.length ≤ s →
+            (∀ (j : Nat), j ∈ js → 0 < j) →
+              ∀ (c : Nat),
+                m ≤
+                  PartitionFilter.errors 1 0 (PartitionFilter.output (0 :: js)) (fun x => c) n -
+                    PartitionFilter.errors 1 0 (PartitionFilter.output (0 :: js)) (fun x => c) L
+'PartitionFilter.trimmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+34 reports passed
+Replayed PartitionFilter.sigma_odd
+Replayed PartitionFilter.square_count
+Replayed PartitionFilter.divisor_bound
+Replayed PartitionFilter.rate
+Replayed PartitionFilter.Conv.convolution
+Replayed PartitionFilter.Conv.odd_source
+Replayed PartitionFilter.Conv.frequency
+Replayed PartitionFilter.LogD.log_identity
+Replayed PartitionFilter.LogD.clear
+Replayed PartitionFilter.LogD.square_even
+Replayed PartitionFilter.LogD.hits
+Replayed PartitionFilter.LogD.mistake
+Replayed PartitionFilter.LogD.uniform
+Replayed PartitionFilter.LogD.square_support
+Replayed PartitionFilter.LogD.cleared_weight
+Replayed PartitionFilter.LogD.cover
+Replayed PartitionFilter.LogD.power_law
+Replayed PartitionFilter.odd_lower
+Replayed PartitionFilter.periodic_lower
+Replayed PartitionFilter.affine_lower
+Replayed PartitionFilter.arbitrary_errors
+Replayed PartitionFilter.memory_bound
+Replayed PartitionFilter.trimmed
+Replayed HeckeSupport.split_odd
+Replayed HeckeSupport.sparse_support
+Replayed HeckeSupport.squarefree_coeff
+Replayed HeckeSupport.commute
+Replayed HeckeSupport.quadratic_killed
+Replayed HeckeSupport.squarefree_seed
+Replayed PredictorSieve.moment_bound
+Replayed PredictorSieve.half_weight
+Replayed PredictorSieve.euler_lower
+Replayed PredictorSieve.quadratic_lower
+Replayed PredictorSieve.sieve_lower
+Kernel replay from Std complete (848 input declarations).

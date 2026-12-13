@@ -981,6 +981,204 @@ theorem partition_delay (o : Ordinary.OddSection) (e : Ordinary.EtaHecke)
 
 end ShortReturn
 
+-- Cutoff/EulerBridge.lean
+
+namespace Ordinary
+
+/-- Generating series represented by their integer coefficients. -/
+abbrev Series := Nat → Int
+
+def boundedSeries (b : Nat) : Series := fun n => (enumerate n b n).length
+
+def strip (j : Nat) (f : Series) : Series :=
+  fun n => f n - if j ≤ n then f (n-j) else 0
+
+/-- Multiply by (1-X^b) down to (1-X) in descending order. -/
+def euler : Nat → Series → Series
+  | 0, f => f
+  | b+1, f => euler b (strip (b+1) f)
+
+private theorem fuel_invariant (n b t : Nat) (ht : n ≤ t) :
+    enumerate t b n = enumerate n b n := by
+  induction n using Nat.strongRecOn generalizing b t with
+  | ind n ih =>
+    cases n with
+    | zero => cases t <;> simp [enumerate]
+    | succ n =>
+      cases t with
+      | zero => omega
+      | succ t =>
+        simp only [enumerate, Nat.succ_ne_zero, ↓reduceIte]
+        congr 1
+        funext i
+        rw [ih (n+1-(i+1)) (by omega) (i+1) t (by omega),
+            ih (n+1-(i+1)) (by omega) (i+1) n (by omega)]
+
+theorem strip_largest (b : Nat) :
+    strip (b+1) (boundedSeries (b+1)) = boundedSeries b := by
+  funext n
+  unfold strip boundedSeries
+  cases n with
+  | zero => simp [enumerate]
+  | succ n =>
+    by_cases hb : b+1 ≤ n+1
+    · rw [if_pos hb, enumerate]; conv => rhs; rw [enumerate]
+      simp only [Nat.succ_ne_zero, ↓reduceIte, Nat.min_eq_left hb,
+        Nat.min_eq_left (show b ≤ n+1 by omega), List.range_succ,
+        List.flatMap_append, List.flatMap_cons, List.flatMap_nil, List.append_nil,
+        List.length_append, List.length_map]
+      rw [fuel_invariant (n+1-(b+1)) (b+1) n (by omega)]
+      omega
+    · rw [if_neg hb, enumerate]; conv => rhs; rw [enumerate]
+      simp only [Nat.min_eq_right (show n+1 ≤ b+1 by omega),
+        Nat.min_eq_right (show n+1 ≤ b by omega), Int.sub_zero]
+
+theorem finite_inverse (b : Nat) :
+    euler b (boundedSeries b) = fun n => if n = 0 then 1 else 0 := by
+  induction b with
+  | zero =>
+    funext n
+    cases n <;> simp [euler,boundedSeries,enumerate]
+  | succ b ih => rw [euler,strip_largest,ih]
+
+theorem local_euler (b n : Nat) {f g : Series} (h : ∀ k ≤ n, f k = g k) :
+    euler b f n = euler b g n := by
+  induction b generalizing f g with
+  | zero => exact h n (Nat.le_refl n)
+  | succ b ih =>
+    rw [euler,euler]
+    apply ih
+    intro k hk
+    simp only [strip,h k hk,h (k-(b+1)) (by omega)]
+
+/-- Euler's inverse product at every truncation deep enough for coefficient n. -/
+theorem partition_inverse (b n : Nat) (hn : n ≤ b) :
+    euler b (fun k => p k) n = if n = 0 then 1 else 0 := by
+  have h : ∀ k ≤ n, (p k : Int) = boundedSeries b k := by
+    intro k hk
+    cases k with
+    | zero => simp [p,partitions,enumerate,boundedSeries]
+    | succ k =>
+      unfold p partitions boundedSeries
+      rw [enumerate]; conv => rhs; rw [enumerate]
+      simp only [Nat.min_self,Nat.min_eq_right (show k+1 ≤ b by omega)]
+  rw [local_euler b n h,finite_inverse]
+
+def IsInverse (f : Series) : Prop :=
+  ∀ n, euler n f n = if n = 0 then 1 else 0
+
+theorem diagonal (n b : Nat) (f g : Series) (h : ∀ k < n, f k = g k) :
+    euler b f n - euler b g n = f n - g n := by
+  induction b generalizing f g with
+  | zero => rfl
+  | succ b ih =>
+    have h' : ∀ k < n, strip (b+1) f k = strip (b+1) g k := by
+      intro k hk
+      simp only [strip,h k hk,h (k-(b+1)) (by omega)]
+    rw [euler,euler,ih _ _ h']
+    unfold strip
+    split
+    · rw [h (n-(b+1)) (by omega)]; omega
+    · omega
+
+/-- Any formal inverse from a q-series proof has the combinatorial coefficients. -/
+theorem inverse_unique (f : Series) (h : IsInverse f) : f = fun n => (p n : Int) := by
+  funext n
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
+    have d := diagonal n n f (fun i => p i) ih
+    rw [h n, partition_inverse n n (Nat.le_refl n)] at d
+    dsimp only at d
+    omega
+
+theorem spec (f : Series) : IsInverse f ↔ f = fun n => (p n : Int) := by
+  refine ⟨inverse_unique f,?_⟩
+  rintro rfl n
+  exact partition_inverse n n (Nat.le_refl n)
+end Ordinary
+
+-- Cutoff/Repeat.lean
+
+namespace DelayProof
+
+private theorem pow_reduce (x a m : Nat) : x^a%m = (x%m)^a%m := by
+  induction a with
+  | zero => rfl
+  | succ a ih => rw [Nat.pow_succ, Nat.pow_succ, Nat.mul_mod, ih, Nat.mod_mul_mod]
+private theorem unit240 {Q : Nat} (h5 : Q%5 ≠ 0) (h24 : Q^2%24 = 1) :
+    Q^240%120 = 1 := by
+  have t : Q^4%5 = 1 := by
+    rw [pow_reduce]
+    have h : Q%5 = 1 ∨ Q%5 = 2 ∨ Q%5 = 3 ∨ Q%5 = 4 := by omega
+    rcases h with h|h|h|h <;> rw [h] <;> decide
+  have z : Q^4%24 = 1 := by
+    rw [show Q^4 = Q^2*Q^2 from Nat.pow_add Q 2 2, Nat.mul_mod,h24]
+  have w : Q^4%120 = 1 := by omega
+  rw [show Q^240 = (Q^4)^60 from Nat.pow_mul Q 4 60, pow_reduce,w,Nat.one_pow]
+
+theorem repeat_index {Q c k : Nat} (big : 120 < Q) (hc : c < 120)
+    (nz : (120*k+c)%5 ≠ 0) (h5 : Q%5 ≠ 0) (h24 : Q^2%24 = 1) :
+    ∃ l > k, 120*l+c = Q^240*(120*k+c) := by
+  have e : Q^240*(120*k+c)%120 = c := by
+    rw [Nat.mul_mod, unit240 h5 h24, Nat.mul_add_mod, Nat.mod_eq_of_lt hc, Nat.one_mul,
+      Nat.mod_eq_of_lt hc]
+  have h : 1 < Q^240 := by
+    have d := Nat.pow_le_pow_right (by omega : 0 < Q) (by decide : 1 ≤ 240)
+    rw [Nat.pow_one] at d
+    omega
+  have u := Nat.mul_lt_mul_of_pos_right h (show 0 < 120*k+c by omega)
+  rw [Nat.one_mul] at u
+  exact ⟨Q^240*(120*k+c)/120,by omega,by omega⟩
+
+theorem recurrent {p A : Nat → Nat} (h : Inputs p A) (K : Nat) :
+    ∃ m r j, K < j ∧ FirstFailure p m r j ∧
+      ∀ k, ∃ l > k, (p (m*l+r)%m = 0 ↔ p (m*k+r)%m = 0) := by
+  obtain ⟨Q,pr,gt,h5,h24⟩ := large_prime K
+  have big : 120 < Q := by omega
+  obtain ⟨u,v,t⟩ := h.transfer Q pr big
+  have lay := layers239 t
+  obtain ⟨a,ha,sieve⟩ := h.sieve Q 239 pr big (by decide)
+  have npos : 1 < 5^a*Q^239 := by
+    have d := Nat.pow_le_pow_right (by decide : 0 < 5) (show 1 ≤ a by omega)
+    have w := Nat.mul_le_mul_left (5^a) (Nat.pow_pos (n := 239) (show 0 < Q by omega))
+    rw [Nat.mul_one] at w
+    omega
+  obtain ⟨c,r,j,hc,hr,e,nz,_,hj⟩ :=
+    choose_index (K := 0) big npos (index_mod ha (by decide : 239%2=1) h24) h5
+  have iff_at (k : Nat) := test_iff h h5 ha (e k) (sieve _ _ (nz k) (e k))
+  refine ⟨_,r,j,by omega,⟨?_,hr,?_,?_⟩,?_⟩
+  · omega
+  · intro k hk
+    apply (iff_at k).mpr
+    rw [lay.1 _ (before h5 h24 hj k hk)]
+  · rw [Ne, iff_at, hj, Nat.mul_comm 19 Q, ← Nat.mul_assoc, ← Nat.pow_succ,
+        lay.2, h.leading]
+    decide
+  · intro k
+    obtain ⟨l,lt,eq⟩ := repeat_index big hc (nz k) h5 h24
+    refine ⟨l,lt,?_⟩
+    rw [iff_at,iff_at,eq,Nat.mul_left_comm (Q^239) (Q^240),lay.2]
+
+theorem infinite_failures {p A : Nat → Nat} (h : Inputs p A) (K : Nat) :
+    ∃ m r j, K < j ∧ FirstFailure p m r j ∧ ∀ B, ∃ l ≥ B, p (m*l+r)%m ≠ 0 := by
+  obtain ⟨m,r,j,hj,w,f⟩ := recurrent h K
+  refine ⟨m,r,j,hj,w,?_⟩
+  intro B
+  induction B with
+  | zero => exact ⟨j,Nat.zero_le _,w.2.2.2⟩
+  | succ B ih =>
+    obtain ⟨k,hk,bad⟩ := ih
+    obtain ⟨l,lt,e⟩ := f k
+    exact ⟨l,by omega,fun z => bad (e.mp z)⟩
+
+end DelayProof
+
+theorem Ordinary.infinite_failures (o : Ordinary.OddSection) (e : Ordinary.EtaHecke)
+    (s : Ordinary.SectionSpace) (K : Nat) :
+    ∃ m r j, K < j ∧ DelayProof.FirstFailure Ordinary.p m r j ∧
+      ∀ B, ∃ l ≥ B, Ordinary.p (m*l+r)%m ≠ 0 :=
+  DelayProof.infinite_failures (Ordinary.bridge o e s) K
+
 #print Universal.Cutoff
 #print Ordinary.OddSection
 #print Ordinary.EtaHecke
@@ -994,3 +1192,7 @@ end ShortReturn
 #check ShortReturn.period
 #check ShortReturn.partition_delay
 #print axioms ShortReturn.partition_delay
+#check Ordinary.spec
+#print axioms Ordinary.spec
+#check Ordinary.infinite_failures
+#print axioms Ordinary.infinite_failures

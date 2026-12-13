@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=0.96in,right=0.96in,top=0.86in,bottom=0.86in]{geometry}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{182535}
+\definecolor{blue}{HTML}{15538A}
+\hypersetup{colorlinks=true,urlcolor=blue,pdftitle={Partition parity in dyadic progressions},pdfauthor={Accidental Mathematician}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.3pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{{\color{blue}\sffamily\bfseries\small ACCIDENTAL MATHEMATICIAN\hfill RESEARCH NOTE \quad #1 / 3}\par\vspace{1pt}{\color{blue}\hrule}\vspace{8pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\large\bfseries\color{blue}#1}\par}
+\newcommand{\F}{\mathbb F_5}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pclass}{\pmod{24}}
+\begin{document}\color{ink}
+\head{1}
+{\fontsize{22}{26}\selectfont\bfseries Partition parity in dyadic progressions\par}
+{\small Research draft for independent review \hfill 13 December 2026}\par
+\textbf{Proposed theorem.} Let $D$ be a fixed power of two, $0\le r<D$, and let $p(n)$ denote the ordinary partition number. Then
+\[
+ \#\{0\le n<X:n\equiv r\pmod D,\ p(n)\equiv e\pmod2\}
+ \gg_D \frac{X^{3/4}}{\log X\log\log X}
+\]
+for $e=0$. For $e=1$ we obtain the same result for every $D\le4096$ by a finite certificate. The implicit constants can depend on $D$.
+
+Wang [1] proves a global lower bound of this order. We adapt his prime-pair argument to a prescribed progression. A mismatch of two limiting proportions forces even values. For odd values, a single certified pair per class suffices. These estimates leave open the Parkin--Shanks prediction of equal limiting frequencies.
+
+\sect{1. A family of identities}
+We may take $D\ge4$ since the smaller classes are unions of classes modulo four. Set $a=4D$, $M_0=6a=24D$ and $\U=\{u\ge1:\gcd(u,6)=1\}$. Work over $\mathbb F_2$, with $C=\eta(24z)$, $M=1/C$ and $c_j(t)=[q^t]C^j$. Then $C^a=\sum_{u\in\U}q^{au^2}$ by Euler's pentagonal theorem and Frobenius.
+
+For primes $d,s\in[Y,2Y]$, $Y>3$, with $d+s\equiv a\pmod{24}$, put
+\[
+ L(d,s)=\sum_{\substack{u\in\U\\au^2<s}}
+ p\left(\frac{d(s-au^2)+1}{24}\right),\qquad
+ R(d,s)=\sum_{0<j<a}c_j(d)c_{a-j}(s).
+\]
+We claim that, with $\gamma$ the indicator of $d+s=au^2$ for $u\in\U$,
+\[
+ L(d,s)+L(s,d)\equiv R(d,s)+\gamma\pmod2. \tag{1}
+\]
+Indeed, take the Faber polynomials from [1, (2.5), (2.11)], with $P_i(M)=q^{-i}+\sum_{t>0}B(i,t)q^t=\sum_{j=0}^i c_j(i)C^{-j}$. Cancel principal parts as in [1, Proposition 3.1] to get
+\[
+ C^aP_d(M)-\sum_{u\in\U,\ au^2<d}P_{d-au^2}(M)
+ =\sum_{0<j<a}c_j(d)C^{a-j}.
+\]
+The left side is a Laurent polynomial in $C$ without negative $q$-powers, so contains no negative $C$-powers. The subtracted polynomials have only negative $C$-powers. Also $c_0(d)=c_a(d)=0$ by support.
+\newpage
+\head{2}
+\sect{2. Locating every summand}
+Take $[q^s]$ and use $B(i,s)=B(s,i)$ modulo two [1, Lemma 2.1]. Since $u^2\equiv1\pclass$, $d(s-au^2)\equiv-d^2\equiv23\pclass$. If $s-au^2>0$ were divisible by $d$, the quotient would be positive, less than two and congruent to 23 modulo 24. Interchanging $s,d$ gives the other exclusion. Thus [1, (2.24)] identifies both sums with the partition sums in (1). The principal term $q^{-d}$ contributes $\gamma$.
+
+Choose $s\equiv a-d_0\pclass$, where $d_0=5$ if $a\equiv16\pclass$ and $d_0=7$ if $a\equiv8\pclass$. These give reduced classes 11 and 1, respectively. Fix any reduced lift of $s$ modulo $M_0$ and impose
+\[
+ d\equiv(24r-1)(s-a)^{-1}\pmod{M_0}. \tag{2}
+\]
+This gives a reduced class equal to $d_0$ modulo 24. More generally any two reduced classes with $d+s\equiv a\pmod{24}$ satisfying (2) work. Indeed $d\equiv s\bmod6$ because $3\nmid a$, and $u^2\equiv1\bmod6$. Both numerators in the partition sums therefore equal $d(s-a)+1$ modulo $6a$. All indices are $r$ modulo $D$.
+
+\sect{3. Two incompatible proportions}
+Condition on the two prime classes just chosen, drawing each prime independently in $[Y,2Y]$. The proportion of pairs with $R=1$ has a dyadic rational limit. To see this, only $j\equiv d\pmod{24}$ and $a-j\equiv s\pmod{24}$ can contribute. Both exponents are coprime to 6. By [2, Sections 6.1 (viii)--(ix) and 6.2], the corresponding powers of $C$ belong to $K(9)$, and the prime coefficients are determined by Frobenius classes in finite Galois extensions of 2-power degree unramified outside 2 and 3. Here $\eta(3z)^8=C$ modulo two.
+
+Take the compositum of these finitely many extensions and $\mathbb Q(\zeta_{M_0})$. Its Galois group has 2-power order. By Chebotarev, conditioning on a fixed reduced class gives uniform counting measure on a coset of the cyclotomic kernel for class functions. This applies on dyadic intervals by subtracting asymptotics. Thus the limiting probability of $R=1$ counts a subset of a product of two cosets, each of 2-power size.
+
+On the other hand, $\psi(t)=\#\{u\in\U:au^2<t\}\bmod2$ is 1 when the fractional part of $\sqrt{t/a}/6$ lies between $1/6$ and $5/6$, away from endpoints. Its limiting probability is $2/3$ in every fixed reduced prime class. As in [1, Lemmas 3.2--3.3], apply equidistribution to $h\sqrt{t/a}/6+bt/M_0$ along primes for $h\ne0$, $b$ integral, then use additive characters and Weyl's criterion.
+\newpage
+\head{3}
+\sect{4. Extracting both kinds of witnesses}
+The probability that $\psi(d)\ne\psi(s)$ tends to $4/9$, which is not dyadic. The probability of disagreement between this indicator and $R$ is at least the absolute difference of their probabilities. This has a strictly positive lower limit for fixed $D,r$. No independence between $R$ and the indicator is required. Discarding $\gamma=1$ costs $O_a(Y^{3/2})$ pairs. By the prime number theorem in arithmetic progressions, $\gg_D Y^2/\log^2Y$ pairs remain for which (1) differs from the parity of the number of summands. At least one summand must be even.
+
+For an odd witness, it suffices to exhibit primes $d_*,s_*>3$ satisfying the support condition, (2) and $R(d_*,s_*)=1$. This pair need not be comparable in size. Its two Frobenius classes in the compositum above have positive densities and preserve the residue classes and all required coefficients. Thus $\gg_D Y^2/\log^2Y$ comparable prime pairs have $R=1$ and $\gamma=0$, giving an odd summand. The accompanying \texttt{seeds.txt} lists 8,188 pairs covering every class for $D=4,8,\ldots,4096$. The verifier \texttt{seeds.py} checks primality, both congruences and the sum $R$ by truncated Euler products. No extension to untested moduli is assumed for odd witnesses.
+
+\sect{5. Bounding multiplicity}
+Choose one desired index from each successful pair and write $W$ for the set obtained. Orient the primes $(\ell,\ell^*)$ according to the sum supplying the index $n$. Then $0<24n-1=\ell(\ell^*-au^2)<4Y^2$. Pick $v=1$ or $2$ so that $va$ is a square. Thus $v\ell^*$ is the sum of a square and an element of
+\[
+ A_\ell=\{v(24n-1)/\ell:n\in W,\ \ell\mid24n-1,\ (24n-1)/\ell<2Y\}.
+\]
+Each $24n-1$ has at most two prime factors in $[Y,2Y]$ for $Y>4$. Hence $\sum_\ell |A_\ell|\le2|W|$. Use [3, Theorem 2] with multiplier $v$ and upper limit $4Y$ to bound the opposite primes. Summing over $\ell$ and applying Cauchy--Schwarz gives, allowing at most two original orders,
+\[
+ \frac{Y^2}{\log^2Y}\ll_D\frac{\sqrt Y}{\log Y}
+ \left(|W|\log\log Y+Y^{1/4}\sqrt{|W|Y/\log Y}\right).
+\]
+The first term forces $|W|\gg_D Y^{3/2}/(\log Y\log\log Y)$ if dominant. The second gives the stronger $|W|\gg_D Y^{3/2}/\log Y$ if dominant. Take $Y=\sqrt X$, so every $n<X$. $\square$
+
+{\footnotesize
+[1] L. Wang, \href{https://arxiv.org/abs/2611.10899}{New lower bounds for even and odd values of the partition function} (2026).\par
+[2] S. Charlton, L. Mauth and A. Medvedovsky, \href{https://arxiv.org/abs/2411.17638}{On the parity of coefficients of eta powers} (2025).\par
+[3] J. Bella\"iche, B. Green and K. Soundararajan, \href{https://arxiv.org/abs/1704.07440}{Nonzero coefficients of half-integral weight modular forms mod $\ell$} (2018).\par
+AI-assisted research draft for Arjan Chaudhary. The proof and priority await independent review. The certificate is checked by Python. This argument has not been formalized in Lean.\par}
+\end{document}

@@ -1,0 +1,3 @@
+'ParityFour.lift' depends on axioms: [propext, Quot.sound]
+'ParityFour.localize' depends on axioms: [propext, Quot.sound]
+'ParityFour.both' depends on axioms: [propext, Classical.choice, Quot.sound]

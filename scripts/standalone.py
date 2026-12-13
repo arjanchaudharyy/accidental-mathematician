@@ -7,7 +7,7 @@ print("""import Std
    The three unproved hypotheses are printed at the end of the file. -/
 """)
 for name in ("Universal", "Index", "Prime", "Orbit", "Return", "Combine",
-             "NoCutoff", "FiniteReturn", "HeckeCycle", "Ordinary", "Bridge", "ShortReturn"):
+             "NoCutoff", "FiniteReturn", "HeckeCycle", "Ordinary", "Bridge", "ShortReturn", "EulerBridge", "Repeat"):
     src = (root / (name + ".lean")).read_text()
     if name == "Universal":
         assert "\ndef width " in src
@@ -27,4 +27,8 @@ print("""#print Universal.Cutoff
 #print axioms Ordinary.no_cutoff
 #check ShortReturn.period
 #check ShortReturn.partition_delay
-#print axioms ShortReturn.partition_delay""")
+#print axioms ShortReturn.partition_delay
+#check Ordinary.spec
+#print axioms Ordinary.spec
+#check Ordinary.infinite_failures
+#print axioms Ordinary.infinite_failures""")

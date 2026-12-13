@@ -124,3 +124,86 @@ open PathRatio
 #check ShortReturn.shorter
 #print axioms ShortReturn.partition_delay
 #check ShortReturn.partition_delay
+#print axioms Ordinary.strip_largest
+#check Ordinary.strip_largest
+#print axioms Ordinary.finite_inverse
+#check Ordinary.finite_inverse
+#print axioms Ordinary.partition_inverse
+#check Ordinary.partition_inverse
+#print axioms Ordinary.inverse_unique
+#check Ordinary.inverse_unique
+#print axioms Ordinary.spec
+#check Ordinary.spec
+#print axioms DelayProof.repeat_index
+#check DelayProof.repeat_index
+#print axioms DelayProof.recurrent
+#check DelayProof.recurrent
+#print axioms DelayProof.infinite_failures
+#check DelayProof.infinite_failures
+#print axioms Ordinary.infinite_failures
+#check Ordinary.infinite_failures
+#print ParkinShanks.odds
+#print ParkinShanks.discrepancy
+#print ParkinShanks.Balanced
+#print ParkinShanks.energy
+#print ParkinShanks.DyadicEnergy
+#print axioms ParkinShanks.step
+#check ParkinShanks.step
+#print axioms ParkinShanks.spike
+#check ParkinShanks.spike
+#print axioms ParkinShanks.monotone
+#check ParkinShanks.monotone
+#print axioms ParkinShanks.of_energy
+#check ParkinShanks.of_energy
+#print axioms ParkinShanks.to_energy
+#check ParkinShanks.to_energy
+#print axioms ParkinShanks.criterion
+#check ParkinShanks.criterion
+#print ParkinShanks.firstBlock
+#print ParkinShanks.liftBit
+#print ParkinShanks.liftEnergy
+#print ParkinShanks.SmallExcess
+#print axioms Ordinary.square_action
+#check Ordinary.square_action
+#print axioms Ordinary.parity_scale
+#check Ordinary.parity_scale
+#print axioms ParkinShanks.lift_bit
+#check ParkinShanks.lift_bit
+#print axioms ParkinShanks.lift_count
+#check ParkinShanks.lift_count
+#print axioms ParkinShanks.lift_energy
+#check ParkinShanks.lift_energy
+#print axioms ParkinShanks.balance_of_excess
+#check ParkinShanks.balance_of_excess
+#print axioms ParkinShanks.excess_of_balance
+#check ParkinShanks.excess_of_balance
+#print axioms ParkinShanks.scale_criterion
+#check ParkinShanks.scale_criterion
+#print axioms ParkinShanks.quadratic_suffices
+#check ParkinShanks.quadratic_suffices
+#print ParkinShanks.row
+#print ParkinShanks.pairs
+#print ParkinShanks.mass
+#print ParkinShanks.Q6
+#print axioms ParkinShanks.insert_factor
+#check ParkinShanks.insert_factor
+#print axioms ParkinShanks.omitted_inverse
+#check ParkinShanks.omitted_inverse
+#print axioms ParkinShanks.row_identity
+#check ParkinShanks.row_identity
+#print axioms ParkinShanks.pair_count
+#check ParkinShanks.pair_count
+#print axioms ParkinShanks.one_prefix
+#check ParkinShanks.one_prefix
+#print axioms ParkinShanks.mass_identity
+#check ParkinShanks.mass_identity
+#print axioms ParkinShanks.quadratic_iff
+#check ParkinShanks.quadratic_iff
+#print axioms ParkinShanks.omission_suffices
+#check ParkinShanks.omission_suffices
+#print axioms ParkinShanks.prefix_min
+#check ParkinShanks.prefix_min
+#print axioms ParkinShanks.tail_max
+#check ParkinShanks.tail_max
+#print axioms ParkinShanks.envelope
+#check ParkinShanks.envelope

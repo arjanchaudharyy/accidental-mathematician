@@ -1,0 +1,2 @@
+4096 terms, 104 positive delays, only error at 0
+65534 masks checked over lengths 2 through 16

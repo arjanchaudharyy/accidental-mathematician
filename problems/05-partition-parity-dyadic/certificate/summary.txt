@@ -1,0 +1,14 @@
+Finite seed audit passed. Each pair has R = 1 in F2.
+D       a    classes    largest prime
+   4    16          4               83
+   8    32          8              157
+  16    64         16              233
+  32   128         32              457
+  64   256         64              809
+ 128   512        128             1531
+ 256  1024        256             2339
+ 512  2048        512             3877
+1024  4096       1024             7001
+2048  8192       2048            12889
+4096 16384       4096            23327
+Checked 8188 pairs in 11 moduli.

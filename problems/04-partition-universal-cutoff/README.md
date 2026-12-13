@@ -71,7 +71,7 @@ For the optional cube variant, `exact_cube` also takes `Transfer A Q 0 1`, which
 From the repository root, use Lean 4.19.0 with Std.
 
 ```sh
-lake build Research.Bridge
+lake build Cutoff.Bridge
 lake env lean problems/04-partition-universal-cutoff/Inspect.lean
 ```
 

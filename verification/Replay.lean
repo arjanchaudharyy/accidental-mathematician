@@ -6,7 +6,7 @@ open Lean
 def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
   let bitsOnly := args == ["bits"]
-  let ours (mod : Name) : Bool := [`PathRatio, `FiveTerm, `Cutoff].any (·.isPrefixOf mod)
+  let ours (mod : Name) : Bool := [`PathRatio, `FiveTerm, `Cutoff, `ParkinShanks, `Prediction].any (·.isPrefixOf mod)
   unless bitsOnly || args == ["rest"] do
     throw (IO.userError "Run scripts/formal.sh to check both stages.")
   let base ← importModules #[{ module := if bitsOnly then `Std else `Cutoff.ParityRun }] {}
@@ -65,7 +65,42 @@ def main (args : List String) : IO Unit := do
                `ShortReturn.period,
                `ShortReturn.layers,
                `ShortReturn.shorter,
-               `ShortReturn.partition_delay] do
+               `ShortReturn.partition_delay,
+               `Ordinary.strip_largest,
+               `Ordinary.finite_inverse,
+               `Ordinary.partition_inverse,
+               `Ordinary.inverse_unique,
+               `Ordinary.spec,
+               `DelayProof.repeat_index,
+               `DelayProof.recurrent,
+               `DelayProof.infinite_failures,
+               `Ordinary.infinite_failures,
+               `ParkinShanks.step,
+               `ParkinShanks.spike,
+               `ParkinShanks.monotone,
+               `ParkinShanks.of_energy,
+               `ParkinShanks.to_energy,
+               `ParkinShanks.criterion,
+               `Ordinary.square_action,
+               `Ordinary.parity_scale,
+               `ParkinShanks.lift_bit,
+               `ParkinShanks.lift_count,
+               `ParkinShanks.lift_energy,
+               `ParkinShanks.balance_of_excess,
+               `ParkinShanks.excess_of_balance,
+               `ParkinShanks.scale_criterion,
+               `ParkinShanks.quadratic_suffices,
+               `ParkinShanks.insert_factor,
+               `ParkinShanks.omitted_inverse,
+               `ParkinShanks.row_identity,
+               `ParkinShanks.pair_count,
+               `ParkinShanks.one_prefix,
+               `ParkinShanks.mass_identity,
+               `ParkinShanks.quadratic_iff,
+               `ParkinShanks.omission_suffices,
+               `ParkinShanks.prefix_min,
+               `ParkinShanks.tail_max,
+               `ParkinShanks.envelope] do
     if ((name == `PartitionBits.computed) != bitsOnly) then continue
     unless checked.contains name do throw (IO.userError s!"Missing {name}")
     IO.println s!"Replayed {name}"

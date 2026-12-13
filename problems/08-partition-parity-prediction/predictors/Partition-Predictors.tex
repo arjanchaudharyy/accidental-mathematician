@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=0.96in,right=0.96in,top=0.86in,bottom=0.86in]{geometry}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{182535}
+\definecolor{blue}{HTML}{15538A}
+\hypersetup{colorlinks=true,urlcolor=blue,pdftitle={Predicting partition parity in dyadic progressions},pdfauthor={Accidental Mathematician}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.3pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{{\color{blue}\sffamily\bfseries\small ACCIDENTAL MATHEMATICIAN\hfill WORKING PAPER \quad #1 / 5}\par\vspace{1pt}{\color{blue}\hrule}\vspace{8pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\large\bfseries\color{blue}#1}\par}
+\newcommand{\F}{\mathbb F_5}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pclass}{\pmod{24}}
+\begin{document}\color{ink}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\wh}{\lambda}
+\newcommand{\wt}{\operatorname{wt}}
+\head{1}
+{\fontsize{21}{24}\selectfont\bfseries Predicting partition parity in dyadic progressions\par}
+{\small Arjan Chaudhary's research project \hfill AI-assisted draft for review, 13 December 2026}\par
+\sect{1. The question}
+Can one predict the parity of the ordinary partition number $p(n)$ by adding the parities at a few earlier indices? We allow the predictor to depend on the sample size, and even to be chosen after seeing all the data. It must use the same lags at each index. We give lower bounds for its mistakes in each fixed power-of-two progression.
+
+Put $p(0)=1$ and $p(n)=0$ for $n<0$. For a finite set $H\subset\mathbb Z_{\ge0}$ containing $0$, set
+\[
+ b_H(n)=\sum_{h\in H}p(n-h)\pmod 2,\qquad
+ N_e(H)=\#\{0\le n<X:n\equiv u\pmod D,\ b_H(n)=e\}.
+\]
+Here $D$ is a fixed power of two, $0\le u<D$, and $\LL=\log\log X$. Take the least $t\ge2$ with $a=4^t\ge D$, and put $r=2^{t-1}-1$. Write $\wh(h)=h/\varphi(h)$ for $h>0$.
+
+\textbf{Theorem 1 (uniform prediction bound).} There are positive constants $c_D,c'_D$ such that for all sufficiently large $X$ and all $u,H$ as above,
+\[
+ \boxed{\quad\sum_{h\in H,\ h>0}\wh(h)\le c_D\frac{\log X}{\LL^{r-1}}
+ \quad\Longrightarrow\quad
+ N_1(H)\ge c'_D\frac{\sqrt X}{\LL},\qquad N_0(H)\ge c'_D\sqrt X.\quad}
+\]
+Thus either choice of a constant term in an affine binary predictor incurs at least $c'_D\sqrt X/\LL$ errors. The bound is uniform over all subsets of the preceding $c''_D\log X/\LL^{r-1}$ positions, or any $c''_D\log X/\LL^r$ arbitrary lags. For $D\le16$ the full window has length of order $\log X$. Removing its initial incomplete windows costs only $O_D(\log X)$ indices.
+
+\textbf{Example.} For $H=\{0,1\}$ we count adjacent changes and agreements in partition parity. Nicolas and S\'ark\"ozy [1] already studied changes. The issue here is uniformity in growing sets of lags and localization to each class.
+
+\textbf{Status.} This is a proposed unconditional paper proof. It uses published theorems, with no unproved mathematical hypothesis. It does not establish parity equidistribution. The Lean results on page 5 have narrower scope. Priority and human review are pending.
+\newpage
+\head{2}
+{\LARGE\bfseries The modular coefficients}\par
+\sect{2. A sparse series with guaranteed nonzero terms}
+All series in the proof have coefficients in $\mathbb F_2$. Write
+\[
+ E(q)=\prod_{j\ge1}(1-q^j),\quad P(q)=1/E(q),\quad
+ B(q)=\sum_{h\in H}q^h,\quad U(q)=B(q)P(q).
+\]
+The coefficients of $U$ are $b_H$. Let $b=(a-1)/3$ and $\Delta(q)=qE(q)^{24}$ be the reduced modular discriminant. Frobenius gives
+\[
+ \Delta(q)^b=q^b E(q^8)^{a-1},\qquad
+ U(q)E(q^a)=B(q)E(q)^{a-1}. \tag{1}
+\]
+This use of the discriminant for partitions goes back at least to Wolfe [2, Thm.~1.1]. The exponents and support bounds below are known [3--5].
+
+Write $c(m)=[q^m]\Delta^b$, taken as zero at $m\le0$. We need two facts.
+\begin{enumerate}
+\item If $c(m)=1$, then $m=v^2s$ with $s$ squarefree and $\omega(s)\le r$, where $\omega$ counts distinct prime factors.
+\item If $m$ is a product of $r$ distinct primes all congruent to $5$ modulo $8$, then $c(m)=1$.
+\end{enumerate}
+Indeed $b=1+4+\cdots+4^{t-1}$ has Nicolas--Serre code $[0,r]$. Its nilpotence order is $r+1$ and $T_5^r\Delta^b=\Delta$ by [3, Thm.~5.1]. The first assertion is [5, Prop.~12] since the primes of odd valuation are exactly those dividing $s$. The second is the squarefree case of [5, Prop.~13]. To see it directly, for $\ell\equiv5\bmod8$, $T_\ell\equiv T_5$ modulo the square of $(T_3,T_5)$ by [4, \S7, (6),(9)]. Multiplying $r$ such operators leaves $T_5^r$ on $\Delta^b$. The coefficient at $q$ after applying the operators is $c(m)$ because the primes are distinct.
+
+Fix a product $M$ of $r-1$ distinct primes $5\bmod8$, using $M=1$ if $r=1$. Hence $M\equiv1\bmod8$. For every sufficiently large prime
+\[
+ p\equiv M^{-1}(b+8u)\pmod{8D}
+\]
+we have $p\equiv5\bmod8$ and $c(Mp)=1$. The challenge is to ensure that the other translates $c(Mp-8h)$ do not cancel this term for too many such primes.
+\newpage
+\head{3}
+{\LARGE\bfseries Controlling all the translates}\par
+\sect{3. A uniform sieve estimate}
+\textbf{Lemma.} Fix $M,r$ as above. For any integer $h>0$, the number of primes $p\in[Y,2Y]$ with $c(Mp-8h)=1$ is
+\[
+ \ll_{M,r} \wh(h)\,\frac{Y(\log\log Y)^{r-1}}{(\log Y)^2}. \tag{2}
+\]
+\textbf{Proof.} Put $z=Mp-8h>0$ and write $z=v^2s$ as on page 2. If $v>(\log Y)^2$, count all possible multiples of $v^2$ up to $2MY$. Their total over these $v$ is $O_M(Y/\log^2Y)$, since $p\mapsto z$ is injective. For smaller $v$, the case $s\le\sqrt Y$ costs $O(\sqrt Y\log^2Y)$.
+
+Otherwise write $s=w\ell$ with $\ell$ its largest prime. Then $\ell>Y^{1/(2r)}$, $w$ is squarefree, $\omega(w)\le r-1$, and
+\[
+ \ell\le V=\frac{2MY}{v^2w},\qquad v^2w\ell+8h=Mp .
+\]
+Skip empty ranges. Put $Q=\lfloor Y^{1/(4r)}\rfloor$, so $Q^2\le V$. For each prime $d\le Q$, exclude $0\bmod d$ for $\ell$. If $d\nmid K=2Mvwh$, also exclude the distinct root of $v^2w\ell+8h\bmod d$. This is valid because $\ell,p>Q$ and the latter exclusion omits divisors of $M$. Let $\rho(d)$ count the forbidden classes.
+
+The large sieve [6, Thm.~6.5] bounds the count by $O(V/J)$, where
+\[
+ J=\sum_{\substack{j\le Q\\j\ {\rm squarefree}}}\prod_{d\mid j,\ d\ {\rm prime}}
+ \frac{\rho(d)}{d-\rho(d)}.
+\]
+For clarity restrict to primes $d\le Z=Q^{1/10}$. The unrestricted product of the corresponding sums is $W=\prod_{d\le Z}(1-\rho(d)/d)^{-1}$ over primes. With weights normalized by $W$, the mean of $\log j$ is $\sum_{d\le Z}\rho(d)\log d/d\le2\log Z+O(1)$ by Mertens. Thus at least half the weight has $j\le Q$. Factorwise comparison with $(1-1/d)^{-2}$ gives
+$J\ge W/2\gg(\log Y)^2/\wh(K)$.
+
+Finally $\wh(K)\le\wh(2M)\wh(v)\wh(w)\wh(h)$. Sum over $v,w$ using $\sum_v\wh(v)/v^2<\infty$, $\wh(w)\le2^{r-1}$ and $\sum_w1/w\ll_{M,r}(\log\log Y)^{r-1}$ for the indicated squarefree $w\le2MY$, by expanding powers of the prime harmonic sum. This proves (2). $\square$
+\newpage
+\head{4}
+{\LARGE\bfseries From primes to prediction errors}\par
+\sect{4. The odd outputs}
+Set $Y=X/M$. The prime number theorem in the fixed progression on page 2 supplies $\gg_D X/\log X$ primes in $[Y,2Y]$, uniformly over the finitely many classes. By (2) and a union bound we lose at most
+\[
+ O_D\left(\frac{X\LL^{r-1}}{\log^2 X}
+              \sum_{0<h\in H}\wh(h)\right).
+\]
+For $c_D$ small enough a positive proportion remains. For each remaining prime, $n=(Mp-b)/8$ is in class $u$ and $0\le n<X/4$. By (1),
+\[
+ [q^n]U(q)E(q^a)=\sum_{h\in H}c(Mp-8h)=1.
+\]
+Euler's pentagonal identity [7] therefore supplies $n=d+ag$ with $b_H(d)=1$ and $24g+1=z^2$ for an integer $z$. In particular $d\equiv u\bmod D$ and
+\[
+ 3Mp=24d-1+(2^tz)^2. \tag{3}
+\]
+Discarding $d=0$ costs at most $O_D(\sqrt X)$ primes. Take the set of all $24d-1$ with $1\le d<X/4$ in class $u$ and $b_H(d)=1$, of size $A$. Apply Bella\"iche--Green--Soundararajan [8, Thm.~2] with multiplier $3M$ and upper limit $\lceil6X\rceil$. By (3) the theorem gives
+\[
+ \frac{X}{\log X}\ll_D
+ \frac{\sqrt X}{\log X}\left(A\LL+\sqrt A\,X^{1/4}\right).
+\]
+One summand must supply half the bound, giving $A\gg_D\sqrt X/\LL$.
+\sect{5. The even outputs}
+For fixed $r$, the number of $v^2s\le Z$ as on page 2 is $O_r(Z(\log\log Z)^{r-1}/\log Z)$. Indeed the same split as in (2) applies. For the largest prime use $\pi(V)\ll_r V/\log Z$ when $V>Z^{1/(2r)}$, with $V=Z/(v^2w)$. Thus by (1) the support of $UE(q^a)$ below $X$ has size at most $O_D(|H| X\LL^{r-1}/\log X)$.
+
+On the other hand $E(q^a)/(1+q)$ has $\gg X/D$ ones in class $u$. Its coefficient at $n$ is one when $\lfloor n/a\rfloor$ lies in
+$[k(3k+1)/2,(k+1)(3k+2)/2)$, since $2k+1$ pentagonal terms have occurred, counting zero. These intervals have length $2k+1$, and each complete block of $a$ indices has $a/D$ representatives of the class.
+\newpage
+\head{5}
+{\LARGE\bfseries Consequences and verification}\par
+Taking $c_D$ smaller if necessary, $(U+1/(1+q))E(q^a)$ still has $\gg_D X$ ones in class $u$ below $X$. Each comes from an even output in the same class, and each such output contributes to $O_D(\sqrt X)$ positions. This proves the second bound. For the two window claims use $\wh(h)\ll\log\log(3h)$ for $h<X$ (drop larger lags), and
+\[
+ \sum_{h\le L}\wh(h)=\sum_{d\le L}\frac{\mu^2(d)}{\varphi(d)}
+     \left\lfloor\frac Ld\right\rfloor
+ \le L\prod_{p\ {\rm prime}}\left(1+\frac{1}{p(p-1)}\right).
+\]
+This completes Theorem 1. $\square$
+\sect{6. Periodic targets and a sharper even bound}
+If $T>0$ is a multiple of $D$, replace $B$ by $(1+q^T)B$. For $|H|\le c\log X/\LL^r$ with sufficiently small $c$, the resulting polynomial has constant term one and at most $2|H|$ terms. Discard degrees $\ge X$. Each odd output at $n\ge T$ implies disagreement with any $T$-periodic binary target at $n$ or $n-T$. Each disagreement can account for at most two outputs. Thus there are $\gg_D\sqrt X/\LL$ disagreements if $T=o(\sqrt X/\LL)$. This includes any fixed period by taking a common multiple.
+
+For $0<\varepsilon<1$ and $|H|\le(\log X)^{1-\varepsilon}$ one can strengthen the even bound to $\gg_{D,\varepsilon}\sqrt X\LL$. Take $x=9X$ and $0<\alpha<1$ with $1-\alpha+\alpha\log\alpha>1-\varepsilon$. Choose $a=2^d$ as in [5, (6.6)], with $d$ even, so $a\asymp_\alpha\LL^2$ and eventually $D\mid a$. By [5, (6.3)--(6.6)] the support of $\Delta^{(a-1)/3}$ up to $x$ has size $O_\alpha(x/(\log x)^{1-\alpha+\alpha\log\alpha})$. Thus all translates in (1) together occupy $o(X)$ places. The same interval argument now gives $\gg X/D$ ones, each even output covering only $O(\sqrt{X/a})$ places. This proves the assertion.
+\sect{7. Scope and sources}
+{\small Lean checks ordinary partition parity via the truncated Euler product, a 65,536-bit certificate, arbitrary lists of shifts and the finite periodic error inequality. The analytic estimates above are paper mathematics. Full links, dependencies and review questions are in the accompanying source notes.\par
+[1] Nicolas--S\'ark\"ozy (1995), Thm.~1. \quad [2] Wolfe (2008), Thm.~1.1.\par
+[3,4] Nicolas--Serre (2012), nilpotence and Hecke algebra papers.\par
+[5] Bella\"iche--Nicolas, \emph{Parit\'e des coefficients de formes modulaires}, author version V6.\par
+[6] Ford, \emph{The large sieve}, Thm.~6.5. \quad [7] NIST DLMF, \S27.14.\par
+[8] Bella\"iche--Green--Soundararajan (2018), Thm.~2.}
+\end{document}

@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=0.96in,right=0.96in,top=0.86in,bottom=0.86in]{geometry}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{182535}
+\definecolor{blue}{HTML}{15538A}
+\hypersetup{colorlinks=true,urlcolor=blue,pdftitle={A verified error bound for partition parity},pdfauthor={Accidental Mathematician}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.3pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{{\color{blue}\sffamily\bfseries\small ACCIDENTAL MATHEMATICIAN\hfill RESEARCH NOTE \quad #1 / 3}\par\vspace{1pt}{\color{blue}\hrule}\vspace{8pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\large\bfseries\color{blue}#1}\par}
+\newcommand{\F}{\mathbb F_5}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pclass}{\pmod{24}}
+\begin{document}\color{ink}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dd}{\mathcal D}
+\head{1}
+{\LARGE\bfseries A verified error bound for partition parity}\par
+{\small Arjan Chaudhary's research project \hfill AI-assisted note, 13 December 2026}
+\sect{1. A prediction rule with arbitrary lags}
+Write $p(n)$ for the number of ordinary partitions of $n$, with $p(0)=1$ and $p(n)=0$ for $n<0$. Choose a list of $s$ positive integers $h_j$ and a bit $c$. Predict the parity of $p(i)$ by
+\[
+ c+\sum_{j=1}^s p(i-h_j)\pmod 2 .
+\]
+Let $A(N)$ count mistakes for $0\le i<N$. The list and $c$ may be chosen after seeing the entire prefix. One rule must then be used throughout it.
+
+\textbf{Theorem (Lean, \texttt{PartitionFilter.affine\_lower}).} There is an absolute positive integer $K$ such that for every such rule and all nonnegative integers $t,N$,
+\[
+ \boxed{\quad 4t^2<N\quad\Longrightarrow\quad
+ t\le K\big((1+2A(N))(s+1)\big)^2 .\quad}
+\]
+Taking $t=\lfloor\sqrt{N-1}/2\rfloor$ gives $1+A(N)\gg N^{1/4}/(s+1)$ for large $N$. The exact integer inequality above is the formal result. Its constants are deliberately coarse. It implies divergence whenever $s+1=o(N^{1/4})$, even when the lags grow. For bounded $s$, Lean also verifies divergence after discarding any fixed initial segment.
+
+\sect{2. A bound independent of the number of lags}
+Suppose all lags are at most $M$. Replace the constant by any target of period $T\ge1$. For every $L\ge0$, there is a mistake at some
+\[
+ L<i\le \big(2(L+M+2T)+1\big)^2.
+\]
+In particular an affine rule correct throughout $M\le i<N$ must have $N\le(4M+5)^2$. These are \texttt{LogD.mistake} and \texttt{memory\_bound}.
+
+\sect{Scope}
+The bounds concern all indices taken together. The stronger estimate on each power-of-two progression in the earlier paper remains a separate proposed proof. No density conclusion follows from either result. We make no claim of priority.
+\newpage
+\head{2}
+{\LARGE\bfseries Why odd squares force errors}\par
+\sect{3. An identity over the integers}
+Let $E_b=\prod_{j=1}^b(1-q^j)$, $\dd=q\,d/dq$, and let $F$ be any integral series with $F(0)=1$. Put $B=E_bF$, $H=FB$, and
+\[
+ S_b=\sum_{j=1}^b\frac{jq^j}{1-q^j}.
+\]
+Through degree $b$, coefficients of $S_b$ at positive indices are divisor sums $\sigma(n)$, with constant coefficient zero. Differentiating $B=E_bF$ gives
+\[
+ (\dd F)B=(\dd B)F+HS_b.
+\]
+Multiply by $H$ to obtain
+\[
+ H^2 S_b=H(\dd F)B-H(\dd B)F. \tag{1}
+\]
+Lean proves the coefficient identity directly with finite products. In particular it uses no analytic convergence theorem.
+
+\sect{4. Bounding the support}
+Write $\wt(G)$ for the number of odd coefficients of $G$ in degrees $0$ through $b$. Set $W=\wt(F)\wt(B)$. Products have weight at most the product of weights, and $\dd$ cannot increase weight. Thus (1) has at most $2W^2$ odd coefficients. Modulo two, $H^2$ has only even exponents and $\wt(H^2)\le\wt(H)\le W$.
+
+Set $b=(2t)^2$, $t>0$. At each of the $t$ odd squares $k^2\le b$ the constant term of $H^2$ contributes one, because divisors of an odd number pair off except for a square root. If the coefficient vanishes modulo two, another even exponent $i>0$ of $H^2$ must contribute. Then $k^2-i=j^2>0$ by the same divisor pairing. For fixed $i$ there are at most $\tau(i)$ such $k$ since
+\[
+ i=(k-j)(k+j)
+\]
+and the first factor determines both. Hence for $V=\max_{1\le i\le b}\tau(i)$,
+\[
+ t\le 2W^2+WV.
+\]
+The bound $\tau(i)^4\le C i$, $C=256^{14}$, gives $t\le(4C+8)W^2$ by \texttt{PartitionFilter.rate}. This is the key coefficient estimate, valid for every $F$ with constant term one.
+\newpage
+\head{3}
+{\LARGE\bfseries Applying the estimate to partitions}\par
+\sect{5. The two transfers}
+For the zero target take $F=(1+\sum_j q^{h_j})\sum_{n\ge0}p(n)q^n$. The Euler inverse identity gives $B=1+\sum_j q^{h_j}$ through degree $b$. Its weight is at most $s+1$, and $\wt(F)\le A(N)$ if $b<N$. This proves the zero-target case.
+
+For a $T$-periodic target replace $F$ by $(1+q^T)F$. The bound on $\wt(B)$ doubles. Each odd coefficient at $i\ge T$ now needs a mistake at $i$ or $i-T$, while the first $T$ positions cost at most $T$. Thus
+\[
+ t\le (4C+8)\big(2(s+1)(T+2A(N))\big)^2
+ \qquad(4t^2<N).
+\]
+Setting $T=1$ proves the stated theorem. No upper limit on the lags is needed.
+
+\sect{6. The gap argument}
+Assume no error for $L<i\le k^2$ with $k=2(L+M+2T)+1$. Use the differenced series of Section 5 and $b=k^2$. Through degree $b$ its odd coefficients then stop by $L+T$, and those of $B$ stop by $M+T$. The right side of (1) vanishes modulo two at $b$ since its support stops by $2(L+M+2T)<k$. On the left only the constant term of $H^2$ can contribute there. A positive even offset less than $k$ cannot connect $k^2$ to an earlier odd square. This contradiction proves the gap bound.
+
+\sect{7. Reproducibility and prior work}
+Run \texttt{lean Partition-Rate.lean} with Lean 4.19.0 and Std, or run \texttt{./scripts/rate.sh} in the repository for the dependency audit and kernel replay. The proof starts from the ordinary partition enumeration and uses no table of computed values.
+
+The earlier Euler cancellation method of Berndt, Yee and Zaharescu (\href{https://www.mi.uni-koeln.de/NumberTheory/teaching/Seminare/Partitionen/pages/vortragS08.pdf}{2003, \S3}) suggests stronger estimates on paper. Their \href{https://doi.org/10.1515/crll.2004.008}{2004 paper} treats differential equations and finite perturbations. We have not verified the full extent of that overlap. The contribution documented here is a reproducible formal proof.
+\end{document}

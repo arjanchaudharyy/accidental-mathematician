@@ -1,8 +1,11 @@
 name = "accidental-mathematician"
-version = "0.7.0"
+version = "0.13.0"
+moreLeanArgs = ["-s", "131072"]
 defaultTargets = ["Research"]
 
-# One Lean library per problem folder. Research imports all of them.
+# One Lean library per problem folder. Research imports the main results.
+# Prediction and the modules Cutoff.Five and ParkinShanks.Witness build only
+# through their own scripts (see scripts/ and the problem READMEs).
 [[lean_lib]]
 name = "PathRatio"
 srcDir = "problems/01-path-ratio-conjecture/lean"
@@ -14,6 +17,14 @@ srcDir = "problems/03-partition-five-term-test/lean"
 [[lean_lib]]
 name = "Cutoff"
 srcDir = "problems/04-partition-universal-cutoff/lean"
+
+[[lean_lib]]
+name = "ParkinShanks"
+srcDir = "problems/07-parkin-shanks-conjecture/lean"
+
+[[lean_lib]]
+name = "Prediction"
+srcDir = "problems/08-partition-parity-prediction/lean"
 
 [[lean_lib]]
 name = "Research"

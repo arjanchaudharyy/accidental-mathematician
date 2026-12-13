@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=0.96in,right=0.96in,top=0.86in,bottom=0.86in]{geometry}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{182535}
+\definecolor{blue}{HTML}{15538A}
+\hypersetup{colorlinks=true,urlcolor=blue,pdftitle={Partition growth bounds},pdfauthor={Accidental Mathematician}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.3pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{{\color{blue}\sffamily\bfseries\small ACCIDENTAL MATHEMATICIAN\hfill RESEARCH NOTE \quad #1 / 2}\par\vspace{1pt}{\color{blue}\hrule}\vspace{8pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\large\bfseries\color{blue}#1}\par}
+\newcommand{\F}{\mathbb F_5}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pclass}{\pmod{24}}
+\begin{document}\color{ink}
+\head{1}
+{\LARGE\bfseries How fast can partition bias grow?}\par
+\textbf{A failed bound and an unconditional estimate.}
+Let $S(n)$ count even values minus odd values among $p(0),\dots,p(n-1)$, with $p(0)=1$. Write $D_n=|S(n)|$ and $F(n)=\sum_{t=1}^n D_t^2$. Parkin--Shanks predicts $D_n/n\to0$. The project's Lean proof of \texttt{scale\_criterion} shows this is equivalent, along $n=2^j$, to
+\[
+ \max(0,F(2n)-4F(n))=o(n^3).
+\]
+A stronger candidate bounds the excess by $Cn^2$. The choice $C=4$ passed the first 29 doublings and failed on the next.
+\sect{A finite counterexample for the constant 4}
+\begin{center}
+\begin{tabular}{r@{\qquad}r@{\qquad}r}
+$n$ & $S(n)$ & $F(n)$\\ \hline
+268,435,456 & 16,518 & 5,953,452,742,653,604\\
+536,870,912 & 34,610 & 146,659,194,211,835,076\\
+1,073,741,824 & 78,624 & 2,252,889,351,051,764,336
+\end{tabular}
+\end{center}
+At $n=2^{29}$ the observed excess divided by $n^2$ equals
+\[
+ \frac{52070392943888251}{9007199254740992}>5.
+\]
+This also excludes $C=5$ for a bound starting at the first doubling. It leaves open a larger constant, a later starting point, and the limit itself. The table is a reproducible C++ computation outside Lean.
+\sect{What the endpoint alone can control}
+Let $Q(x)=x(x+1)(2x+1)/6$. For every $n$, Lean verifies
+\[
+ \boxed{F(2n)-4F(n)\le Q(n+D_n)-4Q(D_n).}
+\]
+Indeed, $D$ starts at zero and changes by one per step. Reaching $D_n$ costs at least $Q(D_n)$ in energy since every intermediate positive level occurs. Over the next $n$ steps we have $D_{n+j}\le D_n+j$. Summing the squares gives the displayed result.
+
+Even if $D_n=0$, the right side is $Q(n)$, of cubic order. A balanced prefix followed by a block of identical signs explains why a proof using only endpoint control would miss the needed cancellation.
+\newpage
+\head{2}
+{\LARGE\bfseries Counting partitions with a missing part}\par
+For $h>0$, let $b_h(j)$ count partitions of $j$ containing no part of size $h$. Removing one copy of $h$ from the complementary family gives $b_h(j)=p(j)-p(j-h)$ for $j\ge h$. In generating functions this removes one factor from the denominator. Lean checks the corresponding inverse product in \texttt{omitted\_inverse}.
+\sect{The exact count}
+Count odd coefficients, weighted by how many prefixes contain their index,
+\[
+ T(n)=\sum_{t=1}^{n}\ \sum_{0\le i<j<t}
+      \mathbf 1_{\{b_{j-i}(j)\ \mathrm{odd}\}} .
+\]
+For each fixed $t$ an unordered pair contributes precisely when its two partition counts have different parities. If there are $u$ odd values then the inner count is $u(t-u)$, and $D_t^2=(t-2u)^2=t^2-4u(t-u)$. Hence
+\[
+ \boxed{6F(n)+24T(n)=n(n+1)(2n+1).}
+\]
+The proposed growth bound is therefore equivalent to
+\[
+ 4n^3+48T(n)\le 12T(2n)+n+3Cn^2.
+\]
+Both statements are checked in \texttt{Research/Omit.lean}. The identity translates the question exactly. It gives no independent lower bound for $T(2n)$.
+\sect{How to check the computation}
+Put $E(q)=\prod_{j\ge1}(1-q^j)$ and $P=1/E$. In characteristic two,
+\[
+ P(q)=E(q)P(q^2)=E(q)^3P(q^4).
+\]
+The first expansion shifts by generalized pentagonal numbers, the second by triangular numbers. The two expansions agreed at every index below $2^{30}$. They use the same bit-shift code. A separate Euler inverse check covers the first $2^{27}$ indices.
+
+See \texttt{results/parkin-shanks/extended} for source, commands and exact rational checks. The Lean proofs of the upper estimate and the counting identity do not depend on the table.
+\sect{Status}
+The limit remains open in this work. The counterexample concerns one uniform estimate for ordinary partitions. Model arguments about other binary sequences cannot establish or refute the conjecture.
+\end{document}

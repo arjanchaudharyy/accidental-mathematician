@@ -1,0 +1,25 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Build completed successfully.
+def Ordinary.Five.Dissection : Prop :=
+∀ (a b n : Nat), a % 2 = 1 → n ≤ b → den b (sec5 a) n % 5 ^ (a + 1) = scalar a * num b n % 5 ^ (a + 1)
+Ordinary.Five.eta19 (n : Nat) : Ordinary.A (24 * n + 19) = (filter5 n Ordinary.P n % 5).toNat
+'Ordinary.Five.eta19' depends on axioms: [propext, Quot.sound]
+Ordinary.Five.odd_iff : Ordinary.OddSection ↔ FilteredSection
+'Ordinary.Five.odd_iff' depends on axioms: [propext, Quot.sound]
+Ordinary.Five.cleared (b n : Nat) : den b (Ordinary.productCoeff (19 * b)) n % 5 = num b n % 5
+'Ordinary.Five.cleared' depends on axioms: [propext, Quot.sound]
+Ordinary.Five.extract (h : Dissection) (a b n : Nat) (ha : a % 2 = 1) (hn : n ≤ b) :
+  sec5 a n % 5 ^ (a + 1) = scalar a * Ordinary.productCoeff (19 * b) n % 5 ^ (a + 1)
+'Ordinary.Five.extract' depends on axioms: [propext, Quot.sound]
+Ordinary.Five.odd_of_dissection (h : Dissection) : Ordinary.OddSection
+'Ordinary.Five.odd_of_dissection' depends on axioms: [propext, Quot.sound]
+Ordinary.Five.no_cutoff_of_dissection (h : Dissection) (e : Ordinary.EtaHecke) (s : Ordinary.SectionSpace) :
+  ¬∃ K, Universal.Cutoff Ordinary.p K
+'Ordinary.Five.no_cutoff_of_dissection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed Ordinary.Five.eta19
+Replayed Ordinary.Five.odd_iff
+Replayed Ordinary.Five.cleared
+Replayed Ordinary.Five.extract
+Replayed Ordinary.Five.odd_of_dissection
+Replayed Ordinary.Five.no_cutoff_of_dissection
+Five kernel replay complete (81 input declarations).

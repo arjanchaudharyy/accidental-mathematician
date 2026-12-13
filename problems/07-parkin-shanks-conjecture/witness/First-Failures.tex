@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=0.96in,right=0.96in,top=0.86in,bottom=0.86in]{geometry}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{182535}
+\definecolor{blue}{HTML}{15538A}
+\hypersetup{colorlinks=true,urlcolor=blue,pdftitle={First failures of a partition energy bound},pdfauthor={Accidental Mathematician}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.3pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{{\color{blue}\sffamily\bfseries\small ACCIDENTAL MATHEMATICIAN\hfill RESEARCH NOTE \quad #1 / 2}\par\vspace{1pt}{\color{blue}\hrule}\vspace{8pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\large\bfseries\color{blue}#1}\par}
+\newcommand{\F}{\mathbb F_5}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pclass}{\pmod{24}}
+\begin{document}\color{ink}
+\head{1}
+{\LARGE\bfseries Two small counterexamples in Lean}\par
+\textbf{Scope.} The inequality tested here arose in this project's work on the Parkin--Shanks conjecture. The counterexamples rule out specific constants in a proposed proof strategy. The conjecture remains unresolved.
+\sect{The statement}
+Let $p(i)$ count partitions of $i$, including $p(0)=1$. Set
+\[
+ S(n)=\sum_{i=0}^{n-1}(-1)^{p(i)},\quad
+ F(n)=\sum_{t=1}^n S(t)^2,\quad
+ R(n)=\frac{F(2n)-4F(n)}{n^2}\quad(n\ge1).
+\]
+\textbf{Theorem.} Over all positive integers $n$, the first failure of $R(n)\le4$ is $149$, and the first failure of $R(n)\le5$ is $161$.
+\begin{center}
+\begin{tabular}{rr@{\quad}rrr}
+$C$ & $n$ & $F(n)$ & $F(2n)$ & $F(2n)-4F(n)-Cn^2$\\ \hline
+4 & 149 & 15,263 & 151,513 & 1,657\\
+5 & 161 & 16,637 & 196,273 & 120
+\end{tabular}
+\end{center}
+\sect{A certificate of only 322 bits}
+Let bit $i$ of $w$ be the coefficient of $q^i$ in a polynomial $W$ over $\mathbb F_2$. In hexadecimal, with the least significant digit on the right, take
+\begin{center}\small\ttfamily 313b56962fabb64aa5e15ef26fddf1e9f76e63376b9579c508acc8b48bfae33b8b17b1afb219770fb \end{center}
+For $j=322,321,\ldots,1$, replace $w$ by $w\mathbin{\mathrm{XOR}}(w\ll j)$. The result modulo $2^{322}$ is 1. Thus
+\[
+ W(q)\prod_{j=1}^{322}(1-q^j)=1\pmod {q^{322}}.
+\]
+The Euler inverse is unique to this precision. For each factor the new bit at $i$ is the old bit plus a known earlier bit, so one recovers the old bits in increasing order. The partition series has this same product by removing parts in descending order. Hence the original bits give $p(i)\bmod2$ through $i=321$.
+
+Read the bits from low to high, adding $+1$ for zero and $-1$ for one. Accumulate the squares of the running sums. This yields the table and checks every smaller index for each constant. Lean verifies the product, uniqueness, partition interpretation, table and minimality in \texttt{Research/Witness.lean}. $\square$
+\newpage
+\head{2}
+{\LARGE\bfseries What survives on powers of two?}\par
+\sect{A separate finite calculation}
+The first dyadic failure for each of $C=4,5$ occurs at $n=2^{29}$. There,
+\[
+ R(n)=\frac{52070392943888251}{9007199254740992}\approx5.780975.
+\]
+A scan of all $1\le n\le2^{30}$ gives the larger maximum
+\[
+ R(553485519)=\frac{66129568906495229}{11346156286766643}
+ \approx5.828368.
+\]
+The scan uses Jacobi's triangular-number recurrence. A second program checks the product with Euler's pentagonal series. Both programs use exact integers. Lean checks the dyadic violation \emph{given} the two energies. The billion-term inputs remain external to Lean.
+\sect{Why the general bound needs more than balance}
+\textbf{Proposition (paper argument).} Every binary sequence can be rearranged on a set of density zero, keeping every dyadic prefix count unchanged, so that $R(2^j)$ is unbounded above. Here the bits replace $p(i)\bmod2$ in the definitions on page one.
+
+\textbf{Proof.} In each sufficiently large block $[N,2N)$, $N=2^j$, let $L=\lceil N^{2/3}\sqrt j\rceil$. Sort just the first $2L$ bits. They fit since $L=o(N)$, and one run has length at least $L$. This preserves the count in every dyadic block. By geometric summation only $O(x^{2/3}\sqrt{\log x})$ positions below $x$ can change. Thus balance, if present, is preserved, as are all existing limiting frequencies of fixed finite words.
+
+On the run the signed prefix sum takes $L$ successive values $a\pm t$, $1\le t\le L$. Centering at their mean gives
+\[
+ F(2N)\ \ge\ \sum_{t=1}^{L}\left(t-\frac{L+1}{2}\right)^2
+ =\frac{L(L^2-1)}{12}.
+\]
+If $R(2^j)\le C$ eventually, divide the proposed inequality by $4N^2$ and telescope. Then $F(2N)/(2N)^2=O(j)$, whereas the last display forces growth at least of order $j^{3/2}$. This contradiction proves the proposition. $\square$
+
+The rearrangement can start after any prescribed finite prefix. It need not preserve the partition generating function. Whether \emph{ordinary partitions} admit any fixed dyadic constant remains open here.
+\end{document}
