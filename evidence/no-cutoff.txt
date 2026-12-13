@@ -1,0 +1,10 @@
+Lovejoy-Ono normalization checks 4166
+Transfer checks including zero coefficients 11456
+Q=19 cube recovery A(19^5) = 1
+Q=127 c=13 j=20
+Q=149 c=71 j=23
+Q=239 c=101 j=37
+Q=1009 c=91 j=159
+Q=10007 c=53 j=1584
+Q=6315839 c=101 j=1000007
+Squarefree lower bound expression, numerical approximation 0.9824562282558332

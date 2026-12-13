@@ -1,0 +1,6 @@
+name = "accidental-mathematician"
+version = "0.6.0"
+defaultTargets = ["Research"]
+
+[[lean_lib]]
+name = "Research"

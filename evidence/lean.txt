@@ -1,0 +1,339 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Build completed successfully.
+✔ [34/35] Built Research
+Build completed successfully.
+'PathRatio.extrema_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathRatio.extremal_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathRatio.extremal_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathRatio.runner_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathRatio.runner_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathRatio.runner_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+PathRatio.extrema_exist {n : Nat} {G : Edges} (s : simple n G) : ∃ a b, MinCost n G a ∧ MaxCost n G b
+PathRatio.extremal_ratio {n : Nat} {G : Edges} {a b : Nat} (hn : 0 < n) (s : simple n G) (c : connected n G)
+  (lo : MinCost n G a) (hi : MaxCost n G b) : 0 < a ∧ b * n ≤ peak n * a ∧ (b * n = peak n * a ↔ PathShape n G)
+PathRatio.extremal_attained (n : Nat) (hn : 0 < n) :
+  simple n (chain n) ∧ connected n (chain n) ∧ MinCost n (chain n) n ∧ MaxCost n (chain n) (peak n)
+PathRatio.runner_bound {n : Nat} {G : Edges} {a b : Nat} (hn : 4 ≤ n) (s : simple n G) (c : connected n G)
+  (np : ¬PathShape n G) (low : MinCost n G a) (high : MaxCost n G b) :
+  2 * b * (n + 1) ≤ secondNumer n * a ∧ (2 * b * (n + 1) = secondNumer n * a → a = n + 1 ∧ 2 * b = secondNumer n)
+PathRatio.runner_iff {n : Nat} {G : Edges} {a b : Nat} (hn : 4 ≤ n) (s : simple n G) (c : connected n G)
+  (np : ¬PathShape n G) (low : MinCost n G a) (high : MaxCost n G b) :
+  2 * b * (n + 1) = secondNumer n * a ↔ SecondShape n G
+PathRatio.runner_attained {n : Nat} (hn : 4 ≤ n) :
+  ∃ G a b,
+    simple n G ∧ connected n G ∧ ¬PathShape n G ∧ MinCost n G a ∧ MaxCost n G b ∧ 2 * b * (n + 1) = secondNumer n * a
+structure Partitions.Inputs (p : Nat → Nat) : Prop
+number of parameters: 1
+fields:
+  Partitions.Inputs.five : Partitions.Holds p 5 4
+  Partitions.Inputs.seven : Partitions.Holds p 7 5
+  Partitions.Inputs.eleven : Partitions.Holds p 11 6
+  Partitions.Inputs.square11 : Partitions.Holds p 121 116
+  Partitions.Inputs.lift5 : Partitions.Expansion p 25 24 5
+  Partitions.Inputs.lift7 : Partitions.Expansion p 7 5 7
+constructor:
+  Partitions.Inputs.mk {p : Nat → Nat} (five : Partitions.Holds p 5 4) (seven : Partitions.Holds p 7 5)
+    (eleven : Partitions.Holds p 11 6) (square11 : Partitions.Holds p 121 116) (lift5 : Partitions.Expansion p 25 24 5)
+    (lift7 : Partitions.Expansion p 7 5 7) : Partitions.Inputs p
+def Partitions.Expansion : (Nat → Nat) → Nat → Nat → Nat → Prop :=
+fun p stride offset d =>
+  ∀ (n : Nat),
+    ∃ a xs,
+      (∀ (t : Nat × Int), t ∈ xs → t.fst * (t.fst + 1) / 2 % d = n % d) ∧
+        ↑(p (stride * n + offset)) = ↑stride * (↑d * a + (List.map (fun t => (2 * ↑t.fst + 1) * t.snd) xs).sum)
+def Partitions.EulerPrefix : (Nat → Nat) → Prop :=
+fun p => ∀ (n : Nat), n < 1280 → p n = Partitions.step p n
+'Partitions.tabulated' depends on axioms: [propext, Quot.sound]
+Partitions.tabulated : Partitions.EulerPrefix Partitions.tab
+'Partitions.finite_exact' depends on axioms: [propext, Quot.sound]
+Partitions.finite_exact {m r : Nat} (lo : 2 ≤ m) (hi : m ≤ 256) (hr : r < m) :
+  Partitions.Five Partitions.tab m r ↔ (m, r) ∈ Partitions.hits
+'Partitions.shortlist' depends on axioms: [propext, Quot.sound]
+Partitions.shortlist {p : Nat → Nat} (h : Partitions.EulerPrefix p) {m r : Nat} (lo : 2 ≤ m) (hi : m ≤ 256) (hr : r < m)
+  (ok : Partitions.Five p m r) : (m, r) ∈ Partitions.hits
+'Partitions.four_fail' depends on axioms: [propext, Quot.sound]
+Partitions.four_fail {p : Nat → Nat} (h : Partitions.EulerPrefix p) :
+  (∀ (k : Nat), k < 4 → p (196 * k + 187) % 196 = 0) ∧ p 971 % 196 = 49
+'Partitions.power125' depends on axioms: [propext, Classical.choice, Quot.sound]
+Partitions.power125 {p : Nat → Nat} (h : Partitions.Expansion p 25 24 5) (i : Nat) (lo : 2 ≤ i) (hi : i ≤ 4) :
+  Partitions.Holds p 125 (25 * i + 24)
+'Partitions.power49' depends on axioms: [propext, Classical.choice, Quot.sound]
+Partitions.power49 {p : Nat → Nat} (h : Partitions.Expansion p 7 5 7) (i : Nat) (lo : 2 ≤ i) (hi : i ≤ 6) (ne : i ≠ 3) :
+  Partitions.Holds p 49 (7 * i + 5)
+'Partitions.all_twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Partitions.all_twenty {p : Nat → Nat} (h : Partitions.Inputs p) {m r : Nat} (u : (m, r) ∈ Partitions.hits) :
+  Partitions.Holds p m r
+'Partitions.five_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Partitions.five_iff {p : Nat → Nat} (e : Partitions.EulerPrefix p) (h : Partitions.Inputs p) {m r : Nat} (lo : 2 ≤ m)
+  (hi : m ≤ 256) (hr : r < m) : Partitions.Five p m r ↔ Partitions.Holds p m r
+'Partitions.extra275' depends on axioms: [propext, Quot.sound]
+Partitions.extra275 {p : Nat → Nat} (h : Partitions.Inputs p) : Partitions.Holds p 275 149
+def Universal.Cutoff : (Nat → Nat) → Nat → Prop :=
+fun p K =>
+  ∀ (m r : Nat), 2 ≤ m → r < m → (∀ (k : Nat), k < K → p (m * k + r) % m = 0) → ∀ (k : Nat), p (m * k + r) % m = 0
+def Universal.Packed : (Nat → Nat) → Prop :=
+fun p => ∃ x, Universal.Inverse x ∧ ∀ (i : Nat), i < 47725 → p i = Universal.digit x i
+def Universal.JacobiPrefix : (Nat → Nat) → Prop :=
+fun p => ∀ (n : Nat), n ≤ 14318288 → p n % 2 = Universal.parityAt n
+def Universal.ClassicalPowers : (Nat → Nat) → Prop :=
+fun p => (∀ (k : Nat), p (49 * k + 47) % 49 = 0) ∧ ∀ (k : Nat), p (14641 * k + 14031) % 14641 = 0
+'Universal.certificate' does not depend on any axioms
+Universal.certificate : ∃ x, Universal.check x = true
+'Universal.witness' depends on axioms: [propext, Quot.sound]
+Universal.witness (x : Nat) (hx : Universal.Inverse x) :
+  (∀ (i : Nat), i < 8 → Universal.digit x (5390 * i + 4604) % 5390 = 0) ∧ Universal.digit x 47724 % 5390 = 2695
+'Universal.lower_bound' depends on axioms: [propext, Quot.sound]
+Universal.lower_bound {p : Nat → Nat} (hp : Universal.Packed p) {K : Nat} (h : Universal.Cutoff p K) : 9 ≤ K
+'Universal.early_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.early_odd {p : Nat → Nat} (rad : Universal.OddInAP p) {K d r : Nat} (cut : Universal.Cutoff p K)
+  (f : Universal.Family p d r) : ∃ i, i < K ∧ p (2 * d * i + r) % 2 = 1
+'Universal.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.obstruction {p : Nat → Nat} (rad : Universal.OddInAP p)
+  (runs : ∀ (K : Nat), ∃ d r, Universal.Family p d r ∧ ∀ (k : Nat), k < K → p (2 * d * k + r) % 2 = 0) :
+  ¬∃ K, Universal.Cutoff p K
+'PartitionBits.computed' depends on axioms: [propext]
+PartitionBits.computed : PartitionBits.ok PartitionBits.trimmed = true
+'Universal.parities' depends on axioms: [propext, Quot.sound]
+Universal.parities :
+  (∀ (i : Nat), i < 9 → Universal.parityAt (1434818 * i + 1404926) = 0) ∧ Universal.parityAt 14318288 = 1
+'Universal.nine_pass' depends on axioms: [propext, Quot.sound]
+Universal.nine_pass {p : Nat → Nat} (j : Universal.JacobiPrefix p) (h : Universal.ClassicalPowers p) :
+  (∀ (i : Nat), i < 9 → p (1434818 * i + 1404926) % 1434818 = 0) ∧ p 14318288 % 1434818 = 717409
+'Universal.at_least_ten' depends on axioms: [propext, Quot.sound]
+Universal.at_least_ten {p : Nat → Nat} (j : Universal.JacobiPrefix p) (h : Universal.ClassicalPowers p) {K : Nat}
+  (c : Universal.Cutoff p K) : 10 ≤ K
+def DelayProof.Prime : Nat → Prop :=
+fun Q => 2 ≤ Q ∧ ∀ (d : Nat), d ∣ Q → d = 1 ∨ d = Q
+structure DelayProof.Transfer (A : Nat → Nat) (Q u v : Nat) : Prop
+number of parameters: 4
+fields:
+  DelayProof.Transfer.bound : ∀ (n : Nat), A n < 5
+  DelayProof.Transfer.small : u < 5
+  DelayProof.Transfer.unit : v < 5 ∧ v ≠ 0
+  DelayProof.Transfer.start : ∀ (x : Nat), x % Q ≠ 0 → A (Q ^ 3 * x) = u * A (Q * x) % 5
+  DelayProof.Transfer.step : ∀ (x : Nat), A (Q ^ 4 * x) = (u * A (Q ^ 2 * x) + v * A x) % 5
+constructor:
+  DelayProof.Transfer.mk {A : Nat → Nat} {Q u v : Nat} (bound : ∀ (n : Nat), A n < 5) (small : u < 5)
+    (unit : v < 5 ∧ v ≠ 0) (start : ∀ (x : Nat), x % Q ≠ 0 → A (Q ^ 3 * x) = u * A (Q * x) % 5)
+    (step : ∀ (x : Nat), A (Q ^ 4 * x) = (u * A (Q ^ 2 * x) + v * A x) % 5) : DelayProof.Transfer A Q u v
+structure DelayProof.Inputs (p A : Nat → Nat) : Prop
+number of parameters: 2
+fields:
+  DelayProof.Inputs.leading : A 19 = 1
+  DelayProof.Inputs.normalize : ∀ (a s y : Nat),
+      a % 2 = 1 → 24 * y = 5 ^ a * s + 1 → p y % 5 ^ (a + 1) = 5 ^ a * (3 ^ (a - 1) * A s) % 5 ^ (a + 1)
+  DelayProof.Inputs.transfer : ∀ (Q : Nat), DelayProof.Prime Q → 120 < Q → ∃ u v, DelayProof.Transfer A Q u v
+  DelayProof.Inputs.sieve : ∀ (Q b : Nat),
+      DelayProof.Prime Q →
+        120 < Q → 0 < b → ∃ a, a % 2 = 1 ∧ ∀ (x y : Nat), x % 5 ≠ 0 → 24 * y = 5 ^ a * Q ^ b * x + 1 → Q ^ b ∣ p y
+constructor:
+  DelayProof.Inputs.mk {p A : Nat → Nat} (leading : A 19 = 1)
+    (normalize :
+      ∀ (a s y : Nat),
+        a % 2 = 1 → 24 * y = 5 ^ a * s + 1 → p y % 5 ^ (a + 1) = 5 ^ a * (3 ^ (a - 1) * A s) % 5 ^ (a + 1))
+    (transfer : ∀ (Q : Nat), DelayProof.Prime Q → 120 < Q → ∃ u v, DelayProof.Transfer A Q u v)
+    (sieve :
+      ∀ (Q b : Nat),
+        DelayProof.Prime Q →
+          120 < Q → 0 < b → ∃ a, a % 2 = 1 ∧ ∀ (x y : Nat), x % 5 ≠ 0 → 24 * y = 5 ^ a * Q ^ b * x + 1 → Q ^ b ∣ p y) :
+    DelayProof.Inputs p A
+def DelayProof.FirstFailure : (Nat → Nat) → Nat → Nat → Nat → Prop :=
+fun p m r j => 2 ≤ m ∧ r < m ∧ (∀ (k : Nat), k < j → p (m * k + r) % m = 0) ∧ p (m * j + r) % m ≠ 0
+'DelayProof.large_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+DelayProof.large_prime (K : Nat) : ∃ Q, DelayProof.Prime Q ∧ 120 * (K + 1) < Q ∧ Q % 5 ≠ 0 ∧ Q ^ 2 % 24 = 1
+'DelayProof.period' depends on axioms: [propext, Quot.sound]
+DelayProof.period {A B : Nat} (ha : A < 5) (hb : B < 5) (hu : B ≠ 0) (f : Nat → Nat) (bound : ∀ (n : Nat), f n < 5)
+  (recurrence : ∀ (n : Nat), f (n + 2) = (A * f (n + 1) + B * f n) % 5) : f 120 = f 0
+'DelayProof.layers239' depends on axioms: [propext, Quot.sound]
+DelayProof.layers239 {A : Nat → Nat} {Q u v : Nat} (h : DelayProof.Transfer A Q u v) : DelayProof.Layers A Q 239
+'DelayProof.layers3' depends on axioms: [propext]
+DelayProof.layers3 {A : Nat → Nat} {Q : Nat} (h : DelayProof.Transfer A Q 0 1) : DelayProof.Layers A Q 3
+'DelayProof.choose_index' depends on axioms: [propext, Quot.sound]
+DelayProof.choose_index {N Q K : Nat} (hQ : 120 * (K + 1) < Q) (hN : 1 < N) (hm : (N * (19 * Q) + 1) % 24 = 0)
+  (h5 : Q % 5 ≠ 0) :
+  ∃ c r j,
+    c < 120 ∧
+      r < 5 * N ∧
+        (∀ (k : Nat), 24 * (5 * N * k + r) = N * (120 * k + c) + 1) ∧
+          (∀ (k : Nat), (120 * k + c) % 5 ≠ 0) ∧ (∀ (k : Nat), k < K → (120 * k + c) % Q ≠ 0) ∧ 120 * j + c = 19 * Q
+'DelayProof.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+DelayProof.before {Q j c : Nat} (_h5 : Q % 5 ≠ 0) (h24 : Q ^ 2 % 24 = 1) (hj : 120 * j + c = 19 * Q) (k : Nat) :
+  k < j → (120 * k + c) % Q ≠ 0
+'DelayProof.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DelayProof.test_iff {p A : Nat → Nat} (h : DelayProof.Inputs p A) {Q a b x y : Nat} (h5 : Q % 5 ≠ 0) (ha : a % 2 = 1)
+  (e : 24 * y = 5 ^ a * Q ^ b * x + 1) (div : Q ^ b ∣ p y) : p y % (5 * (5 ^ a * Q ^ b)) = 0 ↔ A (Q ^ b * x) % 5 = 0
+'DelayProof.at_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+DelayProof.at_layer {p A : Nat → Nat} (h : DelayProof.Inputs p A) {Q b : Nat} (pr : DelayProof.Prime Q) (big : 120 < Q)
+  (h5 : Q % 5 ≠ 0) (h24 : Q ^ 2 % 24 = 1) (hb : b % 2 = 1) (lay : DelayProof.Layers A Q b) :
+  ∃ a r, a % 2 = 1 ∧ DelayProof.FirstFailure p (5 * (5 ^ a * Q ^ b)) r (19 * Q / 120)
+'DelayProof.exact_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+DelayProof.exact_cube {p A : Nat → Nat} (h : DelayProof.Inputs p A) {Q : Nat} (pr : DelayProof.Prime Q) (big : 120 < Q)
+  (h4 : Q % 5 = 4) (h24 : Q ^ 2 % 24 = 1) (scalar : DelayProof.Transfer A Q 0 1) :
+  ∃ a r, a % 2 = 1 ∧ DelayProof.FirstFailure p (5 * (5 ^ a * Q ^ 3)) r (19 * Q / 120)
+'DelayProof.exact_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+DelayProof.exact_delay {p A : Nat → Nat} (h : DelayProof.Inputs p A) {Q : Nat} (pr : DelayProof.Prime Q) (big : 120 < Q)
+  (h5 : Q % 5 ≠ 0) (h24 : Q ^ 2 % 24 = 1) :
+  ∃ a r, a % 2 = 1 ∧ DelayProof.FirstFailure p (5 * (5 ^ a * Q ^ 239)) r (19 * Q / 120)
+'DelayProof.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+DelayProof.unbounded {p A : Nat → Nat} (h : DelayProof.Inputs p A) (K : Nat) :
+  ∃ m r j, K < j ∧ DelayProof.FirstFailure p m r j
+'DelayProof.no_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DelayProof.no_cutoff {p A : Nat → Nat} (h : DelayProof.Inputs p A) : ¬∃ K, Universal.Cutoff p K
+def Ordinary.p : Nat → Nat :=
+fun n => (Ordinary.partitions n).length
+def Ordinary.A : Nat → Nat :=
+fun s =>
+  if s % 24 = 19 then
+    let k := s / 24;
+    (Ordinary.productCoeff (19 * k) k % 5).toNat
+  else 0
+def Ordinary.OddSection : Prop :=
+∀ (a n : Nat),
+  a % 2 = 1 →
+    Ordinary.p (5 ^ a * n + (19 * 5 ^ a + 1) / 24) % 5 ^ (a + 1) =
+      5 ^ a * (3 ^ (a - 1) * Ordinary.A (24 * n + 19)) % 5 ^ (a + 1)
+def Ordinary.EtaHecke : Prop :=
+∀ (Q : Nat),
+  DelayProof.Prime Q →
+    120 < Q →
+      ∃ lam,
+        ∀ (s : Nat),
+          0 < s →
+            Q ∣ s →
+              (Ordinary.A (Q ^ 2 * s) + Q ^ 17 * if s % Q ^ 2 = 0 then Ordinary.A (s / Q ^ 2) else 0) % 5 =
+                lam * Ordinary.A s % 5
+structure UniformReturn.Space (M : Nat) : Type
+number of parameters: 1
+fields:
+  UniformReturn.Space.size : Nat
+  UniformReturn.Space.coeff : Fin self.size → Nat → Fin M
+  UniformReturn.Space.root : Fin self.size
+  UniformReturn.Space.T : Fin self.size → Fin self.size
+  UniformReturn.Space.weight : Nat
+  UniformReturn.Space.stable : ∀ (i : Fin self.size) (n : Nat),
+      0 < n →
+        ↑(self.coeff (self.T i) (5 * n)) =
+          (↑(self.coeff i (125 * n)) + 5 ^ self.weight * if n % 5 = 0 then ↑(self.coeff i (n / 5)) else 0) % M
+constructor:
+  UniformReturn.Space.mk {M : Nat} (size : Nat) (coeff : Fin size → Nat → Fin M) (root : Fin size)
+    (T : Fin size → Fin size) (weight : Nat)
+    (stable :
+      ∀ (i : Fin size) (n : Nat),
+        0 < n →
+          ↑(coeff (T i) (5 * n)) =
+            (↑(coeff i (125 * n)) + 5 ^ weight * if n % 5 = 0 then ↑(coeff i (n / 5)) else 0) % M) :
+    UniformReturn.Space M
+def Ordinary.SectionSpace : Prop :=
+∀ (Q b : Nat),
+  DelayProof.Prime Q →
+    120 < Q → 0 < b → ∃ S, ∀ (n y : Nat), 24 * y = Q ^ b * n + 1 → ↑(S.coeff S.root n) = Ordinary.p y % Q ^ b
+'UniformReturn.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+UniformReturn.simultaneous {α ι : Type} (a : UniformReturn.Listed α) (z : α) (s : ι → Nat → α)
+  (forward : ∀ (x y : ι) (n : Nat), s x n = s y n → s x (n + 1) = s y (n + 1))
+  (back : ∀ (x : ι) (i j : Nat), s x (i + 1) = s x (j + 1) → s x i = s x j) : ∃ t, ∀ (x : ι), s x (t + 1) = s x 0
+'UniformReturn.Space.oddExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+UniformReturn.Space.oddExponent {M : Nat} (S : UniformReturn.Space M) (hu : M % 5 ≠ 0) :
+  ∃ a, a % 2 = 1 ∧ ∀ (x : Nat), x % 5 ≠ 0 → ↑(S.coeff S.root (5 ^ a * x)) = 0
+'Ordinary.enumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ordinary.enumeration (n : Nat) :
+  (Ordinary.partitions n).Nodup ∧ ∀ (xs : List Nat), xs ∈ Ordinary.partitions n ↔ Ordinary.Parts n xs ∧ xs.sum = n
+'Ordinary.leading' does not depend on any axioms
+Ordinary.leading : Ordinary.A 19 = 1
+'Ordinary.examples' does not depend on any axioms
+Ordinary.examples : Ordinary.p 0 = 1 ∧ Ordinary.p 5 = 7 ∧ Ordinary.p 10 = 42 ∧ Ordinary.A 43 = 1 ∧ Ordinary.A 67 = 2
+'Ordinary.reindex' depends on axioms: [propext, Quot.sound]
+Ordinary.reindex (h : Ordinary.OddSection) (a s y : Nat) (ha : a % 2 = 1) (hy : 24 * y = 5 ^ a * s + 1) :
+  Ordinary.p y % 5 ^ (a + 1) = 5 ^ a * (3 ^ (a - 1) * Ordinary.A s) % 5 ^ (a + 1)
+'Ordinary.transfer' depends on axioms: [propext, Quot.sound]
+Ordinary.transfer (h : Ordinary.EtaHecke) (Q : Nat) (pr : DelayProof.Prime Q) (big : 120 < Q) :
+  ∃ u v, DelayProof.Transfer Ordinary.A Q u v
+'Ordinary.sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ordinary.sieve (h : Ordinary.SectionSpace) (Q b : Nat) (pr : DelayProof.Prime Q) (big : 120 < Q) (hb : 0 < b) :
+  ∃ a, a % 2 = 1 ∧ ∀ (x y : Nat), x % 5 ≠ 0 → 24 * y = 5 ^ a * Q ^ b * x + 1 → Q ^ b ∣ Ordinary.p y
+'Ordinary.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ordinary.bridge (o : Ordinary.OddSection) (e : Ordinary.EtaHecke) (s : Ordinary.SectionSpace) :
+  DelayProof.Inputs Ordinary.p Ordinary.A
+'Ordinary.arbitrarily_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ordinary.arbitrarily_late (o : Ordinary.OddSection) (e : Ordinary.EtaHecke) (s : Ordinary.SectionSpace) (K : Nat) :
+  ∃ m r j, K < j ∧ DelayProof.FirstFailure Ordinary.p m r j
+'Ordinary.no_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ordinary.no_cutoff (o : Ordinary.OddSection) (e : Ordinary.EtaHecke) (s : Ordinary.SectionSpace) :
+  ¬∃ K, Universal.Cutoff Ordinary.p K
+'ShortReturn.certificate' depends on axioms: [propext, Quot.sound]
+ShortReturn.certificate {u v : Nat} (hu : u < 5) (hv : v < 5) (nz : v ≠ 0) :
+  2 ≤ ShortReturn.steps u v ∧
+    ShortReturn.steps u v ≤ 6 ∧
+      ∀ (x y : Nat), x < 5 → y < 5 → (ShortReturn.state✝ u v x y (ShortReturn.steps u v) % 5 = 0 ↔ x = 0)
+'ShortReturn.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShortReturn.period {A B : Nat} (ha : A < 5) (hb : B < 5) (hu : B ≠ 0) (f : Nat → Nat) (bound : ∀ (n : Nat), f n < 5)
+  (recurrence : ∀ (n : Nat), f (n + 2) = (A * f (n + 1) + B * f n) % 5) : f (ShortReturn.steps A B) = 0 ↔ f 0 = 0
+'ShortReturn.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShortReturn.layers {A : Nat → Nat} {Q u v : Nat} (h : DelayProof.Transfer A Q u v) :
+  ∃ b,
+    b % 2 = 1 ∧ b ≤ 11 ∧ (∀ (x : Nat), x % Q ≠ 0 → A (Q ^ b * x) = 0) ∧ ∀ (x : Nat), A (Q ^ (b + 1) * x) = 0 ↔ A x = 0
+'ShortReturn.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShortReturn.shorter {p A : Nat → Nat} (h : DelayProof.Inputs p A) {Q : Nat} (pr : DelayProof.Prime Q) (big : 120 < Q)
+  (h5 : Q % 5 ≠ 0) (h24 : Q ^ 2 % 24 = 1) :
+  ∃ b a r, b ≤ 11 ∧ b % 2 = 1 ∧ a % 2 = 1 ∧ DelayProof.FirstFailure p (5 * (5 ^ a * Q ^ b)) r (19 * Q / 120)
+'ShortReturn.partition_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShortReturn.partition_delay (o : Ordinary.OddSection) (e : Ordinary.EtaHecke) (s : Ordinary.SectionSpace) (K : Nat) :
+  ∃ Q b a r,
+    DelayProof.Prime Q ∧
+      b ≤ 11 ∧
+        b % 2 = 1 ∧
+          a % 2 = 1 ∧ K < 19 * Q / 120 ∧ DelayProof.FirstFailure Ordinary.p (5 * (5 ^ a * Q ^ b)) r (19 * Q / 120)
+All 52 theorem reports passed the axiom allowlist.
+Replayed PartitionBits.computed
+Kernel replay complete (16 input declarations).
+Replayed PathRatio.extrema_exist
+Replayed PathRatio.extremal_ratio
+Replayed PathRatio.extremal_attained
+Replayed PathRatio.runner_bound
+Replayed PathRatio.runner_iff
+Replayed PathRatio.runner_attained
+Replayed Partitions.tabulated
+Replayed Partitions.finite_exact
+Replayed Partitions.shortlist
+Replayed Partitions.four_fail
+Replayed Partitions.power125
+Replayed Partitions.power49
+Replayed Partitions.all_twenty
+Replayed Partitions.five_iff
+Replayed Partitions.extra275
+Replayed Universal.certificate
+Replayed Universal.witness
+Replayed Universal.lower_bound
+Replayed Universal.early_odd
+Replayed Universal.obstruction
+Replayed Universal.parities
+Replayed Universal.nine_pass
+Replayed Universal.at_least_ten
+Replayed DelayProof.large_prime
+Replayed DelayProof.period
+Replayed DelayProof.layers239
+Replayed DelayProof.layers3
+Replayed DelayProof.choose_index
+Replayed DelayProof.before
+Replayed DelayProof.test_iff
+Replayed DelayProof.at_layer
+Replayed DelayProof.exact_cube
+Replayed DelayProof.exact_delay
+Replayed DelayProof.unbounded
+Replayed DelayProof.no_cutoff
+Replayed UniformReturn.simultaneous
+Replayed UniformReturn.Space.oddExponent
+Replayed Ordinary.enumeration
+Replayed Ordinary.leading
+Replayed Ordinary.examples
+Replayed Ordinary.reindex
+Replayed Ordinary.transfer
+Replayed Ordinary.sieve
+Replayed Ordinary.bridge
+Replayed Ordinary.arbitrarily_late
+Replayed Ordinary.no_cutoff
+Replayed ShortReturn.certificate
+Replayed ShortReturn.period
+Replayed ShortReturn.layers
+Replayed ShortReturn.shorter
+Replayed ShortReturn.partition_delay
+Kernel replay complete (1093 input declarations).

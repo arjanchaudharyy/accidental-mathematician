@@ -1,0 +1,12 @@
+5390, 4604 residues [0, 0, 0, 0, 0, 0, 0, 0, 2695]
+Parity agrees with the exact recurrence on 47,725 coefficients.
+k=0 index=1404926 parity=0 residue=0
+k=1 index=2839744 parity=0 residue=0
+k=2 index=4274562 parity=0 residue=0
+k=3 index=5709380 parity=0 residue=0
+k=4 index=7144198 parity=0 residue=0
+k=5 index=8579016 parity=0 residue=0
+k=6 index=10013834 parity=0 residue=0
+k=7 index=11448652 parity=0 residue=0
+k=8 index=12883470 parity=0 residue=0
+k=9 index=14318288 parity=1 residue=717409

@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=0.96in,right=0.96in,top=0.86in,bottom=0.86in]{geometry}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{182535}
+\definecolor{blue}{HTML}{15538A}
+\hypersetup{colorlinks=true,urlcolor=blue,pdftitle={Arbitrarily late failures of partition congruences},pdfauthor={Accidental Mathematician}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.3pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{{\color{blue}\sffamily\bfseries\small ACCIDENTAL MATHEMATICIAN\hfill RESEARCH NOTE \quad #1 / 2}\par\vspace{1pt}{\color{blue}\hrule}\vspace{8pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\large\bfseries\color{blue}#1}\par}
+\newcommand{\F}{\mathbb F_5}
+\begin{document}\color{ink}
+\head{1}
+{\fontsize{23}{26}\selectfont\bfseries\raggedright Arbitrarily late failures of\\partition congruences\par}
+{\small\itshape Arjan Chaudhary's AI-assisted research project \hfill 13 December 2026 $\cdot$ Draft for review}
+
+Let $p(n)$ be the number of unordered integer partitions of $n$, with $p(0)=1$. Can a fixed number of initial terms certify $m\mid p(mk+r)$ for all $k\ge0$, uniformly in $m\ge2$ and $0\le r<m$? We give a negative answer by combining two published congruences.
+
+\textbf{Theorem.} For each prime $Q>120$ there are a positive odd integer $a$ and a reduced offset $0\le r<m$, with $m=5^{a+1}Q^{239}$, for which
+\[
+ \min\{k\ge0:m\nmid p(mk+r)\}=\left\lfloor\frac{19Q}{120}\right\rfloor .
+\]
+When $Q\equiv4\pmod5$, one may replace $239$ by $3$, with a possibly different $a$ and $r$.
+
+\sect{1. Two divisibility tests}
+Write $A(n)$ for the coefficient of $q^n$ in $q^{19}\prod_{i\ge1}(1-q^{24i})^{19}$, reduced modulo $5$. In particular $A(19)=1$. For odd $a\ge1$ and positive $s$ with $24y=5^as+1$, Lovejoy and Ono [1, Corollary 3.2] give
+\[
+ p(y)\equiv 5^a3^{a-1} A(s)\pmod{5^{a+1}}. \tag{1}
+\]
+Indeed $5^a\equiv5\pmod{24}$, so $s=24n+19$ with $n\ge0$. Thus $y=5^an+(19\cdot5^a+1)/24$, exactly the odd case of their formula.
+
+For any fixed $b\ge1$, Chen, Du, Hou and Sun [2, Theorem 4.1] give an odd positive $a$ such that for every $x\ge1$ with $5\nmid x$,
+\[
+ 24y=5^aQ^b x+1 \quad\Longrightarrow\quad Q^b\mid p(y). \tag{2}
+\]
+Use their parameters $(m,k,r,\ell)=(Q,b,1,5)$ and take $\mu=1$, so $a=2L-1$ for the positive integer $L$ supplied there. Their one-component multipartition function is $p$. Importantly, $a$ is fixed before $x$ varies.
+
+\sect{2. The coefficient step}
+We need an odd $b$ satisfying the following two properties in $\F$:
+\[
+ A(Q^b x)=0\quad(Q\nmid x),\qquad
+ A(Q^{b+1}x)=A(x)\quad(x\ge1). \tag{3}
+\]
+For the short case $Q\equiv4\pmod5$, equation (12) of [1] at $n=Qx$ gives
+$A(Q^3x)=A(x/Q)$, with nonintegral arguments assigned zero. The Legendre symbol with numerator $-Qx$ vanishes, $1+Q=0$ in $\F$, and $-Q=1$ there. This proves (3) for $b=3$.
+
+\sect{An example of the construction}
+Take the prime $Q=1009$. Then $19Q=120\cdot159+91$. With $b=3$ and the odd exponent $a$ from (2), put $N=5^a\cdot1009^3$. The step is $5N$ and the offset is $(91N+1)/24$. The argument on page two gives 159 successful tests followed by failure at $k=159$. This example is symbolic. It does not require computing $a$ or expanding a partition number.
+\newpage
+\head{2}
+\sect{3. One exponent for all primes}
+For general $Q>120$, equation (12) of [1] at $n=Qx$ gives
+\[
+ A(Q^3x)=u A(Qx)+v A(x/Q),\qquad
+ u=\left(\frac{15}{Q}\right)(1+Q),\quad v=-Q \quad\text{in }\F .
+\]
+Here $(\frac{15}{Q})$ is a Legendre symbol. The matrix $M=\left(\begin{smallmatrix}0&1\\v&u\end{smallmatrix}\right)$ is invertible and $M^{120}=I$. Indeed, in the split case the eigenvalues have orders dividing $4$, and in the irreducible case they lie in $\mathbb F_{25}^{\times}$ of order $24$. A nontrivial Jordan block adds a unipotent factor of order $5$.
+
+For $Q\nmid x$ start with $w_0=0$, $w_i=A(Q^{2i-1}x)$ for $i\ge1$. The displayed recurrence gives $w_{i+2}=u w_{i+1}+v w_i$ for $i\ge0$, including $i=0$ since $A(x/Q)=0$. For arbitrary $x\ge1$, the sequence $z_i=A(Q^{2i}x)$ satisfies the same recurrence by replacing $x$ in the display by $Q^{2i+1}x$. Thus $w_{120}=0$ and $z_{120}=z_0$. This proves (3) with $b=239$.
+
+\sect{4. Locate the first failure}
+Choose $b$ by (3), then $a$ by (2). Put $N=5^aQ^b$, $m=5N$, and write
+\[
+ 19Q=120j+c,\qquad 0<c<120,\qquad r=(Nc+1)/24.
+\]
+Since $Q$ is coprime to $120$, so is $c$. Since $a,b$ are odd and $Q^2\equiv1\pmod{24}$, we have $Nc\equiv5\cdot19\equiv-1\pmod{24}$. Thus $r$ is integral, and $119N+1<120N$ gives $r<m$.
+
+For $x_k=120k+c$, we have $5\nmid x_k$ and $24(mk+r)=Nx_k+1$. Apply (2) and then (1) with $s=Q^b x_k$. Coprimality of $5$ and $Q$ gives
+\[
+ m\mid p(mk+r)\quad\Longleftrightarrow\quad A(Q^b x_k)=0.
+\]
+If $Q\mid x_k$, then $x_k/Q\equiv19\pmod{120}$, so $x_k\ge19Q$. Hence all $k<j$ pass by (3). At $k=j$ the coefficient is $A(Q^{b+1}19)=A(19)=1$. This proves the exact formula. Primes are unbounded, so no fixed number of tests suffices. $\square$
+
+\textbf{Frequency.} A failure requires $Q\mid120k+c$, so all failures lie in the one class $k\equiv j\pmod Q$. Even a false congruence can therefore have a lower density of successes arbitrarily close to one.
+
+{\small\textbf{Verification.} Lean checks the deduction from the stated arithmetic inputs, including the period by finite enumeration. The modular-form results are cited externally. This draft has not been peer reviewed and makes no priority claim.\par}
+{\footnotesize
+[1] J. Lovejoy and K. Ono, \href{https://lovejoy.perso.math.cnrs.fr/5powers.pdf}{Extension of Ramanujan's congruences for the partition function modulo powers of 5}, (6), Corollary 3.2 and (12).\par
+[2] W. Y. C. Chen, D. K. Du, Q.-H. Hou and L. H. Sun, \href{https://arxiv.org/abs/1206.6642}{Congruences of multipartition functions modulo powers of primes}, Theorem 4.1, (4.1).\par}
+\end{document}
