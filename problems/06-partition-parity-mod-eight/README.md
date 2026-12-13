@@ -1,15 +1,22 @@
-# Partition parity in eight progressions
+# 06 · Partition parity in the eight classes modulo 8
 
-[Review draft](paper/Parity-Eight.pdf) · [Source](paper/Parity-Eight.tex) · [Finite tests](logs/test.txt)
+| | |
+| --- | --- |
+| **Source** | Localizes the global lower bound of L. Wang ([arXiv 2611.10899](https://arxiv.org/abs/2611.10899)) for even and odd values of $p(n)$ to each index class modulo 8 |
+| **Status** | **Proposed theorem.** The asymptotic argument, priority and independent review are outstanding. [Problem 05](../05-partition-parity-dyadic/README.md) proposes a later extension to all powers of two. |
+| **Lean** | [ParityEight.lean](lean/ParityEight.lean) and [ParityFour.lean](lean/ParityFour.lean) check the local residue arithmetic. They need only Std. The analytic argument is not formalized. |
+| **Computation** | [check.py](checks/check.py) tests the proposed identity on 9,462 prime pairs with exact parity bits |
+| **Logs** | [Finite tests](logs/test.txt) · [Lean, mod 8](logs/lean-eight.txt) · [Lean, mod 4](logs/lean-four.txt). CI regenerates all three. |
+| **Files** | [paper/](paper) review draft and LaTeX source · [lean/](lean) · [checks/](checks) |
 
 Wang obtains a global lower bound on the counts of even and odd values of p(n). This draft proposes the same order of lower bound within each index class modulo eight. It does not settle Parkin–Shanks. Priority and independent review are outstanding.
 
-Run these commands here with Lean 4.19.0 and Python 3.
+Run these commands from this folder with Lean 4.19.0 and Python 3.
 
 ```sh
-lean ParityEight.lean
-lean ParityFour.lean
-python3 check.py
+lean lean/ParityEight.lean | diff - logs/lean-eight.txt
+lean lean/ParityFour.lean | diff - logs/lean-four.txt
+python3 checks/check.py | diff - logs/test.txt
 ```
 
 The first file checks the choice of prime residue, localization of each summand and the implication from an even number of terms with odd sum. The second checks the preliminary modulo-four argument. They are separate from the main project's replay. The finite test uses Euler's pentagonal series to compute exact parity bits and independently forms the eta coefficient from squares. It checks the proposed identity for 9,462 pairs, including pairs with a nonzero exceptional term when present. Finite tests cannot establish an asymptotic estimate.
@@ -22,7 +29,7 @@ The first file checks the choice of prime residue, localization of each summand 
 
 ## Suggested review request
 
-Subject — A possible modulo-eight refinement of your partition parity bound
+Subject: A possible modulo-eight refinement of your partition parity bound
 
 Dear Professor Wang,
 

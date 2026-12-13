@@ -4,12 +4,14 @@
 | --- | --- |
 | **Source** | A question from this project's partition search. It follows on from [problem 03](../03-partition-five-term-test/README.md). |
 | **Status** | **Proposed proof that no universal finite cutoff exists.** It awaits independent review. An earlier [ten-term lower bound](LOWER-BOUND.md) is superseded by this result. |
-| **Lean** | Proves the result from three explicit modular-form hypotheses taken from published theorems. The hypotheses are not proved in Lean. See [LEAN.md](LEAN.md). |
+| **Lean** | Proves the result from three explicit modular-form hypotheses taken from published theorems. The hypotheses are not proved in Lean. See [LEAN.md](LEAN.md). [EulerBridge](lean/Cutoff/EulerBridge.lean) proves the inverse-product characterization of the partition counter unconditionally. [Repeat](lean/Cutoff/Repeat.lean) proves infinitely many failures on one delayed progression, from the same three hypotheses. [Five](lean/Cutoff/Five.lean) reduces the odd-section hypothesis further. The odd dissection, the eta recurrence and the stable space remain hypotheses. See [FIVE.md](FIVE.md). |
 | **Computation** | Convention checks, a parity scan to $1.2\times10^{10}$ and an Euler cross-check |
-| **Logs** | [No-cutoff check](logs/no-cutoff-check.txt) · [Lower-bound check](logs/lower-bound-check.txt) · [Parity scan](logs/scan12.txt) · [Euler check](logs/euler.txt) · [Lean log](../../verification/lean-log.txt) |
+| **Logs** | [No-cutoff check](logs/no-cutoff-check.txt) · [Lower-bound check](logs/lower-bound-check.txt) · [Parity scan](logs/scan12.txt) · [Euler check](logs/euler.txt) · [Dissection check](logs/dissection.txt) · [Lean log](../../verification/lean-log.txt) · [Five Lean log](logs/five-lean.txt) |
 | **Files** | [paper/](paper) short and original proofs · [lean/](lean) library `Cutoff` · [single-file Lean export](NoCutoff-standalone.lean) · [checks/](checks) |
 
-The parity scan and the Euler check are long runs. CI does not repeat them. Their commands are in [LOWER-BOUND.md](LOWER-BOUND.md).
+The parity scan and the Euler check are long runs. CI does not repeat them. CI runs `./scripts/five.sh` for the separate Five module. Their commands are in [LOWER-BOUND.md](LOWER-BOUND.md).
+
+[New Lean reduction of the odd section](FIVE.md) · [Finite checks](logs/dissection.txt)
 
 [Short proof](paper/Short-Proof.pdf) · [Short proof source](paper/Short-Proof.tex) · [Original proof](paper/No-Cutoff.pdf) · [LaTeX](paper/No-Cutoff.tex) · [Lean status](LEAN.md) · [Verification log](../../verification/lean-log.txt) · [Single-file Lean export](NoCutoff-standalone.lean)
 

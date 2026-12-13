@@ -1,13 +1,29 @@
 Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
-✔ [18/26] Built Research.Cauchy
-✔ [19/26] Built Research.SquareOdd
-✔ [20/26] Built Research.LogDerivative
-✔ [21/26] Built Research.TailFinite
-✔ [22/26] Built Research.Weight
-✔ [23/26] Built Research.TranslateWeight
-✔ [24/26] Built Research.PredictionGap
-✔ [25/26] Built Research.ParityRate
-✔ [26/26] Built Research.UniformPrediction
+✔ [1/23] Built Prediction.CoverCount
+✔ [3/26] Built Prediction.Rate
+✔ [4/26] Built Prediction.OddDivisors
+✔ [5/26] Built Prediction.DivBound
+✔ [6/26] Built Cutoff.Ordinary
+✔ [7/26] Built Cutoff.Prime
+✔ [8/26] Built Prediction.SquareCount
+✔ [9/26] Built Prediction.Isolation
+✔ [10/26] Built Cutoff.EulerBridge
+✔ [11/26] Built Prediction.HeckeSupport
+✔ [12/26] Built Prediction.SieveBound
+✔ [13/26] Built ParkinShanks.Frobenius
+✔ [14/26] Built Prediction.Lambert
+✔ [15/26] Built Prediction.Cauchy
+✔ [16/26] Built Prediction.SquareOdd
+✔ [17/26] Built Prediction.TailFinite
+✔ [18/26] Built Prediction.LogDerivative
+✔ [19/26] Built Prediction.BitFilter
+✔ [20/26] Built Prediction.Weight
+✔ [21/26] Built Prediction.PeriodicLoss
+✔ [22/26] Built Prediction.Convolution
+✔ [23/26] Built Prediction.TranslateWeight
+✔ [24/26] Built Prediction.PredictionGap
+✔ [25/26] Built Prediction.ParityRate
+✔ [26/26] Built Prediction.UniformPrediction
 Build completed successfully.
 def PartitionFilter.errors : Nat → Nat → (Nat → Nat) → (Nat → Nat) → Nat → Nat :=
 fun D a f g x =>

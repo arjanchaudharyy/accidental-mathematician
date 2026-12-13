@@ -12,9 +12,12 @@ Solutions, counterexamples and partial results for open problems in combinatoric
 | [02](problems/02-prime-gap-factor-bound) | Mean of the distinct prime factors inside a prime gap | [MathOverflow 376217](https://mathoverflow.net/questions/376217/) | **Disproved** by two explicit counterexamples | Exact integer computation |
 | [03](problems/03-partition-five-term-test) | Five-term test for partition congruences, steps 2–256 | Original question | **Proved.** Five terms decide all 32,895 cases. | Lean finite classification. The step to all indices uses classical congruences as explicit hypotheses. |
 | [04](problems/04-partition-universal-cutoff) | Is there a universal finite cutoff for partition congruences? | Original question | **Proposed proof** that none exists. Review pending. | Lean, conditional on three published modular-form theorems stated as hypotheses |
-| [05](problems/05-partition-parity-dyadic) | Even and odd partition values in every residue class modulo a power of two | Extends [Wang (2026)](problems/05-partition-parity-dyadic/README.md) | **Proposed theorem.** Review pending. | Paper only. The odd-case certificate is not yet in the repository. |
+| [05](problems/05-partition-parity-dyadic) | Even and odd partition values in every residue class modulo a power of two | Extends [Wang (2026)](https://arxiv.org/abs/2611.10899) | **Proposed theorem.** Review pending. | Paper argument. CI checks the 8,188-pair certificate for the odd case and a Lean lemma. |
+| [06](problems/06-partition-parity-mod-eight) | Even and odd partition values in each class modulo 8 | Extends [Wang (2026)](https://arxiv.org/abs/2611.10899) | **Proposed theorem.** Review pending. | Paper argument. Lean checks the local arithmetic. Finite tests on 9,462 prime pairs. |
+| [07](problems/07-parkin-shanks-conjecture) | Parkin–Shanks: are even and odd partition values equally common? | [Parkin and Shanks (1967)](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Paper/PartitionParity/) | **Open.** Partial results: an exact equivalent criterion, and counterexamples to a proposed energy bound. | Lean, unconditional. Exact parity computation to $2^{31}$. |
+| [08](problems/08-partition-parity-prediction) | How many mistakes must a linear rule make when it predicts partition parity? | Original question | **Proved** for the whole prefix: errors grow at least like $N^{1/4}$. The per-class bound is proposed. | Lean, unconditional, for the whole-prefix bound. 65,536-term certificate in Lean. |
 
-**Summary.** One published conjecture is proved (01). One proposed bound is disproved (02). Two questions about the partition function, which arose from this project's own search, are answered (03 proved, 04 proposed and awaiting independent review). One further partition result is a proposed theorem with a paper proof only (05).
+**Summary.** One published conjecture is proved (01). One proposed bound is disproved (02). Two questions about the partition function, which arose from this project's own search, are answered (03 proved, 04 proposed and awaiting review). One further result is proved in Lean without hypotheses (08, the whole-prefix bound). Two refinements of Wang's parity bound are proposed theorems (05, 06). The Parkin–Shanks conjecture remains open (07). That folder holds partial results only.
 
 ## Repository layout
 
@@ -30,28 +33,38 @@ problems/
   03-partition-five-term-test/
   04-partition-universal-cutoff/
   05-partition-parity-dyadic/
+  06-partition-parity-mod-eight/
+  07-parkin-shanks-conjecture/
+  08-partition-parity-prediction/
 verification/                    axiom audit, kernel replay, full Lean log
-scripts/                         formal.sh, finite.sh, standalone.py
+scripts/                         one script per verification step (see below)
 ```
 
 ## Verify everything
 
-Install [Lean via elan](https://lean-lang.org/install/) and Python 3. Then run these commands from the repository root.
+Install [Lean via elan](https://lean-lang.org/install/), Python 3 and GCC. Run each script from the repository root. CI runs all of them on every push.
 
-```sh
-./scripts/formal.sh
-```
+| Script | What it checks | Time |
+| --- | --- | --- |
+| `./scripts/formal.sh` | Builds the main Lean proofs (01, 03, 04, 07). Audits the axioms of 87 theorems. Replays every declaration in the kernel, in two fresh processes. See [verification/](verification). | ~10 min, 16 GB RAM |
+| `./scripts/five.sh` | The separate `Cutoff.Five` module (04) | minutes |
+| `./scripts/witness.sh` | The separate `ParkinShanks.Witness` module (07) | minutes |
+| `./scripts/rate.sh` | The uniform prediction bound, replayed over Std (08) | minutes |
+| `./scripts/prediction.sh` | The 65,536-term certificate and per-class framework, replayed over Std (08) | minutes |
+| `./scripts/small-lean.sh` | Single-file Lean proofs (05, 06) and one problem 07 file. Rewrites their axiom logs. | minutes |
+| `./scripts/exports.sh` | Generates each single-file export and compiles it with plain Lean | minutes |
+| `./scripts/finite.sh` | Every Python and small C++ check. Rewrites each problem's logs. | ~2 min |
+| `./scripts/large.sh` | The partition parity computations to $2^{27}$, $2^{30}$ and $2^{31}$ (07). Rewrites their outputs. | ~10 min |
 
-This builds all Lean proofs with the pinned Lean 4.19.0 toolchain. It depends only on Std. It audits the axioms of 52 selected theorems. It then replays every declaration in the Lean kernel, in two fresh processes. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. A clean build takes several minutes. Use a machine with 16 GB RAM if possible. See [verification/](verification).
+Only `propext`, `Classical.choice` and `Quot.sound` are allowed as axioms. The Lean toolchain is pinned to 4.19.0 and depends only on Std. For the Python checks, install the pinned packages first.
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-./scripts/finite.sh
 ```
 
-This reruns every computational check with Python 3.12 and GCC. It rewrites each problem's `logs/` folder. A clean `git diff` afterwards shows that the committed logs are reproduced exactly. CI does this on every push.
+The scripts that rewrite logs leave `git diff` clean when every committed log reproduces exactly. CI fails otherwise.
 
 ## What the checks establish
 

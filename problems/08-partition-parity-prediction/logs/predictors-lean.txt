@@ -1,4 +1,10 @@
 Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+✔ [2/7] Built Cutoff.Ordinary
+✔ [3/7] Built Cutoff.EulerBridge
+✔ [4/7] Built ParkinShanks.Frobenius
+✔ [5/7] Built Prediction.BitFilter
+✔ [6/7] Built Prediction.PeriodicLoss
+✔ [7/7] Built Prediction.FilterExample
 Build completed successfully.
 def PartitionFilter.Certified : Nat → Nat → Prop :=
 fun L w => w < 2 ^ L ∧ sweep L w = 2 ^ (L - 1)

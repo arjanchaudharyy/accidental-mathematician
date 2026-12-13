@@ -1,6 +1,49 @@
 Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+✔ [2/2] Built Cutoff.ParityRun
 Build completed successfully.
-✔ [34/35] Built Research
+✔ [2/30] Built PathRatio.Base
+✔ [3/30] Built FiveTerm.PartitionData
+✔ [4/30] Built PathRatio.Spine
+✔ [5/31] Built Cutoff.Combine
+✔ [6/31] Built Cutoff.Index
+✔ [7/31] Built Cutoff.Prime
+✔ [8/31] Built PathRatio.Budget
+✔ [9/36] Built Cutoff.Ordinary
+✔ [10/36] Built PathRatio.Ratio
+✔ [11/38] Built Cutoff.FiniteReturn
+✔ [12/39] Built Cutoff.EulerBridge
+✔ [13/39] Built Cutoff.Universal
+✔ [14/40] Built Cutoff.HeckeCycle
+✔ [15/42] Built PathRatio.Sharp
+✔ [16/42] Built ParkinShanks.ParkinShanks
+✔ [18/46] Built Cutoff.Delay
+✔ [19/46] Built Cutoff.Orbit
+✔ [20/46] Built PathRatio.Relabel
+✔ [21/46] Built Cutoff.Tenth
+✔ [22/46] Built Cutoff.Return
+✔ [23/46] Built PathRatio.Extrema
+✔ [24/46] Built Cutoff.NoCutoff
+✔ [25/46] Built Cutoff.Bridge
+✔ [26/46] Built ParkinShanks.Frobenius
+✔ [27/46] Built Cutoff.Repeat
+✔ [28/46] Built ParkinShanks.Scale
+✔ [29/46] Built Cutoff.ShortReturn
+✔ [30/46] Built Cutoff
+✔ [31/46] Built ParkinShanks.Omit
+✔ [32/46] Built ParkinShanks.Envelope
+✔ [33/46] Built PathRatio.Second
+✔ [34/46] Built ParkinShanks
+✔ [35/46] Built PathRatio.Runner
+✔ [36/46] Built PathRatio.Tripod
+✔ [37/46] Built PathRatio.Shapes
+✔ [38/46] Built PathRatio.Parity
+✔ [39/46] Built PathRatio.Classification
+✔ [40/46] Built PathRatio.Example
+✔ [41/46] Built PathRatio
+✔ [42/46] Built FiveTerm.Partitions
+✔ [43/46] Built FiveTerm.PartitionProof
+✔ [44/46] Built FiveTerm
+✔ [45/46] Built Research
 Build completed successfully.
 'PathRatio.extrema_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PathRatio.extremal_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -282,7 +325,167 @@ ShortReturn.partition_delay (o : Ordinary.OddSection) (e : Ordinary.EtaHecke) (s
       b ≤ 11 ∧
         b % 2 = 1 ∧
           a % 2 = 1 ∧ K < 19 * Q / 120 ∧ DelayProof.FirstFailure Ordinary.p (5 * (5 ^ a * Q ^ b)) r (19 * Q / 120)
-All 52 theorem reports passed the axiom allowlist.
+'Ordinary.strip_largest' depends on axioms: [propext, Quot.sound]
+Ordinary.strip_largest (b : Nat) : Ordinary.strip (b + 1) (Ordinary.boundedSeries (b + 1)) = Ordinary.boundedSeries b
+'Ordinary.finite_inverse' depends on axioms: [propext, Quot.sound]
+Ordinary.finite_inverse (b : Nat) : Ordinary.euler b (Ordinary.boundedSeries b) = fun n => if n = 0 then 1 else 0
+'Ordinary.partition_inverse' depends on axioms: [propext, Quot.sound]
+Ordinary.partition_inverse (b n : Nat) (hn : n ≤ b) :
+  Ordinary.euler b (fun k => ↑(Ordinary.p k)) n = if n = 0 then 1 else 0
+'Ordinary.inverse_unique' depends on axioms: [propext, Quot.sound]
+Ordinary.inverse_unique (f : Ordinary.Series) (h : Ordinary.IsInverse f) : f = fun n => ↑(Ordinary.p n)
+'Ordinary.spec' depends on axioms: [propext, Quot.sound]
+Ordinary.spec (f : Ordinary.Series) : Ordinary.IsInverse f ↔ f = fun n => ↑(Ordinary.p n)
+'DelayProof.repeat_index' depends on axioms: [propext, Quot.sound]
+DelayProof.repeat_index {Q c k : Nat} (big : 120 < Q) (hc : c < 120) (nz : (120 * k + c) % 5 ≠ 0) (h5 : Q % 5 ≠ 0)
+  (h24 : Q ^ 2 % 24 = 1) : ∃ l, l > k ∧ 120 * l + c = Q ^ 240 * (120 * k + c)
+'DelayProof.recurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+DelayProof.recurrent {p A : Nat → Nat} (h : DelayProof.Inputs p A) (K : Nat) :
+  ∃ m r j,
+    K < j ∧ DelayProof.FirstFailure p m r j ∧ ∀ (k : Nat), ∃ l, l > k ∧ (p (m * l + r) % m = 0 ↔ p (m * k + r) % m = 0)
+'DelayProof.infinite_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+DelayProof.infinite_failures {p A : Nat → Nat} (h : DelayProof.Inputs p A) (K : Nat) :
+  ∃ m r j, K < j ∧ DelayProof.FirstFailure p m r j ∧ ∀ (B : Nat), ∃ l, l ≥ B ∧ p (m * l + r) % m ≠ 0
+'Ordinary.infinite_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ordinary.infinite_failures (o : Ordinary.OddSection) (e : Ordinary.EtaHecke) (s : Ordinary.SectionSpace) (K : Nat) :
+  ∃ m r j, K < j ∧ DelayProof.FirstFailure Ordinary.p m r j ∧ ∀ (B : Nat), ∃ l, l ≥ B ∧ Ordinary.p (m * l + r) % m ≠ 0
+def ParkinShanks.odds : Nat → Nat :=
+fun x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : Nat) → Nat.below x → Nat) x with
+      | 0 => fun x => 0
+      | n.succ => fun x => x.1 + Ordinary.p n % 2)
+      f
+def ParkinShanks.discrepancy : Nat → Nat :=
+fun n => (2 * ↑(ParkinShanks.odds n) - ↑n).natAbs
+def ParkinShanks.Balanced : Prop :=
+∀ (k : Nat), 0 < k → ∃ B, ∀ (n : Nat), n ≥ B → k * ParkinShanks.discrepancy n < n
+def ParkinShanks.energy : Nat → Nat :=
+fun x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : Nat) → Nat.below x → Nat) x with
+      | 0 => fun x => 0
+      | n.succ => fun x => x.1 + ParkinShanks.discrepancy (n + 1) ^ 2)
+      f
+def ParkinShanks.DyadicEnergy : Prop :=
+∀ (k : Nat), 0 < k → ∃ J, ∀ (j : Nat), j ≥ J → k * ParkinShanks.energy (2 ^ j) < (2 ^ j) ^ 3
+'ParkinShanks.step' depends on axioms: [propext, Quot.sound]
+ParkinShanks.step (n : Nat) : ParkinShanks.discrepancy (n + 1) ≤ ParkinShanks.discrepancy n + 1
+'ParkinShanks.spike' depends on axioms: [propext, Quot.sound]
+ParkinShanks.spike (n : Nat) : ParkinShanks.discrepancy n ^ 3 ≤ 3 * ParkinShanks.energy n
+'ParkinShanks.monotone' depends on axioms: [propext, Quot.sound]
+ParkinShanks.monotone {m n : Nat} (h : m ≤ n) : ParkinShanks.energy m ≤ ParkinShanks.energy n
+'ParkinShanks.of_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParkinShanks.of_energy (h : ParkinShanks.DyadicEnergy) : ParkinShanks.Balanced
+'ParkinShanks.to_energy' depends on axioms: [propext, Quot.sound]
+ParkinShanks.to_energy (h : ParkinShanks.Balanced) : ParkinShanks.DyadicEnergy
+'ParkinShanks.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParkinShanks.criterion : ParkinShanks.Balanced ↔ ParkinShanks.DyadicEnergy
+def ParkinShanks.firstBlock : Nat → Ordinary.Series :=
+fun N i => if i < N then Ordinary.P i else 0
+def ParkinShanks.liftBit : Nat → Nat → Nat :=
+fun N i => (Ordinary.euler (2 * N) (Ordinary.dilate (ParkinShanks.firstBlock N)) i % 2).toNat
+def ParkinShanks.liftEnergy : Nat → Nat → Nat :=
+fun N x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : Nat) → Nat.below x → Nat) x with
+      | 0 => fun x => 0
+      | t.succ => fun x => x.1 + (2 * ↑(ParkinShanks.liftCount N (t + 1)) - ↑(t + 1)).natAbs ^ 2)
+      f
+def ParkinShanks.SmallExcess : Prop :=
+∀ (k : Nat),
+  0 < k →
+    ∃ J,
+      ∀ (j : Nat),
+        j ≥ J →
+          let N := 2 ^ j;
+          k * ParkinShanks.liftEnergy N (2 * N) ≤ 4 * (k * ParkinShanks.energy N) + N ^ 3
+'Ordinary.square_action' depends on axioms: [propext, Quot.sound]
+Ordinary.square_action (b : Nat) (f : Ordinary.Series) (i : Nat) :
+  Ordinary.euler b (Ordinary.euler b (Ordinary.dilate f)) i % 2 = Ordinary.dilate (Ordinary.euler b f) i % 2
+'Ordinary.parity_scale' depends on axioms: [propext, Quot.sound]
+Ordinary.parity_scale (b n : Nat) (hn : n ≤ b) : Ordinary.euler b (Ordinary.dilate Ordinary.P) n % 2 = Ordinary.P n % 2
+'ParkinShanks.lift_bit' depends on axioms: [propext, Quot.sound]
+ParkinShanks.lift_bit (N i : Nat) (hi : i < 2 * N) : ParkinShanks.liftBit N i = Ordinary.p i % 2
+'ParkinShanks.lift_count' depends on axioms: [propext, Quot.sound]
+ParkinShanks.lift_count (N t : Nat) (ht : t ≤ 2 * N) : ParkinShanks.liftCount N t = ParkinShanks.odds t
+'ParkinShanks.lift_energy' depends on axioms: [propext, Quot.sound]
+ParkinShanks.lift_energy (N t : Nat) (ht : t ≤ 2 * N) : ParkinShanks.liftEnergy N t = ParkinShanks.energy t
+'ParkinShanks.balance_of_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParkinShanks.balance_of_excess (h : ParkinShanks.SmallExcess) : ParkinShanks.Balanced
+'ParkinShanks.excess_of_balance' depends on axioms: [propext, Quot.sound]
+ParkinShanks.excess_of_balance (h : ParkinShanks.Balanced) : ParkinShanks.SmallExcess
+'ParkinShanks.scale_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParkinShanks.scale_criterion : ParkinShanks.Balanced ↔ ParkinShanks.SmallExcess
+'ParkinShanks.quadratic_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParkinShanks.quadratic_suffices (C J : Nat)
+  (h :
+    ∀ (j : Nat),
+      j ≥ J →
+        let N := 2 ^ j;
+        ParkinShanks.liftEnergy N (2 * N) ≤ 4 * ParkinShanks.energy N + C * N ^ 2) :
+  ParkinShanks.Balanced
+def ParkinShanks.row : Nat → Nat → Nat :=
+fun j x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : Nat) → Nat.below x → Nat) x with
+      | 0 => fun x => 0
+      | i.succ => fun x => x.1 + (Ordinary.strip (j - i) Ordinary.P j % 2).toNat)
+      f
+def ParkinShanks.pairs : Nat → Nat :=
+fun x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : Nat) → Nat.below x → Nat) x with
+      | 0 => fun x => 0
+      | i.succ => fun x => x.1 + ParkinShanks.row i i)
+      f
+def ParkinShanks.mass : Nat → Nat :=
+fun x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : Nat) → Nat.below x → Nat) x with
+      | 0 => fun x => 0
+      | i.succ => fun x => x.1 + ParkinShanks.pairs (i + 1))
+      f
+def ParkinShanks.Q6 : Nat → Nat :=
+fun n => 2 * n ^ 3 + 3 * n ^ 2 + n
+'ParkinShanks.insert_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParkinShanks.insert_factor (h b : Nat) (pos : 0 < h) (le : h ≤ b) (f : Ordinary.Series) :
+  ParkinShanks.skipEuler h b (Ordinary.strip h f) = Ordinary.euler b f
+'ParkinShanks.omitted_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParkinShanks.omitted_inverse (h b n : Nat) (pos : 0 < h) (le : h ≤ b) (hn : n ≤ b) :
+  ParkinShanks.skipEuler h b (Ordinary.strip h Ordinary.P) n = if n = 0 then 1 else 0
+'ParkinShanks.row_identity' depends on axioms: [propext, Quot.sound]
+ParkinShanks.row_identity (j i : Nat) (le : i ≤ j) :
+  ParkinShanks.row j i = if Ordinary.p j % 2 = 0 then ParkinShanks.odds i else i - ParkinShanks.odds i
+'ParkinShanks.pair_count' depends on axioms: [propext, Quot.sound]
+ParkinShanks.pair_count (n : Nat) : ParkinShanks.pairs n = ParkinShanks.odds n * (n - ParkinShanks.odds n)
+'ParkinShanks.one_prefix' depends on axioms: [propext, Quot.sound]
+ParkinShanks.one_prefix (n : Nat) : ParkinShanks.discrepancy n ^ 2 + 4 * ParkinShanks.pairs n = n ^ 2
+'ParkinShanks.mass_identity' depends on axioms: [propext, Quot.sound]
+ParkinShanks.mass_identity (n : Nat) : 6 * ParkinShanks.energy n + 24 * ParkinShanks.mass n = 2 * n ^ 3 + 3 * n ^ 2 + n
+'ParkinShanks.quadratic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParkinShanks.quadratic_iff (n C : Nat) :
+  ParkinShanks.energy (2 * n) ≤ 4 * ParkinShanks.energy n + C * n ^ 2 ↔
+    4 * n ^ 3 + 48 * ParkinShanks.mass n ≤ 12 * ParkinShanks.mass (2 * n) + n + 3 * (C * n ^ 2)
+'ParkinShanks.omission_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParkinShanks.omission_suffices (C J : Nat)
+  (h :
+    ∀ (j : Nat),
+      j ≥ J →
+        let n := 2 ^ j;
+        4 * n ^ 3 + 48 * ParkinShanks.mass n ≤ 12 * ParkinShanks.mass (2 * n) + n + 3 * (C * n ^ 2)) :
+  ParkinShanks.Balanced
+'ParkinShanks.prefix_min' depends on axioms: [propext, Quot.sound]
+ParkinShanks.prefix_min (n : Nat) : ParkinShanks.Q6 (ParkinShanks.discrepancy n) ≤ 6 * ParkinShanks.energy n
+'ParkinShanks.tail_max' depends on axioms: [propext, Quot.sound]
+ParkinShanks.tail_max (n t : Nat) :
+  6 * ParkinShanks.energy (n + t) + ParkinShanks.Q6 (ParkinShanks.discrepancy n) ≤
+    6 * ParkinShanks.energy n + ParkinShanks.Q6 (ParkinShanks.discrepancy n + t)
+'ParkinShanks.envelope' depends on axioms: [propext, Quot.sound]
+ParkinShanks.envelope (n : Nat) :
+  6 * ParkinShanks.energy (2 * n) + 4 * ParkinShanks.Q6 (ParkinShanks.discrepancy n) ≤
+    24 * ParkinShanks.energy n + ParkinShanks.Q6 (ParkinShanks.discrepancy n + n)
+All 87 theorem reports passed the axiom allowlist.
 Replayed PartitionBits.computed
 Kernel replay complete (16 input declarations).
 Replayed PathRatio.extrema_exist
@@ -336,4 +539,39 @@ Replayed ShortReturn.period
 Replayed ShortReturn.layers
 Replayed ShortReturn.shorter
 Replayed ShortReturn.partition_delay
-Kernel replay complete (1093 input declarations).
+Replayed Ordinary.strip_largest
+Replayed Ordinary.finite_inverse
+Replayed Ordinary.partition_inverse
+Replayed Ordinary.inverse_unique
+Replayed Ordinary.spec
+Replayed DelayProof.repeat_index
+Replayed DelayProof.recurrent
+Replayed DelayProof.infinite_failures
+Replayed Ordinary.infinite_failures
+Replayed ParkinShanks.step
+Replayed ParkinShanks.spike
+Replayed ParkinShanks.monotone
+Replayed ParkinShanks.of_energy
+Replayed ParkinShanks.to_energy
+Replayed ParkinShanks.criterion
+Replayed Ordinary.square_action
+Replayed Ordinary.parity_scale
+Replayed ParkinShanks.lift_bit
+Replayed ParkinShanks.lift_count
+Replayed ParkinShanks.lift_energy
+Replayed ParkinShanks.balance_of_excess
+Replayed ParkinShanks.excess_of_balance
+Replayed ParkinShanks.scale_criterion
+Replayed ParkinShanks.quadratic_suffices
+Replayed ParkinShanks.insert_factor
+Replayed ParkinShanks.omitted_inverse
+Replayed ParkinShanks.row_identity
+Replayed ParkinShanks.pair_count
+Replayed ParkinShanks.one_prefix
+Replayed ParkinShanks.mass_identity
+Replayed ParkinShanks.quadratic_iff
+Replayed ParkinShanks.omission_suffices
+Replayed ParkinShanks.prefix_min
+Replayed ParkinShanks.tail_max
+Replayed ParkinShanks.envelope
+Kernel replay complete (1354 input declarations).

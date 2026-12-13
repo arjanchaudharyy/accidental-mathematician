@@ -1,6 +1,24 @@
-# Parkin–Shanks remains open in this project
+# 07 · Parkin–Shanks conjecture: are even and odd partition values equally common?
 
-[v0.11 · First failures and exact finite maximum](witness/README.md)
+| | |
+| --- | --- |
+| **Source** | Parkin and Shanks (1967) conjectured that $p(n)$ is even for half of all $n$ in the limit. See [Formal Conjectures](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Paper/PartitionParity/). |
+| **Status** | **Open.** This folder holds partial results and counterexamples to proposed proof strategies. It does not prove or disprove the conjecture. |
+| **Lean** | Library `ParkinShanks`, unconditional. It proves an exact equivalent criterion, a scale reformulation, a cubic upper bound and the first all-index failures of a proposed energy bound. The criterion itself remains unproved. |
+| **Computation** | Exact partition parities through $2^{31}$ terms, with two independent coefficient identities and an inverse check |
+| **Logs** | [Energy experiment](logs/energy.txt) · [Two Euler steps](logs/two-steps.txt) · [Contraction table](contraction/energy27.txt) · [Billion-term table](extended/energy30.txt) · [2^31 scan](witness/scan.txt) and [checks](witness/checks.txt) · [First-failures Lean log](logs/first-failures-lean.txt) · [Main Lean log](../../verification/lean-log.txt). CI regenerates all of them. |
+| **Files** | [lean/](lean) · [paper/](paper) two short notes · [notes/](notes) paper arguments · [checks/](checks) · [contraction/](contraction) · [extended/](extended) · [witness/](witness) |
+
+## Results in this folder
+
+| Result | Status | Where |
+| --- | --- | --- |
+| The conjecture is equivalent to the energy $F(N)/N^3\to0$ along powers of two | Lean, unconditional. The energy estimate is open. | [Criterion](#what-lean-proves) · [ParkinShanks.lean](lean/ParkinShanks/ParkinShanks.lean) |
+| A scale-to-scale reformulation via the Euler product over $\mathbb F_2$ | Lean, unconditional. The estimate is open. Four failures of normalized monotonicity are found numerically. | [Scale analysis](paper/Scale-Audit.pdf) · [Scale.lean](lean/ParkinShanks/Scale.lean) · [contraction/](contraction/README.md) |
+| The proposed uniform quadratic bound fails for $C=4$ and $C=5$ at $2^{29}$ | Exact computation through $2^{30}$, outside Lean. Lean proves a cubic upper bound and an equivalent omitted-part formulation. | [Growth bounds](paper/Growth-Bounds.pdf) · [extended/](extended/README.md) |
+| The first all-index failures of that bound are at 149 ($C=4$) and 161 ($C=5$) | Lean, unconditional, including minimality. The scan to $2^{31}$ is an exact computation. | [First failures](witness/First-Failures.pdf) · [witness/](witness/README.md) |
+
+Run `./scripts/witness.sh` for the first-failures module and `./scripts/large.sh` for the three large computations.
 
 [Lean criterion](lean/ParkinShanks/ParkinShanks.lean) · [Window identity](notes/Energy.md) · [Exact experiment](logs/energy.txt) · [Fixed filters](notes/Filters.md) · [Dyadic lower bounds](../05-partition-parity-dyadic/README.md)
 
@@ -32,7 +50,7 @@ For each power of two N we can reconstruct the first 2N parities from the first 
 
 The [periodic example](contraction/periodic.py) shows why low input energy cannot suffice for arbitrary input blocks. The [prime-pair obstruction](notes/PrimePairBarrier.md) shows how two fixed families of exact prime-pair equations can coexist with any limiting density. The [random mask draft](notes/SparseMask.md) proves a related almost-sure result by adding independent sparse randomness to the problem. Neither sequence is the original partition sequence. These mathematical notes have not been peer reviewed or formalized in Lean.
 
-## v0.10 · The uniform bound with C = 4 fails
+## The uniform bound with C = 4 fails
 
 [Two-page note](paper/Growth-Bounds.pdf) · [Reproduction instructions](extended/README.md) · [Exact table](extended/energy30.txt) · [Rational audit](extended/audit.txt)
 
