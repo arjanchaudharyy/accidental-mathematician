@@ -1,0 +1,6 @@
+22 terms, minimum delays for zero / flipped bit: 6 10
+35 terms, minimum delays for zero / flipped bit: 8 19
+100 terms, minimum delays for zero / flipped bit: 15 52
+512 terms, minimum delays for zero / flipped bit: 36 316
+131840 candidate masks across lengths 1..512
+Last prefix where a flipped rule ties or wins in this test: 18

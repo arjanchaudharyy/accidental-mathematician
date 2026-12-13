@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=0.96in,right=0.96in,top=0.86in,bottom=0.86in]{geometry}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{182535}
+\definecolor{blue}{HTML}{15538A}
+\hypersetup{colorlinks=true,urlcolor=blue,pdftitle={Optimal one-error predictors for partition parity},pdfauthor={Accidental Mathematician}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.3pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{{\color{blue}\sffamily\bfseries\small ACCIDENTAL MATHEMATICIAN\hfill RESEARCH NOTE \quad #1 / 3}\par\vspace{1pt}{\color{blue}\hrule}\vspace{8pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\large\bfseries\color{blue}#1}\par}
+\newcommand{\F}{\mathbb F_5}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pclass}{\pmod{24}}
+\begin{document}\color{ink}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dd}{\mathcal D}
+\head{1}
+{\LARGE\bfseries Optimal one-error predictors for partition parity}\par
+{\small Arjan Chaudhary's research project \hfill AI-assisted note, 13 December 2026}
+\sect{1. An exact optimization problem}
+Let $p(i)$ count ordinary partitions, with $p(0)=1$ and $p(i)=0$ for $i<0$. Choose a bit $c$ and a list $J$ of $s$ positive delays. At every $0\le i<N$ predict the parity of $p(i)$ by
+\[
+ c+\sum_{j\in J}p(i-j)\pmod2 .
+\]
+Let $A$ count the mistakes. The list may be chosen in hindsight but is held fixed across the prefix. Write $g_k=k(3k-1)/2$ and $G=\{0\}\cup\{g_k,g_k+k:k\ge1\}$.
+
+\textbf{Theorem 1.} For every $N\ge19$, among all rules with $A\le1$, the unique shortest rule up to reordering is
+\[
+ \boxed{\quad c=0,\qquad J=G\cap[1,N).\quad}
+\]
+Its one mistake occurs at index zero. The minimum length is therefore $\sqrt{8N/3}+O(1)$. The starting point is sharp. At $N=18$ the displayed list has six delays, and the flipped rule with delays $8,10,11,14,15,16$ also makes just one mistake.
+
+\sect{2. How errors grow below this threshold}
+Write $N_m=g_{m+1}$ and assume $N\ge N_m$. Use $x_+=\max(x,0)$.
+
+\textbf{Theorem 2.} For each positive integer $r$ there is a constant $C_r$ independent of the rule and the prefix such that
+\[
+ (2m-s)_+^r\le C_r\,N A^r.
+\]
+For $c=1$ we have the stronger elementary inequality
+\[
+ (m+1)^2\le s+1+(2m+1)A .
+\]
+Take the largest possible $m$. Then $2m=\sqrt{8N/3}+O(1)$. For any fixed $0<\delta<1$ and $\varepsilon>0$, every rule with $s\le(1-\delta)\sqrt{8N/3}$ has $A\gg_{\delta,\varepsilon} N^{1/2-\varepsilon}$ for sufficiently large $N$. Choose $1/r\le\varepsilon$. For the flipped bit the loss of $\varepsilon$ disappears.
+
+The integer inequalities, construction and optimality are checked in Lean. The asymptotic notation here records their elementary consequences.
+\newpage
+\head{2}
+{\LARGE\bfseries From Euler's product to a finite covering}\par
+\sect{3. The coefficient identity}
+Let $E=\prod_{j\ge1}(1-q^j)$ and $P=\sum p(i)q^i$. Then $EP=1$. Lean proves this by removing largest allowed parts. For a series $f$ use
+\[
+ S(k,a;f)=\sum_{j\ge0} q^{aj} f\prod_{\ell=0}^{j-1}(1-q^{k+\ell}),\qquad k,a\ge1 .
+\]
+Subtracting the shifted sum gives
+$S(k,a;(1-q^a)f)=f-q^{a+k} S(k,a+1;f)$.
+Isolating the first summand now gives, for $U_k=S(k,k;f)$,
+\[
+ Ef=f-qU_1,\qquad U_k=(1+q^k)f-q^{3k+1}U_{k+1}.
+\]
+The first identity telescopes the consecutive partial products. Since $g_1=1$ and $g_{k+1}-g_k=3k+1$, iteration modulo two gives $Ef=\sum_{x\in G}q^x f$. Only finitely many terms affect any given coefficient.
+
+\sect{4. Unflipped rules}
+All remaining series arithmetic is modulo two. Let $B=1+\sum_{j\in J}q^j$, $F=BP$. Then $EF=B$ and $F(0)=1$. For $c=0$, the nonzero coefficients of $F$ are exactly the mistakes. One mistake forces $F=1\bmod q^N$, hence $B=E\bmod q^N$. This forces every positive pentagonal delay below $N$. Conversely that list works.
+
+There are $2m+1$ elements of $G$ below $N_m$. Each such $x$ absent from $B$ needs a positive error index $d$ with $x-d\in G$, to cancel the contribution from $F(0)$. For fixed $d$, put $a^2=24x+1$, $b^2=24(x-d)+1$ with positive roots. Then $(a-b)(a+b)=24d$, and $a-b$ determines $x$. Consequently
+\[
+ 2m\le s+(A-1)V,\qquad V=\max_{1\le d<N}\tau(24d)
+\]
+with empty maximum zero. For each $r\ge1$, $\tau(n)^r\ll_r n$. Indeed for $p\ge2^r$, $(a+1)^r\le p^a$. For smaller primes use $a+1\le r2^{\lfloor a/r\rfloor}$ and absorb the finitely many factors $r^r$. This proves the first bound for $c=0$.
+\newpage
+\head{3}
+{\LARGE\bfseries Why flipping the prediction costs more}\par
+\sect{5. Counting the gaps}
+For $c=1$, let $I=1+q+q^2+\cdots$. Now $F+I$ marks errors and
+\[
+ EI=B+E(F+I).
+\]
+Below $N_m$, the coefficients of $EI$ are one except on the disjoint intervals $[g_k,g_k+k)$ for $1\le k\le m$. Thus their weight is
+\[
+ N_m-\sum_{k=1}^m k=(m+1)^2.
+\]
+Each error contributes at most $2m+1$ positions, proving the second inequality of Theorem 2. If $s\le2m$ and $m\ge1$, this gives $m^2\le(2m+1)A$ and hence $m\le3A$. This also yields the first inequality after enlarging $C_r$.
+
+\sect{6. Exact comparison}
+Choose $m$ maximal with $N_m\le N$. For $A\le1$, the flipped bound forces $s\ge m^2-1$. For $m\ge4$ this exceeds $2m+2$, an upper bound on the unflipped list size. For $19\le N<22$ the unflipped cost is six. For $22\le N<35$ it is at most eight.
+
+For the remaining comparisons Lean evaluates the weight of $E(I+q^d)$ modulo $q^L$ for $0\le d\le L$, taking $d=L$ for no error. At $L=19$ every weight is at least eight and at $L=22$ at least eleven. Since $B$ has weight at most $s+1$, the respective lower bounds on $s$ are seven and ten. Restriction to a shorter prefix preserves the error budget. At length 18 the witness on page one is checked by a packed inverse certificate.
+
+\sect{7. Verification and attribution}
+Run \texttt{./scripts/threshold.sh} with Lean 4.19.0 or compile the standalone file. The main declarations are \texttt{optimum}, \texttt{edge18}, \texttt{sharp\_power} and \texttt{flip\_exact} in \texttt{PartitionFilter.Pent}. The repository records all hypotheses and the kernel replay.
+
+The proof uses Euler's classical identity and the cancellation method of \href{https://www.mi.uni-koeln.de/NumberTheory/teaching/Seminare/Partitionen/pages/vortragS08.pdf}{Berndt, Yee and Zaharescu, \S3}. Priority is unresolved. This is a whole-prefix theorem. It does not settle the stronger progression estimates or the Parkin--Shanks conjecture.
+\end{document}

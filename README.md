@@ -15,9 +15,9 @@ Solutions, counterexamples and partial results for open problems in combinatoric
 | [05](problems/05-partition-parity-dyadic) | Even and odd partition values in every residue class modulo a power of two | Extends [Wang (2026)](https://arxiv.org/abs/2611.10899) | **Proposed theorem.** Review pending. | Paper argument. CI checks the 8,188-pair certificate for the odd case and a Lean lemma. |
 | [06](problems/06-partition-parity-mod-eight) | Even and odd partition values in each class modulo 8 | Extends [Wang (2026)](https://arxiv.org/abs/2611.10899) | **Proposed theorem.** Review pending. | Paper argument. Lean checks the local arithmetic. Finite tests on 9,462 prime pairs. |
 | [07](problems/07-parkin-shanks-conjecture) | Parkin–Shanks: are even and odd partition values equally common? | [Parkin and Shanks (1967)](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Paper/PartitionParity/) | **Open.** Partial results: an exact equivalent criterion, and counterexamples to a proposed energy bound. | Lean, unconditional. Exact parity computation to $2^{31}$. |
-| [08](problems/08-partition-parity-prediction) | How many mistakes must a linear rule make when it predicts partition parity? | Original question | **Proved** for the whole prefix: errors grow at least like $N^{1/4}$. The per-class bound is proposed. | Lean, unconditional, for the whole-prefix bound. 65,536-term certificate in Lean. |
+| [08](problems/08-partition-parity-prediction) | How many mistakes must a linear rule make when it predicts partition parity? | Original question | **Proved:** errors over the whole prefix grow at least like $N^{1/4}$. Euler's pentagonal rule is the unique optimum with one mistake for $N \ge 19$, and stays rigid on a density-one set with a growing error budget. Classes modulo 2 are proved for flipped rules. The bound in each dyadic class is proposed. | Lean, unconditional, for the four proved results. Exhaustive enumerations with ordinary partition counts. |
 
-**Summary.** One published conjecture is proved (01). One proposed bound is disproved (02). Two questions about the partition function, which arose from this project's own search, are answered (03 proved, 04 proposed and awaiting review). One further result is proved in Lean without hypotheses (08, the whole-prefix bound). Two refinements of Wang's parity bound are proposed theorems (05, 06). The Parkin–Shanks conjecture remains open (07). That folder holds partial results only.
+**Summary.** One published conjecture is proved (01). One proposed bound is disproved (02). Two questions about the partition function, which arose from this project's own search, are answered (03 proved, 04 proposed and awaiting review). Problem 08 has four results proved in Lean without hypotheses: the whole-prefix bound, the exact one-error optimum, a bound in each class modulo 2, and density-one rigidity. Its per-class dyadic bound is proposed. Two refinements of Wang's parity bound are proposed theorems (05, 06). The Parkin–Shanks conjecture remains open (07). That folder holds partial results only.
 
 ## Repository layout
 
@@ -50,6 +50,9 @@ Install [Lean via elan](https://lean-lang.org/install/), Python 3 and GCC. Run e
 | `./scripts/five.sh` | The separate `Cutoff.Five` module (04) | minutes |
 | `./scripts/witness.sh` | The separate `ParkinShanks.Witness` module (07) | minutes |
 | `./scripts/rate.sh` | The uniform prediction bound, replayed over Std (08) | minutes |
+| `./scripts/threshold.sh` | The exact one-error optimum, replayed over Std (08) | minutes |
+| `./scripts/sections.sh` | The bound in each class modulo 2, replayed over Std (08) | minutes |
+| `./scripts/rigidity.sh` | Density-one rigidity, replayed over Std (08). `./scripts/density-reproduce.sh` adds file digests, the standalone export and the finite replication. | minutes |
 | `./scripts/prediction.sh` | The 65,536-term certificate and per-class framework, replayed over Std (08) | minutes |
 | `./scripts/small-lean.sh` | Single-file Lean proofs (05, 06) and one problem 07 file. Rewrites their axiom logs. | minutes |
 | `./scripts/exports.sh` | Generates each single-file export and compiles it with plain Lean | minutes |

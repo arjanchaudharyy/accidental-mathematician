@@ -1,5 +1,13 @@
 # Predicting partition parity in dyadic progressions
 
+**v0.17** · [Density-one rigidity for whole prefixes](../rigidity/README.md). The per-progression question remains distinct.
+
+**v0.15** · [Explicit modulo-two flipped bound, section identities and proof draft for two small moduli](../sections/README.md). The full dyadic claim below remains a paper argument.
+
+**v0.14** · [Verified pentagonal expansion, sharp threshold and stronger global inequalities](../threshold/README.md). Earlier status statements below describe the previous release.
+
+**v0.13** · [Verified whole-prefix bound and remaining dyadic obligations](../uniform-bound/README.md)
+
 **v0.13** · [Verified whole-prefix bound and remaining dyadic obligations](../uniform-bound/README.md)
 
 [Working paper](Partition-Predictors.pdf) · [Source](Partition-Predictors.tex) · [Literature and review](Review.md) · [Kernel log](../logs/predictors-lean.txt)

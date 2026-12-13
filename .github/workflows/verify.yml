@@ -36,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        script: [five, witness, prediction, rate]
+        script: [five, witness, prediction, rate, threshold, sections, rigidity]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -54,6 +54,10 @@ jobs:
       - name: Build, audit axioms, replay in the kernel
         shell: bash
         run: ./scripts/${{ matrix.script }}.sh 2>&1 | tee ${{ matrix.script }}.txt
+      - name: Check digests, standalone export and finite replication (rigidity)
+        if: matrix.script == 'rigidity'
+        shell: bash
+        run: ./scripts/density-reproduce.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:

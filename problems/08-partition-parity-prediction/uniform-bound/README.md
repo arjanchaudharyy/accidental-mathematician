@@ -1,5 +1,7 @@
 # Uniform errors for partition parity · v0.13
 
+**v0.14** · [Verified pentagonal expansion, sharp threshold and stronger global inequalities](../threshold/README.md). Earlier status statements below describe the previous release.
+
 [Three-page note](Partition-Rate.pdf) · [Proof map and source review](Review.md) · [Recorded build](../logs/uniform-bound-lean.txt)
 
 Write A for the number of wrong guesses on indices 0 through N−1. A guess is a constant bit XOR the parities at s positive delays. Values before zero are zero. One list applies throughout the sample. Even a list chosen after seeing all N answers is covered.

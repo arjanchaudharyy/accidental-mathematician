@@ -42,4 +42,9 @@ python3 $P7/contraction/periodic.py | tee $P7/contraction/periodic.txt
 python3 $P7/extended/verify.py | tee $P7/extended/audit.txt
 python3 $P7/witness/small.py | tee $P7/logs/first-failures-small.txt
 python3 $P8/predictors/experiment.py | tee $P8/predictors/experiment.txt
-python3 $P8/uniform-bound/check_threshold.py | tee $P8/logs/threshold.txt
+python3 $P8/uniform-bound/check_threshold.py | tee $P8/logs/uniform-bound-threshold.txt
+python3 $P8/threshold/check.py | tee $P8/logs/optimal-check.txt
+python3 $P8/threshold/direct.py | tee $P8/logs/direct-check.txt
+python3 $P8/sections/stress.py | tee $P8/logs/sections-stress.txt
+python3 $P8/rigidity/independent.py | tee $P8/rigidity/finite.txt
+python3 $P8/rigidity/Two-Error-Sweep.py | tee $P8/rigidity/two-error-sweep.txt

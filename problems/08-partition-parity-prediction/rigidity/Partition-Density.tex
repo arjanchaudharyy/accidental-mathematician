@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,xcolor,hyperref}
+\definecolor{navy}{HTML}{173D62}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,pdftitle={Almost-everywhere rigidity of partition parity prediction}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\secname}[1]{\section*{\color{navy}#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\parskip}{3pt}
+\begin{document}
+\begin{center}
+{\small\scshape Research note\quad $\cdot$\quad 13 December 2026}\\[12pt]
+{\LARGE\bfseries\color{navy} Almost-everywhere rigidity of Euler's\\[4pt] recurrence for partition parity}\\[11pt]
+Arjan Chaudhary\\[2pt]
+{\small Accidental Mathematician project}
+\end{center}
+
+\begin{abstract}
+How few previous values suffice to predict the parity of the ordinary partition function using a fixed affine rule? For every $0\le\alpha<1/4$, allowing $O(N^\alpha)$ errors on a prefix of length $N$ leaves Euler's pentagonal rule uniquely shortest for a set of lengths of natural density one. The rule may depend on the entire prefix. We verify the rational-power theorem in Lean. A further paper argument describes the exceptional lengths by a short test involving at most one delay.
+\end{abstract}
+
+\secname{1. Prediction on a finite prefix}
+Let $p(i)$ count ordinary partitions, with $p(0)=1$ and $p(i)=0$ for $i<0$. A bit $c$ and a list $J$ of positive delays predict
+\[
+ c+\sum_{h\in J}p(i-h)\pmod 2,\qquad 0\le i<N.
+\]
+The inputs are true past values. We count all mistakes, including at zero, and charge one unit per list entry. Lists are identified up to permutation. Write $g_j=j(3j-1)/2$ for $j\ge0$. Let $S_N$ consist of zero and the individual values below $N$ among $g_j,g_j+j$ for $j\ge1$. Euler's rule uses $c=0$ and $J=S_N\setminus\{0\}$, making just one mistake for $N>0$.
+
+\begin{theorem}\label{main}
+Fix integers $a\ge0$, $b>4a$ and $C\ge1$. For a density-one set of positive lengths $N$, an affine rule of cost at most $|S_N|-1$ with $A$ mistakes satisfies $A^b\le C N^a$ if and only if it is Euler's rule.
+\end{theorem}
+The exceptional set is independent of the choice of rule. Given $0\le\alpha<1/4$, take $\alpha<a/b<1/4$ to cover any fixed multiple of $N^\alpha$ eventually, provided at least one error is allowed. Density here concerns lengths, not the distribution of odd partition values.
+\newpage
+
+\secname{2. The finite estimate}
+Work in $\F[q]/(q^N)$, $N>0$, and let weight count nonzero coefficients. Write
+\[
+ P=\sum_{i<N}p(i)q^i,\quad E=\sum_{x\in S_N}q^x,\quad
+ U=1+\sum_{h\in J}q^h,\quad F=UP .
+\]
+Euler's identities \cite{dlmf} give $EP=1$, so $U=EF$. We assume $|J|\le |S_N|-1$, whence $\wt(U)\le |S_N|$. Write $T_m=g_{m+1}$, and take $m\ge1$ with $g_m\le N\le T_m$. In particular $|S_N|\le 2m+1$. Put $V_m=\max_{1\le h<T_m}\tau(24h)$, with $\tau$ the divisor count.
+
+\begin{lemma}\label{local}
+If $2A+3<m$ then $c=0$. In the unflipped case, if $k\le m$ and $A V_m\le k$, every positive error index $d$ satisfies $d+T_k>N$.
+\end{lemma}
+\begin{proof}
+For $c=1$, restrict to the first $g_m=T_{m-1}$ terms. With $I$ the all-ones series there, $EI$ has weight $m^2$, since its zeros are precisely $[g_j,g_j+j)$ for $1\le j<m$. From $EI=U+E(F+I)$ we get
+\[
+ m^2\le 2m+1+(2m-1)A,
+\]
+impossible under the first hypothesis.
+
+For $c=0$ the error indices support $F$ and include zero. Each contributes a translate of $S_N$ to $U$, truncated at $N$. Two different translates intersect in at most $V_m$ points. Indeed a difference $h>0$ of pentagonal indices $x,x-h$ gives positive roots $u^2=24x+1$, $v^2=24(x-h)+1$. The divisor $u-v$ of $24h$ determines $u+v$ and hence $x$. See also \cite[\S3]{byz}.
+
+If $d>0$ and $d+T_k\le N$, keep $S_N$ in the zero translate and $d+S_{T_k}$ in the other. Discard from each all points hit by any other translate. The survivors are disjoint, contribute to $U$, and number at least
+\[
+ |S_N|+2k+1-2 A V_m>|S_N|.
+\]
+This contradicts the cost bound.
+\end{proof}
+\newpage
+
+\secname{3. Counting the exceptional lengths}
+If $x+T_k\le N$ for every $x\in S_N$, Lemma \ref{local} forces all of $S_N$ to survive in $U$. Equality of costs leaves no room for repeated or invisible delays. Thus the only rule meeting the bounds is Euler's.
+
+\begin{proof}[Proof of Theorem \ref{main}]
+Fix an integer $D\ge1$. Choose $k=\lfloor\sqrt{\lfloor m/D\rfloor}\rfloor$. For sufficiently large $m$, $T_k=(3k^2+5k+2)/2\le2\lfloor m/D\rfloor+1$. For each integer $r>0$ there is a constant $C_r$ with $V_m^r\le C_r T_m$. Indeed $(e+1)^r\le p^e$ for primes $p\ge2^r$, and for each smaller prime the ratio is bounded over all $e\ge0$. Multiply over prime powers and absorb the factor 24.
+
+Choose $1/r<1/4-a/b$. Since $T_m$ and $N$ are of order $m^2$, the budget implies $AV_m=o(k)$ and $2A+3<m$ eventually. It therefore suffices to exclude lengths in the first $2\lfloor m/D\rfloor$ positions after each pentagonal index.
+
+For any tolerance $1/L$, $L\ge1$ integral, take $D=12L$. Choose $K$ with $g_K\le X<T_K$. Apart from a fixed initial segment the exceptional lengths through $X$ lie in at most $2K+1$ intervals of length $2\lfloor K/D\rfloor$. Their total length is at most $K^2/(2L)\le X/(2L)$. For sufficiently large $X$ the initial segment also fits within $X/(2L)$.
+\end{proof}
+
+\begin{theorem}\label{finite}
+Fix $r\ge1$ and take $C_r$ as above. For $B\ge1$ and $B^r C_r T_K\le k^r$, the number of exceptional positive lengths $N<T_K$ at budget $B$ is at most
+\[
+ 19+g_{k+2B+4}+(2K+1)(T_k-1).
+\]
+\end{theorem}
+\begin{proof}
+Exclude $N<19+g_{k+2B+4}$ and the first $T_k-1$ lengths after each of the $2K+1$ indices in $S_{T_K}$. Elsewhere take $g_m\le N<T_m$. Then $k+2B+4\le m\le K$, so Lemma \ref{local} applies.
+\end{proof}
+\newpage
+
+\secname{4. An exact test for exceptions}
+\emph{This section is a paper argument.} Write $\wt_j$ for weight modulo $q^j$. For $B\ge1$ define
+\[
+ W(j)=\min_{1\le h\le j}\wt_j((1+q^h)P),\qquad
+ H_B=\max(\{0\}\cup\{j\ge1:W(j)\le B-1\}).
+\]
+Here $h=j$ represents no extra term. Equivalently minimize over all positive $h$, so $W$ is nondecreasing.
+
+\begin{lemma}
+For each $\varepsilon>0$, $H_B\ll_\varepsilon B^{2+\varepsilon}$.
+\end{lemma}
+\begin{proof}
+Choose $T_u\le j<T_{u+1}$. In $E((1+q^h)P)=1+q^h$ modulo $q^j$, retain one full copy of $S_{T_u}$ from the constant term. Each other translate removes at most $O_r(j^{1/r})$ points by the divisor estimate. Hence $2u+1\le2+O_r(W(j)j^{1/r})$. As $u$ has order $\sqrt j$ for large $j$, choose $r>2$ with $1/(1/2-1/r)\le2+\varepsilon$.
+\end{proof}
+
+\begin{theorem}\label{exact}
+Fix $0\le\alpha<1/4$. For all sufficiently large $N$, uniformly for integers $1\le B\le N^\alpha$, Euler's rule fails to be uniquely shortest at budget $B$ exactly when $j=N-\max S_N\le H_B$.
+\end{theorem}
+\begin{proof}
+Put $x=\max S_N$. If $j\le H_B$, remove delay $x$ and add $x+h$ if $h<j$, using a minimizer of $W(j)$. The new residual has weight $1+W(j)$.
+
+Conversely choose a competing rule of no greater cost. Lemma \ref{local} with $k=BV_m$ and $1/r<1/4-\alpha$ gives $T_k=o(\sqrt N)$. The rule is unflipped and $F-1$ is supported in the final $T_k-1$ positions. So is $U-E=E(F-1)$. Consecutive large pentagonal indices have gaps of order $\sqrt N$, so this interval contains at most one, necessarily $x$ if present. Since $\wt(U)\le\wt(E)$ and equality of masks would force Euler's rule, $U$ removes $x$ and adds at most one index $y$. Thus $F-1$ is $q^zP$ or $q^z(1+q^{|x-y|})P$ with $z$ the first changed index. Its weight is at least $W(N-z)\ge W(j)$.
+\end{proof}
+\newpage
+
+\secname{5. Consequences and independent checks}
+For fixed $B\ge2$ the paper argument gives
+\[
+ \#\{1\le N\le X:\text{uniqueness fails at budget }B\}
+ = H_B\sqrt{8X/3}+O_B(1).
+\]
+Indeed the windows eventually do not overlap, only the last can be cut short, and each of the two quadratic sequences contributes $\sqrt{2X/3}+O(1)$ indices. In particular $H_2=2$. The first three parities are $1,1,0$, so the minimum weights for lengths $1,2,3$ are $1,1,2$. This predicts precisely two exceptional lengths after every sufficiently large pentagonal index.
+
+\paragraph{A formal boundary example.}
+At $N=T_m+1$ the preceding Euler rule makes exactly two errors, at zero and $T_m$. Any unflipped rule making at most one mistake must have $F=1$ and hence $U=E$, costing at least $2m+1$. For $m\ge4$ a flipped rule of cost at most $2m$ with one or fewer mistakes is impossible by restricting to $T_m$, which gives $(m+1)^2\le 2m+1+(2m+1)$. Lean verifies this comparison for both bits.
+
+\paragraph{Finite replication.}
+An independent program computed parities by allowing parts in increasing order and inverting the resulting binary series coefficient by coefficient. For each $N\le128$ it enumerated every residual of weight at most two for both bits consistent with the constant coefficient, recovered the mask, and checked the forward product. Cancellation of repetitions and removal of delays at least $N$ reduce every minimum to such a mask.
+
+\begin{center}
+\begin{tabular}{r|rr|rr}
+ & \multicolumn{2}{c|}{Minimum cost} & \multicolumn{2}{c}{Number of minimizers}\\
+$N$ & $B=1$ & $B=2$ & $B=1$ & $B=2$\\ \hline
+18&6&3&2&2\\19&6&4&1&2\\35&8&8&1&1\\36&9&8&1&1\\
+70&12&12&1&1\\71&13&12&1&1\\128&18&18&1&2
+\end{tabular}
+\end{center}
+The 357,888 checks establish no asymptotic threshold. The same program obtains $H_2,\dots,H_8=2,5,8,12,15,16,19$ by testing until the first crossing for each budget.
+\newpage
+\secname{6. Related work and verification}
+The recurrence itself is Euler's \cite{dlmf}. For its partial-sum form see Merca \cite[eqs.~(1)--(2)]{merca}, and for alternative pentagonal recurrences see \cite{gomez}. Berndt, Yee and Zaharescu \cite[\S3]{byz} use the same difference-of-squares method to count coincidences. Their later paper \cite{byz2} concerns finite perturbations. Its full scope remains to be compared with our growing, length-dependent masks.
+
+The argument removing shared points is the column overlap count from disjunct matrices \cite[Lemma~1]{inan}. The columns here are translates truncated at the right edge. Their minimum weight can be one. We use two individual columns with enough visible entries and then count the lengths for which that comparison suffices. The objective also differs from $k$-error linear complexity \cite{mw}, which edits the sequence and minimizes recurrence order. No priority claim is made.
+
+\paragraph{Formal scope.}
+Lean 4.19.0 with Std verifies ordinary partitions by duplicate-free enumeration and derives Euler's expansion by coefficient telescoping. The theorem \code{specification} equates a direct count of wrong predictions with the internal residual count. The conclusions use list permutation and Boolean constants. The declarations below belong to \code{PartitionFilter.Pent}.
+\begin{itemize}
+\item \code{localization} proves the unflipped final-interval restriction. The flipped estimate follows from \code{flip\_exact} and is used inside \code{rigid}.
+\item \code{unique\_shortest} gives a uniform biconditional away from short intervals. Theorems \ref{main} and \ref{finite} correspond to \code{density\_one} and \code{quantitative}. A list covering exceptional lengths may contain repetitions. Its length bounds the number of distinct exceptions.
+\item \code{one\_step} proves the boundary comparison in Section 5. The translation to real powers, Section 4 and its asymptotic consequence in Section 5 are outside the formal claim. The finite experiments are separate.
+\end{itemize}
+From the repository root run \code{./scripts/rigidity.sh} for the proof and replay, and \code{python3 results/rigidity/independent.py} for the finite experiment.
+
+\paragraph{Contributions.}
+Arjan Chaudhary initiated and directed the project. OpenAI models developed the arguments, formalization and draft. This manuscript awaits author and independent mathematical review.
+\newpage
+\begin{thebibliography}{9}\small
+\bibitem{byz} B.~C. Berndt, A.~J. Yee and A. Zaharescu, \href{https://www.mi.uni-koeln.de/NumberTheory/teaching/Seminare/Partitionen/pages/vortragS08.pdf}{On the parity of partition functions}, \emph{Int. J. Math.} \textbf{14} (2003), 437--459.
+\bibitem{byz2} B.~C. Berndt, A.~J. Yee and A. Zaharescu, \href{https://doi.org/10.1515/crll.2004.008}{New theorems on the parity of partition functions}, \emph{J. reine angew. Math.} \textbf{566} (2004), 91--109.
+\bibitem{gomez} K. Gomez, K. Ono, H. Saad and A. Singh, \href{https://arxiv.org/abs/2411.16968}{Pentagonal number recurrence relations for $p(n)$}, arXiv:2411.16968v2 (2025).
+\bibitem{inan} H.~A. Inan, P. Kairouz and A. \"Ozg\"ur, \href{https://par.nsf.gov/servlets/purl/10217656}{Sparse combinatorial group testing}, \emph{IEEE Trans. Inform. Theory} \textbf{66} (2020), no.~5, Lemma 1.
+\bibitem{mw} W. Meidl and A. Winterhof, \href{https://research.sabanciuniv.edu/id/eprint/21908/1/HFFchapter10-4.pdf}{Linear complexity of sequences and multisequences}, \emph{Handbook of Finite Fields}, \S10.4.
+\bibitem{merca} M. Merca, \href{https://aos.ro/wp-content/anale/MVol10Nr1Art.5.pdf}{Higher-order differences and higher-order partial sums of Euler's partition function}, \emph{Ann. Acad. Rom. Sci. Ser. Math. Appl.} \textbf{10} (2018), no.~1.
+\bibitem{dlmf} NIST, \href{https://dlmf.nist.gov/27.14}{Digital Library of Mathematical Functions}, \S27.14, Unrestricted partitions.
+\end{thebibliography}
+\end{document}

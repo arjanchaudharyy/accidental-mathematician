@@ -1,0 +1,158 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+✔ [32/32] Built Research.Stability
+Build completed successfully.
+def PartitionFilter.errors : Nat → Nat → (Nat → Nat) → (Nat → Nat) → Nat → Nat :=
+fun D a f g x =>
+  Nat.brecOn x fun x f_1 =>
+    (match (motive := (x : Nat) → Nat.below x → Nat) x with
+      | 0 => fun x => 0
+      | n.succ => fun x => x.1 + if n % D = a ∧ f n % 2 ≠ g n % 2 then 1 else 0)
+      f_1
+def PartitionFilter.delayed : Nat → List Nat → Nat :=
+fun i x =>
+  List.brecOn x fun x f =>
+    (match (motive := (x : List Nat) → List.below x → Nat) x with
+      | [] => fun x => 0
+      | j :: js => fun x => (if j ≤ i then Ordinary.p (i - j) else 0) + x.1)
+      f
+def PartitionFilter.Pent.block : Nat → Nat :=
+fun m => PartitionFilter.Pent.g (1 + m)
+def PartitionFilter.Pent.pairs : Nat → Nat → List Nat :=
+fun k x =>
+  Nat.brecOn (motive := fun x => Nat → List Nat) x
+    (fun x f k =>
+      (match (motive := (x : Nat) → Nat.below (motive := fun x => Nat → List Nat) x → List Nat) x with
+        | 0 => fun x => []
+        | k_1.succ => fun x => PartitionFilter.Pent.g k :: (PartitionFilter.Pent.g k + k) :: x.1 (k + 1))
+        f)
+    k
+PartitionFilter.divisor_power (r : Nat) (hr : 0 < r) :
+  ∃ C, ∀ (n : Nat), 0 < n → (PartitionFilter.divisors n).length ^ r ≤ C * n
+'PartitionFilter.divisor_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.expansion (b m n : Nat) (hb : n ≤ b) (hn : n < PartitionFilter.Pent.g (1 + m))
+  (f : Ordinary.Series) :
+  Ordinary.euler b f n % 2 = PartitionFilter.Conv.mask (0 :: PartitionFilter.Pent.pairs 1 m) f n % 2
+'PartitionFilter.Pent.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.blocks (m : Nat) : 2 * PartitionFilter.Pent.g (1 + m) = 3 * (m * m) + 5 * m + 2
+'PartitionFilter.Pent.blocks' depends on axioms: [propext, Quot.sound]
+PartitionFilter.Pent.lane_count (m : Nat) : (PartitionFilter.Pent.lanes m).length = 2 * m + 1
+'PartitionFilter.Pent.lane_count' depends on axioms: [propext, Quot.sound]
+PartitionFilter.Pent.maximum (r : Nat) (hr : 0 < r) :
+  ∃ C, ∀ (n : Nat), ∃ V, V ^ r ≤ C * n ∧ ∀ (d : Nat), 0 < d → d < n → (PartitionFilter.divisors (24 * d)).length ≤ V
+'PartitionFilter.Pent.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.flip_linear (m n : Nat) (hn : PartitionFilter.Pent.g (1 + m) ≤ n) (js : List Nat)
+  (short : js.length ≤ 2 * m) : m ≤ 3 * PartitionFilter.errors 1 0 (PartitionFilter.output (0 :: js)) (fun x => 1) n
+'PartitionFilter.Pent.flip_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.optimum (n : Nat) (hn : 19 ≤ n) :
+  ∃ m,
+    2 ≤ m ∧
+      PartitionFilter.Pent.g (1 + m) ≤ n ∧
+        n < PartitionFilter.Pent.g (1 + (m + 1)) ∧
+          (PartitionFilter.Pent.tapsBelow m n).Nodup ∧
+            (∀ (j : Nat), j ∈ PartitionFilter.Pent.tapsBelow m n → 0 < j) ∧
+              PartitionFilter.countOdd (PartitionFilter.Pent.tapsBelow m n) n ≤ 1 ∧
+                ∀ (js : List Nat),
+                  (∀ (j : Nat), j ∈ js → 0 < j) →
+                    ∀ (c : Nat),
+                      PartitionFilter.errors 1 0 (PartitionFilter.output (0 :: js)) (fun x => c) n ≤ 1 →
+                        (PartitionFilter.Pent.tapsBelow m n).length ≤ js.length ∧
+                          ((PartitionFilter.Pent.tapsBelow m n).length = js.length →
+                            c % 2 = 0 ∧ PartitionFilter.Pent.tapsBelow m n ⊆ js)
+'PartitionFilter.Pent.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.edge18 :
+  PartitionFilter.errors 1 0 (PartitionFilter.output [0, 8, 10, 11, 14, 15, 16]) (fun x => 1) 18 = 1 ∧
+    (PartitionFilter.Pent.tapsBelow 2 18).length = 6
+'PartitionFilter.Pent.edge18' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.one_attained (m : Nat) :
+  PartitionFilter.errors 1 0 (PartitionFilter.output (0 :: PartitionFilter.Pent.pairs 1 m)) (fun x => 0)
+      (PartitionFilter.Pent.g (1 + m)) =
+    1
+'PartitionFilter.Pent.one_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.flipped_half_prefix (js : List Nat) (u n : Nat) (hu : u < 2)
+  (large : 640 * ((js.length + 1) * (js.length + 1)) ≤ n) :
+  n < 160 * PartitionFilter.errors 2 u (PartitionFilter.output (0 :: js)) (fun x => 1) n ^ 2
+'PartitionFilter.Pent.flipped_half_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.unique_contribution (xs : List Nat) (nd : xs.Nodup) (f : Ordinary.Series) (n x : Nat) (hx : x ∈ xs)
+  (le : x ≤ n) (hit : f (n - x) % 2 = 1) (h : ∀ (j : Nat), j ∈ xs → j ≤ n → j ≠ x → f (n - j) % 2 = 0) :
+  PartitionFilter.Conv.mask xs f n % 2 = 1
+'PartitionFilter.Pent.unique_contribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.overlap_bound (m d e V : Nat) (hd : d < PartitionFilter.Pent.block m)
+  (he : e < PartitionFilter.Pent.block m)
+  (cap : ∀ (j : Nat), 0 < j → j < PartitionFilter.Pent.block m → (PartitionFilter.divisors (24 * j)).length ≤ V)
+  (xs : List Nat) (nd : xs.Nodup) (sub : xs ⊆ PartitionFilter.Pent.lanes m)
+  (h : ∀ (x : Nat), x ∈ xs → PartitionFilter.Pent.overlap m d x e = true) : xs.length ≤ V
+'PartitionFilter.Pent.overlap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.retained (m d V : Nat) (js xs : List Nat)
+  (cap : ∀ (j : Nat), 0 < j → j < PartitionFilter.Pent.block m → (PartitionFilter.divisors (24 * j)).length ≤ V)
+  (nd : xs.Nodup) (sub : xs ⊆ PartitionFilter.Pent.lanes m)
+  (bound : ∀ (x : Nat), x ∈ xs → d + x < PartitionFilter.Pent.block m) (hd : d < PartitionFilter.Pent.block m)
+  (z : PartitionFilter.delayed 0 js % 2 = 1) (hit : PartitionFilter.delayed d js % 2 = 1) :
+  xs.length ≤
+    (List.filter (PartitionFilter.Pent.good m d js) xs).length +
+      PartitionFilter.errors 1 0 (PartitionFilter.output js) (fun x => 0) (PartitionFilter.Pent.block m) * V
+'PartitionFilter.Pent.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.last_lane (m x : Nat) (hx : x ∈ PartitionFilter.Pent.lanes m) :
+  x + 2 * m < PartitionFilter.Pent.block m
+'PartitionFilter.Pent.last_lane' depends on axioms: [propext, Quot.sound]
+PartitionFilter.Pent.stability (m k V : Nat) (js : List Nat)
+  (cap : ∀ (j : Nat), 0 < j → j < PartitionFilter.Pent.block m → (PartitionFilter.divisors (24 * j)).length ≤ V)
+  (small : k ≤ m) (gap : PartitionFilter.Pent.block k ≤ 2 * m + 1) (z : PartitionFilter.delayed 0 js % 2 = 1)
+  (budget : PartitionFilter.errors 1 0 (PartitionFilter.output js) (fun x => 0) (PartitionFilter.Pent.block m) * V ≤ k)
+  (length : js.length ≤ 2 * m + 1) : PartitionFilter.Pent.lanes m ⊆ js
+'PartitionFilter.Pent.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.rigid (r : Nat) (hr : 0 < r) :
+  ∃ C,
+    ∀ (m k : Nat),
+      k ≤ m →
+        PartitionFilter.Pent.block k ≤ 2 * m + 1 →
+          ∀ (js : List Nat),
+            (∀ (j : Nat), j ∈ js → 0 < j) →
+              js.length ≤ 2 * m →
+                ∀ (c : Nat),
+                  let A :=
+                    PartitionFilter.errors 1 0 (PartitionFilter.output (0 :: js)) (fun x => c)
+                      (PartitionFilter.Pent.block m);
+                  3 * A < m →
+                    A ^ r * (C * PartitionFilter.Pent.block m) ≤ k ^ r →
+                      c % 2 = 0 ∧ js.length = 2 * m ∧ PartitionFilter.Pent.pairs 1 m ⊆ js
+'PartitionFilter.Pent.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.boundary (m : Nat) :
+  PartitionFilter.countOdd (PartitionFilter.Pent.pairs 1 m) (PartitionFilter.Pent.block m + 1) = 2 ∧
+    ∀ (js : List Nat),
+      (∀ (j : Nat), j ∈ js → 0 < j) →
+        PartitionFilter.countOdd js (PartitionFilter.Pent.block m + 1) ≤ 1 → 2 * m + 1 ≤ js.length
+'PartitionFilter.Pent.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.eventual (t : Nat) :
+  ∃ M,
+    ∀ (m : Nat),
+      m ≥ M →
+        ∀ (js : List Nat),
+          (∀ (j : Nat), j ∈ js → 0 < j) →
+            js.length ≤ 2 * m →
+              ∀ (c : Nat),
+                let A :=
+                  PartitionFilter.errors 1 0 (PartitionFilter.output (0 :: js)) (fun x => c)
+                    (PartitionFilter.Pent.block m);
+                A ^ (4 * (t + 1)) ≤ PartitionFilter.Pent.block m ^ t →
+                  c % 2 = 0 ∧ js.length = 2 * m ∧ PartitionFilter.Pent.pairs 1 m ⊆ js
+'PartitionFilter.Pent.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+18 reports passed
+Replayed PartitionFilter.divisor_power
+Replayed PartitionFilter.Pent.expansion
+Replayed PartitionFilter.Pent.blocks
+Replayed PartitionFilter.Pent.lane_count
+Replayed PartitionFilter.Pent.maximum
+Replayed PartitionFilter.Pent.flip_linear
+Replayed PartitionFilter.Pent.optimum
+Replayed PartitionFilter.Pent.edge18
+Replayed PartitionFilter.Pent.one_attained
+Replayed PartitionFilter.Pent.flipped_half_prefix
+Replayed PartitionFilter.Pent.unique_contribution
+Replayed PartitionFilter.Pent.overlap_bound
+Replayed PartitionFilter.Pent.retained
+Replayed PartitionFilter.Pent.last_lane
+Replayed PartitionFilter.Pent.stability
+Replayed PartitionFilter.Pent.rigid
+Replayed PartitionFilter.Pent.boundary
+Replayed PartitionFilter.Pent.eventual
+Kernel replay from Std complete (1049 input declarations).

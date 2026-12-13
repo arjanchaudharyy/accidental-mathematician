@@ -1,0 +1,2 @@
+tested N=51.. 100000 score updates 34425996 exceptional lengths 1012
+disagreements with first-two rule []

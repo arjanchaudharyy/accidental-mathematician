@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=0.96in,right=0.96in,top=0.86in,bottom=0.86in]{geometry}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{182535}
+\definecolor{blue}{HTML}{15538A}
+\hypersetup{colorlinks=true,urlcolor=blue,pdftitle={Partition parity in two and four classes},pdfauthor={Accidental Mathematician}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.3pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{{\color{blue}\sffamily\bfseries\small ACCIDENTAL MATHEMATICIAN\hfill RESEARCH NOTE \quad #1 / 3}\par\vspace{1pt}{\color{blue}\hrule}\vspace{8pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\large\bfseries\color{blue}#1}\par}
+\newcommand{\F}{\mathbb F_5}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pclass}{\pmod{24}}
+\begin{document}\color{ink}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dd}{\mathcal D}
+\head{1}
+{\LARGE\bfseries Partition parity in two and four classes}\par
+{\small Arjan Chaudhary's research project \hfill AI-assisted proof draft, 13 December 2026}
+
+\sect{1. Many arbitrary delays}
+Take the ordinary partition numbers, starting with $p(0)=1$ and with zero values at negative arguments. Let $H$ be any finite set of nonnegative integers containing zero. Write $s=|H|-1$ and, for $e\in\{0,1\}$, put
+\[
+ A_e=\#\{0\le n<X:n\equiv u\pmod D,\;
+             \textstyle\sum_{h\in H}p(n-h)\equiv e\pmod2\}.
+\]
+One may choose $H$ after seeing the data. A fixed $H$ applies at every index. Predicting by the sum at positive delays costs $A_1$ mistakes. Flipping that guess costs $A_0$.
+
+\textbf{Paper theorem.} For $D=2,4$ and every class $u$, uniformly for all sufficiently large $X$, with absolute $c>0$ sufficiently small,
+\[
+\begin{aligned}
+ |H|\le c\sqrt X &\implies A_0\gg\sqrt X,\\
+ \sum_{0<h<X,\ h\in H}\tau(24h)\le c\sqrt X
+ &\implies A_1\gg\frac{\sqrt X}{\log(2X)\max_{1\le j\le24X}\tau(j)}.
+\end{aligned}
+\]
+Here $\tau$ counts positive divisors. In particular for any fixed $\delta,\varepsilon>0$, $s\le X^{1/2-\delta}$ gives $A_1\gg_\varepsilon X^{1/2-\varepsilon}$ and $A_0\gg\sqrt X$ for large enough $X$. Use $\tau(j)\ll_\eta j^\eta$ with $\eta<\min(\delta,\varepsilon)$. These bounds allow more delays than the logarithmic budget in our earlier draft, with a weaker odd count. The exponent on the delay budget is significant. Taking $H$ to be all generalized pentagonal numbers below $X$ gives $A_1\le1$ with $|H|\asymp\sqrt X$ by Euler's identity.
+
+\sect{2. What Lean proves}
+For $D=2$, either class, integer $X\ge640(s+1)^2$, Lean proves
+\[
+ \boxed{\qquad X<160 A_0^2.\qquad}
+\]
+The proof even allows a list with repeated delays. It counts the entire prefix. Lean also verifies the finite reduction for $A_1$ modulo two with an explicit norm-equation bound as a hypothesis. The paper supplies that estimate. The modulo-four specialization is a paper argument.
+\newpage
+\head{2}
+{\LARGE\bfseries Cancellation in a single residue class}\par
+\sect{3. Two quadratic supports}
+Work in formal series modulo two. Write $E=\prod_{j\ge1}(1-q^j)$, $B=\sum_{h\in H}q^h$ and $U=B/E$. Frobenius gives
+\[
+ U E(q^D)=B E^{D-1}.
+\]
+Euler's pentagonal theorem gives the support $G$ of $E$, consisting of $0$ and $k(3k\pm1)/2$ for $k\ge1$. Thus $24g+1$ is a square for $g\in G$. Let $S$ be the support of $E^{D-1}$. For $D=2$ this is $G$. For $D=4$ it is the set of triangular numbers by Jacobi's identity
+$E^3=\sum_{k\ge0}(-1)^k(2k+1)q^{k(k+1)/2}$ over the integers. Thus $Lx+1$ is a square for $x\in S$, with $L=24$ or $8$, respectively.
+
+Every class has $\gg\sqrt X$ points of $S$ below $X$. Modulo two the two pentagonal numbers for each odd $k$ have opposite parity. Modulo four the triangular sequence has period eight and starts $0,1,3,2,2,3,1,0$. Both supports have $O(\sqrt X)$ points in total.
+
+\sect{4. Even outputs}
+The support of $B E^{D-1}$ below $X$ has size $O(|H|\sqrt X)$. The coefficient of $E(q^D)/(1+q)$ at $n$ is one precisely when the number of pentagonal indices through $\lfloor n/D\rfloor$ is odd. With $g_k=k(3k-1)/2$, the intervals $[g_k+k,g_{k+1})$ have this property and length $2k+1$, starting at $k=0$. Each complete block of $D$ indices contains every class once. Summing over $k$ up to a sufficiently small constant times $\sqrt X$ gives $\gg X$ ones per class.
+
+For $|H|\le c\sqrt X$ with small $c$, the product $(U+1/(1+q))E(q^D)$ therefore retains $\gg X$ ones in the class. Each even output contributes to at most $O(\sqrt X)$ of them, proving the first bound.
+
+\sect{5. Keeping odd witnesses}
+A point $x\in S$ in the prescribed class can disappear from $B E^{D-1}$ only if $x-h\in S$ for some positive $h\in H$. The corresponding square roots have squares differing by $Lh$. Their difference divides $Lh$ and determines both, so at most $\tau(Lh)\le\tau(24h)$ points are lost per shift. The weighted budget preserves $\gg\sqrt X$ points.
+\newpage
+\head{3}
+{\LARGE\bfseries Counting a single output's contributions}\par
+Each surviving $x$ has $x=d+Dg$ with $[q^d]U=1$, $d\equiv u\bmod D$, $g\in G$. Let $a^2=Lx+1$ and $b^2=24g+1$ with positive roots. Then
+\[
+ D=2:\ a^2-2b^2=24d-1,\qquad
+ D=4:\ (2b)^2-3a^2=1-24d.
+\]
+In both cases $d$ is fixed, the right side $C$ is nonzero and coprime to six, and the positive coordinates are $O(\sqrt X)$. Each pair determines $x$.
+
+\sect{6. An elementary norm bound}
+For $K=2,3$ count $v^2-Kw^2=C$ in this box. Divide $v,w$ by their gcd $j$, so $j^2\mid C$, and write $V,W$ for the primitive pair, $M=C/j^2$. Since $\gcd(W,|M|)=1$, primitive pairs determine roots $r=V/W$ of $r^2=K$ modulo $|M|$, using one class for $|M|=1$. There are at most $2^{\omega(|M|)}$ roots. Indeed at each prime power the prime is odd and does not divide $K$, so the difference and sum of two roots cannot both be divisible by it. Apply the Chinese remainder theorem.
+
+For fixed $j,r$, the ratio of two values $V+W\sqrt K$ has integral coefficients. Multiplication by the denominator's conjugate gives numerators $V V'-K W W'$ and $W V'-V W'$, both divisible by $M$. The ratio has norm one. If larger than one, its conjugate is its positive reciprocal, so its integer rational part is at least two. Thus the values are geometrically spaced between one and $O(\sqrt X)$, giving $O(\log(2X))$ per class. Finally
+\[
+ \sum_{j^2\mid |C|}2^{\omega(|C|/j^2)}=\tau(|C|)
+\]
+by checking each prime exponent. Hence each odd output accounts for $O(\tau(|24d-1|)\log(2X))$ surviving points. Division proves the claim, including $d=0$.
+
+\sect{7. Scope}
+The file \texttt{Research/HalfPrefix.lean} proves the explicit flipped estimate. See the repository review for formal dependencies, numerical checks and prior work. This draft claims neither priority nor parity equidistribution.
+\end{document}

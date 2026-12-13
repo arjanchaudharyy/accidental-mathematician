@@ -1,0 +1,41 @@
+# Optimal parity prediction with one mistake
+
+[Three-page proof](Partition-Threshold.pdf) · [TeX](Partition-Threshold.tex) · [Kernel transcript](../logs/threshold-lean.txt) · [Independent computation](../logs/optimal-check.txt)
+
+For every N ≥ 19, take all positive generalized pentagonal numbers strictly below N. XOR the ordinary partition parities at those delays. This rule makes one mistake at zero and uses the fewest possible delays. Every minimizer has this same set and no constant flip. Negative arguments contribute zero, p(0)=1 and the same rule is used at every index. All errors count, including initialization. The rule may depend on N. Repeated entries count against the budget and cannot help.
+
+The exact Lean result optimum exhibits an admissible list and proves every list of equal cost under the error constraint has even constant and contains all its elements. Since the constructed list is duplicate-free, equality gives uniqueness up to ordering. At 18 a six-delay flipped witness costs as little as the pentagonal list, so the claimed unique optimality cannot start earlier. This does not require proving the minimum at 18.
+
+## Verification
+
+Use Lean 4.19.0 and Std from the repository root.
+
+    ./scripts/threshold.sh
+    python3 scripts/threshold_standalone.py > /tmp/Partition-Threshold.lean
+    lean /tmp/Partition-Threshold.lean
+    python3 problems/08-partition-parity-prediction/threshold/check.py
+
+The first command checks the 22 declarations in [Audit](Audit.lean), rejects extra axioms in these reports, then replays the safe project declarations in this import graph over Std. The Python test is independent evidence. It computes actual integer partitions by coin change, inverts their bits one at a time and tries every admissible output with at most one error. Invertibility makes this exhaustive for masks reduced modulo two below N. A constant-zero target must miss at zero. A flipped target can miss anywhere except zero or never. This gives N+1 cases per prefix. No test output is needed by Lean.
+
+## Formal map
+
+All theorem names below are in PartitionFilter.Pent unless otherwise stated.
+
+1. [Pentagonal](../lean/Prediction/Pentagonal.lean) proves the telescoping recurrence and the finite mod-two pentagonal formula expansion acting on arbitrary series. This closes the Euler support step identified in v0.13. It also proves the explicit one-error construction.
+2. [PentCover](../lean/Prediction/PentCover.lean) proves the difference-of-squares capacity bound, coverage, odd_exact and periodic_exact. [DivBound](../lean/Prediction/DivBound.lean) now proves PartitionFilter.divisor_power for every positive integer exponent.
+3. [Flip](../lean/Prediction/Flip.lean) proves flip_exact and sharp_power. If N ≥ (3m²+5m+2)/2, errors A satisfy (max(2m−s,0))^r ≤ C_r N A^r for every positive integer r. The constant is uniform over masks, N and the bit. For the flipped bit, (m+1)² ≤ s+1+(2m+1)A. The root and epsilon formulations in the note are paper consequences of these exact inequalities.
+4. [ShortFlip](../lean/Prediction/ShortFlip.lean) uses kernel reduction on two finite tables. [Optimal](../lean/Prediction/Optimal.lean) proves optimum and edge18, using the earlier packed certificate for the latter. The numerator formulas and the recursion for g agree by formula.
+
+## Critical review and prior work
+
+The inverse argument for the unflipped bit is an immediate consequence of Euler's classical pentagonal theorem. The difference-of-squares bound adapts the cancellation argument in [Berndt, Yee and Zaharescu, §3](https://www.mi.uni-koeln.de/NumberTheory/teaching/Seminare/Partitionen/pages/vortragS08.pdf). The estimates here should not be advertised as an improvement for the single unfiltered sequence. [Wang, v2](https://arxiv.org/abs/2611.10899) studies that different comparison. The [2004 article](https://doi.org/10.1515/crll.2004.008) on finite perturbations remains a full-text comparison gap. Searches for partition parity, shifted sums, sparse recurrences and linear complexity did not establish priority. Standard linear complexity often ignores an initial segment and charges the largest lag, so results require checking the exact convention. See also the [prior review](../uniform-bound/Review.md).
+
+The proof covers all prefixes together, without a lower bound within each individual residue class. The [dyadic draft](../predictors/README.md) still requires the Δ identification and Hecke hypotheses, prime distribution, large sieve, collision sums, fixed-multiplier prime covering, and uniform threshold bookkeeping listed [here](../uniform-bound/README.md). Neither Parkin–Shanks nor no-cutoff follows. Independent code checks and model critique are not human peer review. No external review was sought.
+
+## Replication of v0.14 · 13 December 2026
+
+From a fresh clone of the bundle at 2bf9cf5, the targeted Lean build, axiom audit and kernel replay passed. The standalone file regenerated byte for byte and compiled separately. The PDF rebuilt with identical extracted text. The source archive matched byte for byte and applying the patch to v0.13 gave the same source tree. This checks the threshold proof and its dependencies, not every unrelated module.
+
+The original check.py recorded the final tie at 18 but only asserted strict inequality starting at 35. The updated test asserts it from 19 and checks the final tie. Run `python3 problems/08-partition-parity-prediction/threshold/direct.py` as a second check. It enumerates all 16,515,072 reduced affine rules across lengths 18 to 23, testing both constant choices per subset via complementary weights. It uses a recursive partition count and no pentagonal identity to compute the winners. See [output](../logs/direct-check.txt). At 18 the two shortest rules both cost six. At 19 only the unflipped pentagonal rule achieves that cost. The direct count of winners at 18 is finite computational evidence. Lean's edge18 establishes the witness required to disprove unique optimality there.
+
+[Merca (2017)](https://doi.org/10.3906/mat-1604-124) derives partition recurrences and a parity computation using indices at most n/4. That index restriction differs from minimizing a single fixed set of delays over a prefix. Priority remains unresolved.

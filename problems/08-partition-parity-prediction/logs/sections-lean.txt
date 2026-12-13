@@ -1,0 +1,150 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+✔ [29/29] Built Research.HalfPrefix
+Build completed successfully.
+def PartitionFilter.errors : Nat → Nat → (Nat → Nat) → (Nat → Nat) → Nat → Nat :=
+fun D a f g x =>
+  Nat.brecOn x fun x f_1 =>
+    (match (motive := (x : Nat) → Nat.below x → Nat) x with
+      | 0 => fun x => 0
+      | n.succ => fun x => x.1 + if n % D = a ∧ f n % 2 ≠ g n % 2 then 1 else 0)
+      f_1
+def PartitionFilter.delayed : Nat → List Nat → Nat :=
+fun i x =>
+  List.brecOn x fun x f =>
+    (match (motive := (x : List Nat) → List.below x → Nat) x with
+      | [] => fun x => 0
+      | j :: js => fun x => (if j ≤ i then Ordinary.p (i - j) else 0) + x.1)
+      f
+def PartitionFilter.Pent.PellBound : Nat → Nat → Prop :=
+fun N W =>
+  ∀ (d : Nat),
+    d < N →
+      ∀ (xs : List Nat),
+        xs.Nodup →
+          (∀ (x : Nat), x ∈ xs → x < N ∧ ∃ a b, a * a = 24 * x + 1 ∧ a * a + 1 = 2 * (b * b) + 24 * d) → xs.length ≤ W
+def PartitionFilter.Pent.source : List Nat → Nat → Nat → Ordinary.Series :=
+fun js k b => PartitionFilter.Conv.mask js (PartitionFilter.Conv.power b (2 ^ k - 1) PartitionFilter.Conv.unitSeries)
+PartitionFilter.Pent.section_strip (a u j : Nat) (hu : u < a) (f : Ordinary.Series) :
+  PartitionFilter.Pent.sectionAt a u (Ordinary.strip (a * j) f) =
+    Ordinary.strip j (PartitionFilter.Pent.sectionAt a u f)
+'PartitionFilter.Pent.section_strip' depends on axioms: [propext, Quot.sound]
+PartitionFilter.Pent.section_scaled (a u b : Nat) (hu : u < a) (f : Ordinary.Series) :
+  PartitionFilter.Pent.sectionAt a u (PartitionFilter.Conv.scaled a b f) =
+    Ordinary.euler b (PartitionFilter.Pent.sectionAt a u f)
+'PartitionFilter.Pent.section_scaled' depends on axioms: [propext, Quot.sound]
+PartitionFilter.Pent.section_identity (js : List Nat) (k b u i : Nat) (hu : u < 2 ^ k) (le : 2 ^ k * i + u ≤ b) :
+  Ordinary.euler b (PartitionFilter.Pent.sectionP js (2 ^ k) u) i % 2 =
+    PartitionFilter.Pent.source js k b (2 ^ k * i + u) % 2
+'PartitionFilter.Pent.section_identity' depends on axioms: [propext, Quot.sound]
+PartitionFilter.Pent.dense_transfer (m : Nat) (f r : Ordinary.Series)
+  (he :
+    ∀ (i : Nat),
+      i < PartitionFilter.Pent.block m → PartitionFilter.Conv.mask (PartitionFilter.Pent.lanes m) f i % 2 = r i % 2) :
+  (m + 1) * (m + 1) ≤
+    (PartitionFilter.Pent.indices r (PartitionFilter.Pent.block m) 1).length +
+      (2 * m + 1) * (PartitionFilter.Pent.indices f (PartitionFilter.Pent.block m) 0).length
+'PartitionFilter.Pent.dense_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.section_mask (js : List Nat) (k m b u i : Nat) (hu : u < 2 ^ k)
+  (hb : 2 ^ k * PartitionFilter.Pent.block m ≤ b) (hi : i < PartitionFilter.Pent.block m) :
+  PartitionFilter.Conv.mask (PartitionFilter.Pent.lanes m) (PartitionFilter.Pent.sectionP js (2 ^ k) u) i % 2 =
+    PartitionFilter.Pent.sectionAt (2 ^ k) u (PartitionFilter.Pent.source js k b) i % 2
+'PartitionFilter.Pent.section_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.dyadic_even (js : List Nat) (k m b u : Nat) (hu : u < 2 ^ k)
+  (hb : 2 ^ k * PartitionFilter.Pent.block m ≤ b) :
+  (m + 1) * (m + 1) ≤
+    (PartitionFilter.Pent.indices (PartitionFilter.Pent.sectionAt (2 ^ k) u (PartitionFilter.Pent.source js k b))
+          (PartitionFilter.Pent.block m) 1).length +
+      (2 * m + 1) *
+        (PartitionFilter.Pent.indices (PartitionFilter.Pent.sectionP js (2 ^ k) u) (PartitionFilter.Pent.block m)
+            0).length
+'PartitionFilter.Pent.dyadic_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.dyadic_odd (js : List Nat) (k m b u : Nat) (hu : u < 2 ^ k)
+  (hb : 2 ^ k * PartitionFilter.Pent.block m ≤ b) :
+  (PartitionFilter.Pent.indices (PartitionFilter.Pent.sectionAt (2 ^ k) u (PartitionFilter.Pent.source js k b))
+        (PartitionFilter.Pent.block m) 1).length ≤
+    (2 * m + 1) *
+      (PartitionFilter.Pent.indices (PartitionFilter.Pent.sectionP js (2 ^ k) u) (PartitionFilter.Pent.block m)
+          1).length
+'PartitionFilter.Pent.dyadic_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.source_pair (js : List Nat) (m n : Nat) (hn : n < PartitionFilter.Pent.block m) :
+  PartitionFilter.Pent.source js 1 (PartitionFilter.Pent.block m) n % 2 = 1 →
+    ∃ j, j ∈ js ∧ ∃ x, x ∈ PartitionFilter.Pent.lanes m ∧ n = j + x
+'PartitionFilter.Pent.source_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.half_support (js : List Nat) (m u : Nat) (hu : u < 2) :
+  (PartitionFilter.Pent.indices
+        (PartitionFilter.Pent.sectionAt 2 u (PartitionFilter.Pent.source js 1 (PartitionFilter.Pent.block (2 * m + 1))))
+        (PartitionFilter.Pent.block m) 1).length ≤
+    js.length * (4 * m + 3)
+'PartitionFilter.Pent.half_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.half_even (js : List Nat) (m u : Nat) (hu : u < 2) :
+  (m + 1) * (m + 1) ≤
+    js.length * (4 * m + 3) +
+      (2 * m + 1) *
+        (PartitionFilter.Pent.indices (PartitionFilter.Pent.sectionP js 2 u) (PartitionFilter.Pent.block m) 0).length
+'PartitionFilter.Pent.half_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.half_uniform (js : List Nat) (m u : Nat) (hu : u < 2) (short : 8 * js.length ≤ m + 1) :
+  m + 1 ≤
+    4 * (PartitionFilter.Pent.indices (PartitionFilter.Pent.sectionP js 2 u) (PartitionFilter.Pent.block m) 0).length
+'PartitionFilter.Pent.half_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.square_cover (js : List Nat) (k m b u i M p r : Nat) (hu : u < 2 ^ k)
+  (hb : 2 ^ k * PartitionFilter.Pent.block m ≤ b) (hi : i < PartitionFilter.Pent.block m) (hr : 3 * r + 1 = 2 ^ k)
+  (he : M * p = 8 * (2 ^ k * i + u) + r) (hit : PartitionFilter.Pent.source js k b (2 ^ k * i + u) % 2 = 1) :
+  ∃ j,
+    j < PartitionFilter.Pent.block m ∧
+      ∃ z, PartitionFilter.delayed (2 ^ k * j + u) js % 2 = 1 ∧ 3 * (M * p) + 1 = 24 * (2 ^ k * j + u) + 2 ^ k * (z * z)
+'PartitionFilter.Pent.square_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.many (t u : Nat) (hu : u < 2) : t ≤ (PartitionFilter.Pent.seeds t u).length
+'PartitionFilter.Pent.many' depends on axioms: [propext, Quot.sound]
+PartitionFilter.Pent.unit_bit (m n : Nat) (hn : n ∈ PartitionFilter.Pent.lanes m) :
+  Ordinary.euler (PartitionFilter.Pent.block m) PartitionFilter.Conv.unitSeries n % 2 = 1
+'PartitionFilter.Pent.unit_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.loses (js : List Nat) (m x : Nat) (hx : x ∈ PartitionFilter.Pent.lanes m)
+  (miss : PartitionFilter.Pent.source (0 :: js) 1 (PartitionFilter.Pent.block m) x % 2 ≠ 1) :
+  ∃ j, j ∈ js ∧ PartitionFilter.Pent.conflict m x j = true
+'PartitionFilter.Pent.loses' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.survivors (js : List Nat) (hp : ∀ (j : Nat), j ∈ js → 0 < j) (t u V : Nat) (hu : u < 2)
+  (cap : ∀ (j : Nat), 0 < j → j < PartitionFilter.Pent.block (2 * t) → (PartitionFilter.divisors (24 * j)).length ≤ V) :
+  t ≤ js.length * V + (PartitionFilter.Pent.surviving js t u).length
+'PartitionFilter.Pent.survivors' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.half_odd (js : List Nat) (hp : ∀ (j : Nat), j ∈ js → 0 < j) (t u V W : Nat) (hu : u < 2)
+  (cap : ∀ (j : Nat), 0 < j → j < PartitionFilter.Pent.block (2 * t) → (PartitionFilter.divisors (24 * j)).length ≤ V)
+  (pell : PartitionFilter.Pent.PellBound (PartitionFilter.Pent.block (2 * t)) W) :
+  t ≤
+    js.length * V +
+      (PartitionFilter.Pent.indices (PartitionFilter.Pent.sectionP (0 :: js) 2 u) (PartitionFilter.Pent.block (2 * t))
+            1).length *
+        W
+'PartitionFilter.Pent.half_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.to_prefix (js : List Nat) (u m n : Nat) (hu : u < 2) (hn : 2 * PartitionFilter.Pent.block m ≤ n) :
+  (PartitionFilter.Pent.indices (PartitionFilter.Pent.sectionP js 2 u) (PartitionFilter.Pent.block m) 0).length ≤
+    PartitionFilter.errors 2 u (PartitionFilter.output js) (fun x => 1) n
+'PartitionFilter.Pent.to_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.fit (n : Nat) (hn : 2 ≤ n) :
+  ∃ m, 2 * PartitionFilter.Pent.block m ≤ n ∧ n < 10 * ((m + 1) * (m + 1))
+'PartitionFilter.Pent.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartitionFilter.Pent.flipped_half_prefix (js : List Nat) (u n : Nat) (hu : u < 2)
+  (large : 640 * ((js.length + 1) * (js.length + 1)) ≤ n) :
+  n < 160 * PartitionFilter.errors 2 u (PartitionFilter.output (0 :: js)) (fun x => 1) n ^ 2
+'PartitionFilter.Pent.flipped_half_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+20 reports passed
+Replayed PartitionFilter.Pent.section_strip
+Replayed PartitionFilter.Pent.section_scaled
+Replayed PartitionFilter.Pent.section_identity
+Replayed PartitionFilter.Pent.dense_transfer
+Replayed PartitionFilter.Pent.section_mask
+Replayed PartitionFilter.Pent.dyadic_even
+Replayed PartitionFilter.Pent.dyadic_odd
+Replayed PartitionFilter.Pent.source_pair
+Replayed PartitionFilter.Pent.half_support
+Replayed PartitionFilter.Pent.half_even
+Replayed PartitionFilter.Pent.half_uniform
+Replayed PartitionFilter.Pent.square_cover
+Replayed PartitionFilter.Pent.many
+Replayed PartitionFilter.Pent.unit_bit
+Replayed PartitionFilter.Pent.loses
+Replayed PartitionFilter.Pent.survivors
+Replayed PartitionFilter.Pent.half_odd
+Replayed PartitionFilter.Pent.to_prefix
+Replayed PartitionFilter.Pent.fit
+Replayed PartitionFilter.Pent.flipped_half_prefix
+Kernel replay from Std complete (894 input declarations).

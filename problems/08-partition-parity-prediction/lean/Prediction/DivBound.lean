@@ -85,32 +85,36 @@ private theorem divisor_step (p a m : Nat) (hp : 0 < p) (hm : 0 < m)
           List.mem_map.mpr ⟨v,(mem _ hm _).mpr hv,rfl⟩⟩)
   rwa [len,List.length_range] at bounds
 
-private theorem exp_bound (p a : Nat) (hp : 1 < p) :
-    (a+1)^4 ≤ 256^(if p < 16 then 1 else 0)*p^a := by
-  by_cases h : p < 16
+private theorem exp_bound (r : Nat) (hr : 0 < r) (p a : Nat) (hp : 1 < p) :
+    (a+1)^r ≤ (r^r)^(if p < (2^r) then 1 else 0)*p^a := by
+  by_cases h : p < (2^r)
   · rw [if_pos h,Nat.pow_one]
-    have t : a+1 ≤ 4*2^(a/4) := by
-      have : a/4 < 2^(a/4) := Nat.lt_two_pow_self
+    have t : a+1 ≤ r*2^(a/r) := by
+      have ht : a/r < 2^(a/r) := Nat.lt_two_pow_self
+      have := Nat.div_add_mod a r
+      have := Nat.mul_le_mul_left r ht
+      rw [Nat.mul_succ] at this
+      have := Nat.mod_lt a hr
       omega
-    have le := Nat.pow_le_pow_left t 4
+    have le := Nat.pow_le_pow_left t r
     rw [Nat.mul_pow,← Nat.pow_mul] at le
-    exact Nat.le_trans le (Nat.mul_le_mul_left 256
-      (Nat.le_trans (Nat.pow_le_pow_right (by decide : 0<2) (show a/4*4 ≤ a by omega))
+    exact Nat.le_trans le (Nat.mul_le_mul_left (r^r)
+      (Nat.le_trans (Nat.pow_le_pow_right (by decide : 0<2) (show a/r*r ≤ a from Nat.div_mul_le_self a r))
                     (Nat.pow_le_pow_left hp a)))
   · rw [if_neg h,Nat.pow_zero,Nat.one_mul]
-    have le := Nat.pow_le_pow_left (Nat.lt_two_pow_self (n := a)) 4
-    rw [← Nat.pow_mul,Nat.mul_comm a 4,Nat.pow_mul] at le
-    exact Nat.le_trans le (Nat.pow_le_pow_left (by omega) _)
+    have le := Nat.pow_le_pow_left (Nat.lt_two_pow_self (n := a)) r
+    rw [← Nat.pow_mul,Nat.mul_comm a r,Nat.pow_mul] at le
+    exact Nat.le_trans le (Nat.pow_le_pow_left (Nat.le_of_not_lt h) _)
 
-private theorem main_bound (n : Nat) (hn : 0 < n) (k : Nat)
+private theorem main_bound (r : Nat) (hr : 0 < r) (n : Nat) (hn : 0 < n) (k : Nat)
     (hk : ∀ d, 1 < d → d ∣ n → k ≤ d) :
-    (divisors n).length ^ 4 ≤ 256^(16-k)*n := by
+    (divisors n).length ^ r ≤ (r^r)^((2^r)-k)*n := by
   induction n using Nat.strongRecOn generalizing k with
   | ind n ih =>
     by_cases one : n=1
     · subst n
       rw [Nat.mul_one,show (divisors 1).length = 1 by decide,Nat.one_pow]
-      exact Nat.pow_pos (by decide)
+      exact Nat.pow_pos (Nat.pow_pos hr)
     obtain ⟨p,hp,hd,small⟩ := least n (by omega)
     have pr (x : Nat) (hx : x ∣ p) : x=1 ∨ x=p := by
       have xp := Nat.pos_of_dvd_of_pos hx (by omega : 0<p)
@@ -130,17 +134,21 @@ private theorem main_bound (n : Nat) (hn : 0 < n) (k : Nat)
       have ne : p ≠ d := fun e => nd (e.symm ▸ dm)
       omega)
     have pk := hk p hp hd
-    have hpow := Nat.pow_le_pow_right (by decide : 0 < 256)
-       (show (if p < 16 then 1 else 0) + (16-(p+1)) ≤ 16-k by split <;> omega)
+    have hpow := Nat.pow_le_pow_right (Nat.pow_pos hr : 0 < (r^r))
+       (show (if p < (2^r) then 1 else 0) + ((2^r)-(p+1)) ≤ (2^r)-k by split <;> omega)
     rw [eq]
-    have ds := Nat.pow_le_pow_left (divisor_step p a m (by omega) hm pr) 4
+    have ds := Nat.pow_le_pow_left (divisor_step p a m (by omega) hm pr) r
     rw [Nat.mul_pow] at ds
     apply Nat.le_trans ds
-    apply Nat.le_trans (Nat.mul_le_mul (exp_bound p a hp) im)
+    apply Nat.le_trans (Nat.mul_le_mul (exp_bound r hr p a hp) im)
     rw [Nat.mul_mul_mul_comm,← Nat.pow_add]
     exact Nat.mul_le_mul_right _ hpow
 
+theorem divisor_power (r : Nat) (hr : 0 < r) :
+    ∃ C : Nat, ∀ n : Nat, 0<n → (divisors n).length ^ r ≤ C*n :=
+  ⟨(r^r)^(2^r-2),fun n hn => main_bound r hr n hn 2 (fun _ h _ => h)⟩
+
 theorem divisor_bound : ∃ C : Nat, ∀ n : Nat, 0<n → (divisors n).length ^ 4 ≤ C*n :=
-  ⟨256^14,fun n hn => main_bound n hn 2 (fun _ h _ => h)⟩
+  ⟨256^14,fun n hn => main_bound 4 (by decide) n hn 2 (fun _ h _ => h)⟩
 
 end PartitionFilter

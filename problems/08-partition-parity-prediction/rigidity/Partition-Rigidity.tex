@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,xcolor,hyperref}
+\definecolor{navy}{HTML}{173D62}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,pdftitle={Rigidity of Euler's recurrence for partition parity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\secname}[1]{\section*{\color{navy}#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\parskip}{3pt}
+\begin{document}
+\begin{center}
+{\small\scshape Research note\quad $\cdot$\quad 13 December 2026}\\[14pt]
+{\LARGE\bfseries\color{navy} Rigidity of Euler's recurrence\\[4pt] for partition parity}\\[12pt]
+Arjan Chaudhary\\[2pt]
+{\small Accidental Mathematician project}
+\end{center}
+\begin{abstract}
+We ask how many delays are needed to predict the parity of the ordinary partition function when a fixed affine rule is allowed a small number of mistakes. On prefixes ending just before a generalized pentagonal index, Euler's rule remains the unique shortest rule with up to $N^{1/4-\varepsilon}$ mistakes, for fixed $0<\varepsilon<1/4$ and sufficiently large prefix length $N$. Extending these prefixes by one term allows a second mistake to save a delay. We prove a finite criterion by counting private contributions of two translates of the pentagonal set. We give a Lean verification of the integer statements underlying both conclusions.
+\end{abstract}
+
+\secname{1. The problem}
+Let $p(n)$ count partitions of $n$, with $p(0)=1$ and $p(n)=0$ for $n<0$. An affine rule consists of a bit $c$ and a list $J$ of $s$ positive integers. Its guess at $n$ is
+\[
+ c+\sum_{h\in J}p(n-h)\pmod 2.
+\]
+Write $A$ for the number of incorrect guesses at $0\le n<N$. Every index counts, including zero. The same rule applies at every index, using the true previous parities. The list may be chosen after observing the prefix. We charge one unit per entry and identify lists up to permutation.
+
+Put $g_j=j(3j-1)/2$ for $j\ge1$, $N_m=g_{m+1}$ and
+\[
+ G_m=\{0\}\cup\{g_j,g_j+j:1\le j\le m\},\qquad J_m=G_m\setminus\{0\}.
+\]
+The largest element of $G_m$ is $N_m-2m-1$. The unflipped rule $J_m$ makes exactly one mistake below $N_m$, at zero.
+
+\begin{theorem}\label{main}
+For any fixed $0<\varepsilon<1/4$ and all sufficiently large $m$, the unique shortest affine rule with $A\le N_m^{1/4-\varepsilon}$ on the prefix of length $N_m$ is $(0,J_m)$. Its cost is $2m$.
+\end{theorem}
+\newpage
+\secname{2. A finite rigidity criterion}
+Write $\tau$ for the positive divisor count. For $m\ge1$ let
+\[
+ V_m=\max_{1\le h<N_m}\tau(24h).
+\]
+The following criterion gives explicit hypotheses without a limiting convention.
+
+\begin{theorem}\label{finite}
+Let $0\le k\le m$, $N_k\le 2m+1$ and $N=N_m$. Suppose a rule of cost $s\le 2m$ satisfies
+\[
+ 3A<m,\qquad A V_m\le k.
+\]
+Then $c=0$, $s=2m$ and its delays are precisely $J_m$.
+\end{theorem}
+
+All series calculations below are in $\F[q]/(q^N)$. Let
+\[
+ E=\prod_{j=1}^{N-1}(1-q^j),\quad
+ P=\sum_{n<N}p(n)q^n,\quad B=1+\sum_{h\in J}q^h,\quad F=BP.
+\]
+Euler's identities \cite{dlmf} give $EP=1$ and $E=\sum_{x\in G_m}q^x$. Thus $EF=B$ and $\wt(B)\le s+1$, where weight counts nonzero coefficients. In particular $B=E$ yields $F=1$, proving the asserted performance of $J_m$.
+
+\begin{lemma}\label{collision}
+Two distinct nonnegative translates of $G_m$ by amounts below $N$ have at most $V_m$ points in common.
+\end{lemma}
+\begin{proof}
+If the translates differ by $h>0$, each common point determines $x,x-h\in G_m$. Write $a^2=24x+1$ and $b^2=24(x-h)+1$ with positive roots. Then $(a-b)(a+b)=24h$. The divisor $a-b$ determines both roots and hence the point. This is the difference-of-squares count used in partition parity estimates such as \cite[\S3]{byz}.
+\end{proof}
+
+\begin{lemma}\label{flip}
+If $c=1$ then $(m+1)^2\le s+1+(2m+1)A$.
+\end{lemma}
+\begin{proof}
+Put $I=\sum_{n<N}q^n$. The error series is $F+I$. The coefficients of $EI$ are one except on $[g_j,g_j+j)$ for $1\le j\le m$, because they are running parities of $G_m$. Hence $\wt(EI)=N-m(m+1)/2=(m+1)^2$. Use $EI=B+E(F+I)$ and subadditivity of weight.
+\end{proof}
+\newpage
+\secname{3. Two translates force the entire rule}
+\begin{proof}[Proof of Theorem \ref{finite}]
+If $c=1$, Lemma \ref{flip} and $s\le2m$ give $m^2\le(2m+1)A$, hence $m\le3A$ for $m\ge1$. Thus $c=0$. The support $D$ of $F$ has $A$ elements and contains zero. In $EF$ each $d\in D$ contributes the translate $d+G_m$, truncated below $N$.
+
+Suppose $D$ contains some $d$ with $0<d\le N-2m-1$. Consider the two sets
+\[
+ G_m,\qquad d+G_k .
+\]
+Both lie below $N$, since $d+N_k\le N$. In the first set remove all points hit by any other translate. In the second remove all points hit by a translate other than the one beginning at $d$. Lemma \ref{collision} bounds the loss from each set by $A V_m$. The surviving points in the two sets are disjoint, and every one contributes a nonzero coefficient to $B$. Therefore
+\[
+ \wt(B)\ge (2m+1)+(2k+1)-2 A V_m\ge2m+2,
+\]
+contrary to $\wt(B)\le2m+1$.
+
+Every positive element of $D$ therefore exceeds the largest point of $G_m$. All coefficients on $G_m$ survive in $B$. The budget forces equality, so every positive point is used once, with no other entries.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+Choose $k=\lfloor\sqrt m\rfloor$. For large $m$, $N_k=(3k^2+5k+2)/2\le 2m+1$ and $k$ is of order $N_m^{1/4}$. For each fixed positive integer $r$ one has $\tau(n)^r\le C_r n$. Indeed for a prime $p\ge2^r$, $(a+1)^r\le p^a$. For smaller primes use $a+1\le r2^{\lfloor a/r\rfloor}$ and absorb the finitely many factors $r^r$. Thus $V_m\ll_r N_m^{1/r}$. Choose $1/r<\varepsilon$. Then $A V_m=o(k)$ and $3A<m$ eventually. Apply Theorem \ref{finite} and use the one-error rule to attain the bound.
+\end{proof}
+
+The proof does not assert optimality of the exponent $1/4$. It arises from the number of pentagonal indices in the final gap of length $2m+1$.
+\newpage
+\secname{4. The endpoint matters}
+\begin{theorem}\label{edge}
+At length $N_m+1$, the unflipped rule $J_m$ makes exactly two mistakes, whereas any unflipped rule making at most one mistake costs at least $2m+1$.
+\end{theorem}
+\begin{proof}
+Work modulo $q^{N_m+1}$. The new Euler polynomial is the old one plus $q^{N_m}$. Thus the old mask produces $1+q^{N_m}P=1+q^{N_m}$. Conversely, in the unflipped case the constant coefficient forces the sole allowed error at zero. Inversion then forces the new Euler polynomial.
+\end{proof}
+
+For $N_m+1\ge19$ the same minimum for one mistake holds even if the flip is allowed, by the finite comparison below. Thus a stability assertion for all prefix lengths with the same optimal rule would fail.
+
+\paragraph{The one-error comparison.}
+For every $N\ge19$ the unique shortest rule allowing one error is the unflipped rule of all positive generalized pentagonal delays below $N$. To see this, choose $m$ with $N_m\le N<N_{m+1}$. A flipped rule with at most one mistake must cost at least $m^2-1$ by Lemma \ref{flip} on the shorter prefix. For $m\ge4$ this exceeds $2m+2$, the upper bound on the unflipped cost.
+
+For $19\le N<22$ and $22\le N<35$ it suffices to test flipped rules at lengths $L=19,22$, respectively. Their masks are $E(I+q^d)$ modulo $q^L$ for $1\le d\le L$, where $d=L$ allows no error. At the two lengths the minimum mask weights are at least $8,11$ respectively, by finite enumeration. Subtract one to compare against unflipped costs $6$ and at most $8$. At length $18$ the flipped list $8,10,11,14,15,16$ makes one mistake at cost six, matching the pentagonal cost. The finite tables and this witness are checked in Lean.
+
+\paragraph{Example.}
+At $m=4$, the prefix has length $35$ and the eight delays are $1,2,5,7,12,15,22,26$. At length $36$ the old rule misses exactly indices $0$ and $35$. The one-error rule must add delay $35$. This illustrates Theorem \ref{edge}, independently of the sufficient inequalities of Theorem \ref{finite}.
+\newpage
+\secname{5. Relation to previous work}
+Euler's recurrence and its partial-sum form \cite[eqs.~(1)--(2)]{merca} explain both the exact unflipped mask and the zero-error flipped mask. Further pentagonal recurrences are given by Gomez, Ono, Saad and Singh \cite{gomez}. Choliy, Kolitsch and Sills \cite[Thm.~7]{cks} relate a dilated pentagonal convolution to triangular indices. These identities motivate asking what happens to the minimum number of delays when mistakes are allowed.
+
+The parity-counting arguments of Berndt, Yee and Zaharescu \cite{byz} bound how often translated quadratic supports intersect. Their later paper \cite{byz2} also concerns finite perturbations. Here the key comparison keeps contributions unique to each of two translates on a truncated prefix. The error locations are themselves chosen by the competing rule. We make no priority claim.
+
+Our objective differs from $k$-error linear complexity \cite[Def.~10.4.10]{mw}, which allows the input sequence to be edited to reduce recurrence order. We keep the input fixed, count wrong predictions from index zero and charge support size regardless of the largest delay. Sparse polynomial multiple problems \cite{grt} also minimize weight, but our product is truncated and both the multiplier and its image have weight constraints.
+
+\secname{6. Verification and reproducibility}
+The accompanying Lean 4.19.0 development uses Std. Ordinary partitions are enumerated as nonincreasing lists of positive parts with prescribed sum. Membership and absence of duplicates are proved. The Euler expansion follows by finite coefficient telescoping. No assumed table of partition values is used.
+
+Within \code{PartitionFilter.Pent}, \code{stability} proves the unflipped support inclusion in Theorem \ref{finite}, and \code{flip\_linear} excludes the other bit. The declaration \code{rigid} combines these steps with the divisor bound in the integer form
+\[
+ \forall r\ge1\;\exists C\;\colon\quad
+ 3A<m,\quad A^r C N_m\le k^r
+ \quad\Longrightarrow\quad c=0,\ s=2m,\ J_m\subseteq J
+\]
+under the same size and gap hypotheses. The declaration \code{eventual} proves the asymptotic statement in integer form. For each integer $t\ge0$, for all sufficiently large $m$, the same conclusion holds whenever $A^{4(t+1)}\le N_m^t$. The exponent $t/(4(t+1))$ approaches $1/4$ from below, so this family covers every exponent in Theorem \ref{main}. The translation to real powers is in prose. The declaration \code{one\_attained} checks feasibility. The declarations \code{boundary}, \code{optimum} and \code{edge18} verify Section 4's principal statements. Run \code{./scripts/rigidity.sh} to build, inspect dependencies and replay the project declarations over Std.
+\newpage
+\secname{Declarations}
+\textbf{Contributions and AI use.} Arjan Chaudhary initiated and directed the project. OpenAI models developed the arguments, implemented the formal proofs and drafted the text. This version is for author and independent mathematical review.
+
+\textbf{Data and code.} The accompanying source package includes the Lean development, reproduction scripts and audit transcript. All supporting computations can be repeated locally. The main proof requires no external dataset.
+
+\begin{thebibliography}{9}\small
+\bibitem{byz} B.~C. Berndt, A.~J. Yee and A. Zaharescu, \href{https://www.mi.uni-koeln.de/NumberTheory/teaching/Seminare/Partitionen/pages/vortragS08.pdf}{On the parity of partition functions}, \emph{Int. J. Math.} \textbf{14} (2003), 437--459.
+\bibitem{byz2} B.~C. Berndt, A.~J. Yee and A. Zaharescu, \href{https://doi.org/10.1515/crll.2004.008}{New theorems on the parity of partition functions}, \emph{J. reine angew. Math.} \textbf{566} (2004), 91--109.
+\bibitem{cks} Y. Choliy, L.~W. Kolitsch and A.~V. Sills, \href{https://arxiv.org/pdf/1811.09206}{Partition recurrences}, arXiv:1811.09206.
+\bibitem{grt} M. Giesbrecht, D.~S. Roche and H. Tilak, \href{https://cs.uwaterloo.ca/~droche/papers/spmul.pdf}{Computing sparse multiples of polynomials}, author preprint.
+\bibitem{gomez} K. Gomez, K. Ono, H. Saad and A. Singh, \href{https://arxiv.org/abs/2411.16968}{Pentagonal number recurrence relations for $p(n)$}, arXiv:2411.16968v2 (2025).
+\bibitem{mw} W. Meidl and A. Winterhof, \href{https://research.sabanciuniv.edu/id/eprint/21908/1/HFFchapter10-4.pdf}{Linear complexity of sequences and multisequences}, \emph{Handbook of Finite Fields}, \S10.4.
+\bibitem{merca} M. Merca, \href{https://aos.ro/wp-content/anale/MVol10Nr1Art.5.pdf}{Higher-order differences and higher-order partial sums of Euler's partition function}, \emph{Ann. Acad. Rom. Sci. Ser. Math. Appl.} \textbf{10} (2018), no.~1.
+\bibitem{dlmf} NIST, \href{https://dlmf.nist.gov/27.14}{Digital Library of Mathematical Functions}, \S27.14, Unrestricted partitions.
+\end{thebibliography}
+\end{document}
