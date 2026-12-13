@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rerun the large problem 07 computations (about 5 minutes on 4 cores).
+# Rerun the large problem 07 computations (about 15 minutes on a 4-core CI runner).
 # Each output overwrites its committed log. CI then runs `git diff --exit-code`.
 set -euo pipefail
 cd "$(dirname "$0")/.."

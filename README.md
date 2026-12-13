@@ -46,7 +46,7 @@ Install [Lean via elan](https://lean-lang.org/install/), Python 3 and GCC. Run e
 
 | Script | What it checks | Time |
 | --- | --- | --- |
-| `./scripts/formal.sh` | Builds the main Lean proofs (01, 03, 04, 07). Audits the axioms of 87 theorems. Replays every declaration in the kernel, in two fresh processes. See [verification/](verification). | ~10 min, 16 GB RAM |
+| `./scripts/formal.sh` | Builds the main Lean proofs (01, 03, 04, 07). Audits the axioms of 87 theorems. Replays every declaration in the kernel, in two fresh processes. See [verification/](verification). | ~5 min on CI, 16 GB RAM |
 | `./scripts/five.sh` | The separate `Cutoff.Five` module (04) | minutes |
 | `./scripts/witness.sh` | The separate `ParkinShanks.Witness` module (07) | minutes |
 | `./scripts/rate.sh` | The uniform prediction bound, replayed over Std (08) | minutes |
@@ -54,7 +54,7 @@ Install [Lean via elan](https://lean-lang.org/install/), Python 3 and GCC. Run e
 | `./scripts/small-lean.sh` | Single-file Lean proofs (05, 06) and one problem 07 file. Rewrites their axiom logs. | minutes |
 | `./scripts/exports.sh` | Generates each single-file export and compiles it with plain Lean | minutes |
 | `./scripts/finite.sh` | Every Python and small C++ check. Rewrites each problem's logs. | ~2 min |
-| `./scripts/large.sh` | The partition parity computations to $2^{27}$, $2^{30}$ and $2^{31}$ (07). Rewrites their outputs. | ~10 min |
+| `./scripts/large.sh` | The partition parity computations to $2^{27}$, $2^{30}$ and $2^{31}$ (07). Rewrites their outputs. | ~15 min |
 
 Only `propext`, `Classical.choice` and `Quot.sound` are allowed as axioms. The Lean toolchain is pinned to 4.19.0 and depends only on Std. For the Python checks, install the pinned packages first.
 
