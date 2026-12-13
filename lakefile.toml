@@ -1,6 +1,19 @@
 name = "accidental-mathematician"
-version = "0.6.0"
+version = "0.7.0"
 defaultTargets = ["Research"]
+
+# One Lean library per problem folder. Research imports all of them.
+[[lean_lib]]
+name = "PathRatio"
+srcDir = "problems/01-path-ratio-conjecture/lean"
+
+[[lean_lib]]
+name = "FiveTerm"
+srcDir = "problems/03-partition-five-term-test/lean"
+
+[[lean_lib]]
+name = "Cutoff"
+srcDir = "problems/04-partition-universal-cutoff/lean"
 
 [[lean_lib]]
 name = "Research"

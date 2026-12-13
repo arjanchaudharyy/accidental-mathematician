@@ -4,6 +4,7 @@ permissions:
   contents: read
 jobs:
   formal:
+    name: Lean proofs and axiom audit
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -20,8 +21,16 @@ jobs:
           echo '6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  lean.zst' | sha256sum -c -
           tar --zstd -xf lean.zst
           echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
-      - run: ./scripts/formal.sh
+      - name: Build, audit axioms, replay in the kernel
+        shell: bash
+        run: ./scripts/formal.sh 2>&1 | tee lean-log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-log
+          path: lean-log.txt
   standalone:
+    name: Single-file Lean export
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -37,11 +46,12 @@ jobs:
           echo '6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  lean.zst' | sha256sum -c -
           tar --zstd -xf lean.zst
           echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
-      - name: Export matches the Research sources
-        run: python3 scripts/standalone.py | diff -u results/no-cutoff/NoCutoff.lean -
+      - name: Export matches the Lean sources
+        run: python3 scripts/standalone.py | diff -u problems/04-partition-universal-cutoff/NoCutoff-standalone.lean -
       - name: Compile the single-file export
-        run: lean results/no-cutoff/NoCutoff.lean
+        run: lean problems/04-partition-universal-cutoff/NoCutoff-standalone.lean
   examples:
+    name: Computational checks and logs
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -52,8 +62,16 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
-      - run: ./scripts/finite.sh
-      - name: Reproduce partition data
+      - name: Rerun all checks and rewrite the logs
+        run: ./scripts/finite.sh
+      - name: Committed logs reproduce exactly
+        run: git diff --exit-code -- problems
+      - name: Reproduce partition search baseline
         run: |
-          python experiments/partitions/search.py
-          diff -ru experiments/partitions/baseline run
+          python problems/03-partition-five-term-test/search/search.py
+          diff -ru problems/03-partition-five-term-test/search/baseline run
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: check-logs
+          path: problems/*/logs/

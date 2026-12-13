@@ -1,0 +1,16 @@
+Atlas subset DP
+Counter({7: 853, 6: 112, 5: 21, 4: 6, 3: 2}) 994
+Labeled graphs, subset DP
+3 4
+4 38
+5 728
+6 26704
+7 1866256
+Direct permutation enumeration
+2 1 2 [(Fraction(1, 1), 1)]
+3 2 6 [(Fraction(3, 2), 1), (Fraction(1, 1), 1)]
+4 6 24 [(Fraction(7, 3), 1), (Fraction(8, 5), 1)]
+5 21 120 [(Fraction(11, 4), 1), (Fraction(12, 5), 1)]
+6 112 720 [(Fraction(17, 5), 1), (Fraction(3, 1), 1)]
+7 853 5040 [(Fraction(23, 6), 1), (Fraction(25, 7), 2)]
+8 11117 40320 [(Fraction(31, 7), 1), (Fraction(33, 8), 1)]
